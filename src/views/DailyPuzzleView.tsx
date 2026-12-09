@@ -5,6 +5,7 @@ import { resolveSan } from '../chess/san';
 import type { GameState, Position, PieceColor, PieceType } from '../chess/types';
 import { useSettings, BOARD_THEMES } from '../settings/useSettings';
 import { pieceSrc } from '../board/pieceSrc';
+import { recordPuzzleSolved } from '../achievements/achievementStore';
 
 export interface Puzzle {
   id: string;
@@ -183,6 +184,9 @@ export default function DailyPuzzleView(): JSX.Element {
       setSolved(true);
       setFeedback('correct');
       setFeedbackMsg('Puzzle Solved!');
+      if (puzzle) {
+        recordPuzzleSolved(puzzle.id, puzzle.theme);
+      }
       return;
     }
 
