@@ -2,10 +2,12 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
 } from 'react';
 import { MAX_OVERLAYS, normalizeOverlays, type SpottingMode } from '../chess/analysis';
+import { BOARD_THEMES, type BoardTheme, type BoardThemeDef } from './boardThemesData';
+
+export { BOARD_THEMES, type BoardTheme, type BoardThemeDef };
 
 // ── types ───────────────────────────────────────────────────────────────────
 export type Accent = 'cyan' | 'green' | 'magenta' | 'amber';
-export type BoardTheme = 'classic' | 'neon' | 'forest' | 'ice' | 'slate';
 export type PieceSet = 'classic' | 'merida' | 'alpha' | 'glyph';
 
 export type ExplorerSpeed = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence';
@@ -38,17 +40,7 @@ export interface UiSettings {
   boardMax: number;
 }
 
-// ── theme + piece-set maps (verbatim from prototype js/theme.js) ──────────────
-export interface BoardThemeDef {
-  label: string; light: string; dark: string; coordL: string; coordD: string;
-}
-export const BOARD_THEMES: Record<BoardTheme, BoardThemeDef> = {
-  classic: { label: 'Classic Wood', light: '#f0d9b5', dark: '#b58863', coordL: '#b58863', coordD: '#f0d9b5' },
-  neon:    { label: 'Midnight',     light: '#8ea2b8', dark: '#4f6378', coordL: '#4f6378', coordD: '#c8d4e0' },
-  forest:  { label: 'Forest',       light: '#e6e8c9', dark: '#6a8f4f', coordL: '#6a8f4f', coordD: '#e6e8c9' },
-  ice:     { label: 'Ice',          light: '#dee3e6', dark: '#8ca2ad', coordL: '#8ca2ad', coordD: '#dee3e6' },
-  slate:   { label: 'Slate Green',  light: '#eeeed2', dark: '#769656', coordL: '#769656', coordD: '#eeeed2' },
-};
+// ── theme + piece-set maps ──────────────────────────────────────────────────
 
 export type PieceSetDef =
   | { label: string; kind: 'img'; dir: string }
