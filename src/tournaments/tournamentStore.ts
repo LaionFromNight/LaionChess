@@ -1,6 +1,6 @@
 import { loadPlayerName } from '../leaderboard';
-import { createRoundRobinTournament } from './tournamentEngine';
-import type { Tournament } from './types';
+import { createRoundRobinTournament, simulateBotResult } from './tournamentEngine';
+import type { MatchResult, Tournament } from './types';
 
 const STORAGE_KEY = 'laionchess_tournament_v1';
 
@@ -33,4 +33,28 @@ export function resetTournament(): Tournament {
   const fresh = createRoundRobinTournament('LaionChess Weekend Cup', loadPlayerName());
   saveTournament(fresh);
   return fresh;
+}
+
+export function recordTournamentMatchResult(
+  matchId: string,
+  result: Exclude<MatchResult, 'pending'>
+): Tournament {
+  const tournament = loadTournament();
+  const nextRounds = tournament.rounds.map((round, rIdx) => {
+    if (rIdx !== tournament.currentRound) return round;
+    return round.map((m) => {
+      if (m.id === matchId) return { ...m, result };
+      if (m.result === 'pending') return { ...m, result: simulateBotResult() };
+      return m;
+    });
+  });
+
+  const allDone = nextRounds[tournament.currentRound]?.every((m) => m.result !== 'pending');
+  const updated: Tournament = {
+    ...tournament,
+    rounds: nextRounds,
+    currentRound: allDone ? tournament.currentRound + 1 : tournament.currentRound,
+  };
+  saveTournament(updated);
+  return updated;
 }

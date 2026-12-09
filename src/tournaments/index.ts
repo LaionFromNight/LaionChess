@@ -10,4 +10,9 @@ export {
   createRoundRobinTournament,
   simulateBotResult,
 } from './tournamentEngine';
-export { loadTournament, resetTournament, saveTournament } from './tournamentStore';
+export {
+  loadTournament,
+  recordTournamentMatchResult,
+  resetTournament,
+  saveTournament,
+} from './tournamentStore';

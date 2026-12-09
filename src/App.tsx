@@ -47,6 +47,7 @@ import { AnalyticsView } from './views/AnalyticsView';
 import { BlunderTrackerView } from './views/BlunderTrackerView';
 import { LeaderboardView } from './views/LeaderboardView';
 import { TournamentView } from './views/TournamentView';
+import { recordTournamentMatchResult } from './tournaments';
 import { dueSummary } from './courses/srs';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
@@ -207,9 +208,29 @@ export default function App() {
   const activeCourse: Course | undefined = courses[activeCourseId];
 
   // ── sparring (play a position out vs Stockfish) ─────────────────────────────
-  const [sparring, setSparring] = useState<{ setup: SparringSetup; back: ActiveView; backLabel: string; endgameId?: string } | null>(null);
-  const openSparring = (setup: SparringSetup, back: ActiveView, backLabel: string, endgameId?: string) => {
-    setSparring({ setup, back, backLabel, endgameId });
+  const [sparring, setSparring] = useState<{
+    setup: SparringSetup;
+    back: ActiveView;
+    backLabel: string;
+    endgameId?: string;
+    tournamentMatchId?: string;
+    tournamentHumanColor?: 'w' | 'b';
+  } | null>(null);
+  const openSparring = (
+    setup: SparringSetup,
+    back: ActiveView,
+    backLabel: string,
+    endgameId?: string,
+    tournamentMatch?: { matchId: string; humanColor: 'w' | 'b' }
+  ) => {
+    setSparring({
+      setup,
+      back,
+      backLabel,
+      endgameId,
+      tournamentMatchId: tournamentMatch?.matchId,
+      tournamentHumanColor: tournamentMatch?.humanColor,
+    });
     setActiveView('sparring');
   };
   const startEndgame = (e: EndgameDef) => openSparring({
@@ -896,7 +917,25 @@ export default function App() {
         {activeView === 'analytics' && <AnalyticsView />}
         {activeView === 'blunders' && <BlunderTrackerView />}
         {activeView === 'leaderboard' && <LeaderboardView />}
-        {activeView === 'tournament' && <TournamentView />}
+        {activeView === 'tournament' && (
+          <TournamentView
+            onPlayMatch={(matchId, humanColor, botName, botLevel) =>
+              openSparring(
+                {
+                  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+                  you: humanColor,
+                  title: `Tourney: vs ${botName}`,
+                  goal: 'win',
+                  level: botLevel,
+                },
+                'tournament',
+                'Tourney',
+                undefined,
+                { matchId, humanColor }
+              )
+            }
+          />
+        )}
 
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
@@ -909,7 +948,14 @@ export default function App() {
             onBack={() => setActiveView(sparring.back)}
             backLabel={sparring.backLabel}
             onAnalysis={openAnalysisFromState}
-            onComplete={ok => { if (ok && sparring.endgameId) markEndgameDone(sparring.endgameId); }}
+            onComplete={ok => {
+              if (ok && sparring.endgameId) markEndgameDone(sparring.endgameId);
+              if (sparring.tournamentMatchId) {
+                const win = sparring.tournamentHumanColor === 'w' ? '1-0' : '0-1';
+                const loss = sparring.tournamentHumanColor === 'w' ? '0-1' : '1-0';
+                recordTournamentMatchResult(sparring.tournamentMatchId, ok ? win : loss);
+              }
+            }}
           />
         )}
 
