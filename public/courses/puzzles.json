@@ -331,5 +331,251 @@
     "rating": 1300,
     "mateIn": 3,
     "description": "King's Gambit — accept and develop normally."
+  },
+  {
+    "id": "puzzle-026",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "solution": [
+      "Rd8#"
+    ],
+    "theme": "back-rank",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Classic back-rank checkmate with the rook."
+  },
+  {
+    "id": "puzzle-027",
+    "fen": "r3k2r/ppp2ppp/2n5/3q4/3P4/2N5/PPP2PPP/R2Q1RK1 b kq - 0 10",
+    "solution": [
+      "Qxd4"
+    ],
+    "theme": "tactics",
+    "rating": 900,
+    "mateIn": 1,
+    "description": "Capture the undefended central pawn."
+  },
+  {
+    "id": "puzzle-028",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "solution": [
+      "Ng5",
+      "d5",
+      "exd5"
+    ],
+    "theme": "attacking-f7",
+    "rating": 1100,
+    "mateIn": 2,
+    "description": "Fried Liver setup — target f7 and win the center."
+  },
+  {
+    "id": "puzzle-029",
+    "fen": "4k3/8/8/8/8/5N2/8/4K2R w K - 0 1",
+    "solution": [
+      "Rh8#"
+    ],
+    "theme": "mate",
+    "rating": 850,
+    "mateIn": 1,
+    "description": "Deliver back-rank checkmate with the rook."
+  },
+  {
+    "id": "puzzle-030",
+    "fen": "r2qk2r/ppp2ppp/2n1bn2/2b1p3/4P3/2NP1N2/PPP1BPPP/R1BQ1RK1 w kq - 0 8",
+    "solution": [
+      "Na4",
+      "Bb6",
+      "Nxb6"
+    ],
+    "theme": "exchange",
+    "rating": 1150,
+    "mateIn": 2,
+    "description": "Eliminate the active dark-squared bishop."
+  },
+  {
+    "id": "puzzle-031",
+    "fen": "2r3k1/5ppp/8/8/8/4Q3/5PPP/6K1 w - - 0 1",
+    "solution": [
+      "Qe8+",
+      "Rxe8",
+      "Kf1"
+    ],
+    "theme": "defensive",
+    "rating": 1000,
+    "mateIn": 2,
+    "description": "Trade queens to neutralize the back-rank threat."
+  },
+  {
+    "id": "puzzle-032",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "solution": [
+      "Bg5",
+      "h6",
+      "Bh4"
+    ],
+    "theme": "pin",
+    "rating": 950,
+    "mateIn": 2,
+    "description": "Pin the knight to the queen and maintain pressure."
+  },
+  {
+    "id": "puzzle-033",
+    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+    "solution": [
+      "Bg5",
+      "Be6",
+      "Nd5"
+    ],
+    "theme": "pin",
+    "rating": 1250,
+    "mateIn": 2,
+    "description": "Exploit the pin on the f6 knight with Nd5."
+  },
+  {
+    "id": "puzzle-034",
+    "fen": "4r1k1/5ppp/8/8/3N4/8/5PPP/6K1 b - - 0 1",
+    "solution": [
+      "Re1#"
+    ],
+    "theme": "back-rank",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Back-rank mate with the rook on e1."
+  },
+  {
+    "id": "puzzle-035",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "solution": [
+      "Bb5",
+      "a6",
+      "Ba4"
+    ],
+    "theme": "opening",
+    "rating": 900,
+    "mateIn": 2,
+    "description": "Ruy Lopez — maintain the pin on c6."
+  },
+  {
+    "id": "puzzle-036",
+    "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+    "solution": [
+      "Bg5",
+      "Be7",
+      "e3"
+    ],
+    "theme": "development",
+    "rating": 1050,
+    "mateIn": 2,
+    "description": "Queen's Gambit Declined — develop bishop before e3."
+  },
+  {
+    "id": "puzzle-037",
+    "fen": "6k1/5ppp/8/8/8/2B5/5PPP/6K1 w - - 0 1",
+    "solution": [
+      "Kf1"
+    ],
+    "theme": "endgame",
+    "rating": 850,
+    "mateIn": 1,
+    "description": "Activate the king toward the center in the endgame."
+  },
+  {
+    "id": "puzzle-038",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+    "solution": [
+      "Nxe5",
+      "Nxe5",
+      "d4"
+    ],
+    "theme": "fork",
+    "rating": 1200,
+    "mateIn": 2,
+    "description": "Center fork trick — win back the piece with d4."
+  },
+  {
+    "id": "puzzle-039",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 3",
+    "solution": [
+      "Qxf7#"
+    ],
+    "theme": "opening-trap",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Early queen and bishop battery mates on f7."
+  },
+  {
+    "id": "puzzle-040",
+    "fen": "2kr3r/ppp2ppp/2n5/3q4/3P4/2N2Q2/PPP2PPP/R3R1K1 w - - 0 14",
+    "solution": [
+      "Qxd5",
+      "Rxd5",
+      "Nxd5"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 2,
+    "description": "Win a full rook with a queen trade and knight recapture."
+  },
+  {
+    "id": "puzzle-041",
+    "fen": "r2q1rk1/ppp2ppp/2n1bn2/3p4/3P4/2N1PN2/PPP2PPP/R1BQ1RK1 w - - 0 9",
+    "solution": [
+      "Ne5",
+      "Nxe5",
+      "dxe5"
+    ],
+    "theme": "tactics",
+    "rating": 1350,
+    "mateIn": 2,
+    "description": "Plant the knight on e5 and gain central space."
+  },
+  {
+    "id": "puzzle-042",
+    "fen": "5rk1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+    "solution": [
+      "Re8",
+      "Rxe8",
+      "Kf1"
+    ],
+    "theme": "endgame",
+    "rating": 1100,
+    "mateIn": 2,
+    "description": "Challenge the open file and simplify into a drawn pawn endgame."
+  },
+  {
+    "id": "puzzle-043",
+    "fen": "r1bq1rk1/ppp2ppp/2n2n2/3p4/1b1P4/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+    "solution": [
+      "a3",
+      "Bxc3",
+      "bxc3"
+    ],
+    "theme": "opening",
+    "rating": 1150,
+    "mateIn": 2,
+    "description": "Force the bishop to declare its intentions."
+  },
+  {
+    "id": "puzzle-044",
+    "fen": "3r2k1/5ppp/8/8/8/8/3Q1PPP/6K1 w - - 0 1",
+    "solution": [
+      "Qxd8#"
+    ],
+    "theme": "back-rank",
+    "rating": 850,
+    "mateIn": 1,
+    "description": "Capture the rook with back-rank checkmate."
+  },
+  {
+    "id": "puzzle-045",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
+    "solution": [
+      "O-O",
+      "O-O",
+      "d3"
+    ],
+    "theme": "development",
+    "rating": 1000,
+    "mateIn": 2,
+    "description": "Castle to safety and support the center with d3."
   }
 ]
