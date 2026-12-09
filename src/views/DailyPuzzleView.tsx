@@ -236,17 +236,27 @@ export default function DailyPuzzleView(): JSX.Element {
         </p>
       </div>
 
-      {feedback && (
-        <div style={{
-          textAlign: 'center', padding: '12px 20px', borderRadius: 8, marginBottom: 16,
+      <div
+        aria-live="polite"
+        style={{
+          minHeight: 48,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          padding: '10px 20px',
+          borderRadius: 8,
+          marginBottom: 16,
+          visibility: feedback ? 'visible' : 'hidden',
           background: feedback === 'correct' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)',
           border: `1px solid ${feedback === 'correct' ? '#4caf50' : '#f44336'}`,
           color: feedback === 'correct' ? '#4caf50' : '#f44336',
-          fontSize: 16, fontWeight: 500,
-        }}>
-          {feedbackMsg}
-        </div>
-      )}
+          fontSize: 16,
+          fontWeight: 500,
+        }}
+      >
+        {feedbackMsg || '\u00A0'}
+      </div>
 
       {solved && (
         <div style={{ textAlign: 'center', padding: 20, borderRadius: 12, background: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', marginBottom: 20 }}>

@@ -23,16 +23,16 @@
   },
   {
     "id": "puzzle-003",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/6P1/5N1b/PPPPPPBP/RNBQK2R w KQkq - 2 4",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
     "solution": [
-      "Bc4",
-      "Nxe5",
-      "Qe2+"
+      "Bc5",
+      "c3",
+      "Nf6"
     ],
-    "theme": "tactics",
+    "theme": "opening",
     "rating": 1000,
     "mateIn": 2,
-    "description": "Bc4 attacks f7, Nxe5 wins a piece, Qe2+ forks King and Bishop."
+    "description": "Giuoco Piano — develop the bishop to c5 and prepare Nf6."
   },
   {
     "id": "puzzle-004",
@@ -51,16 +51,14 @@
   },
   {
     "id": "puzzle-005",
-    "fen": "r1bqkb1r/pppp1ppp/5n2/4p3/1b2P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+    "fen": "6k1/5ppp/8/8/8/5N2/5PPP/4R1K1 w - - 0 1",
     "solution": [
-      "Bb5+",
-      "Bd7",
-      "Bxd7+"
+      "Re8#"
     ],
-    "theme": "exchange",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Pin and exchange the bad bishop."
+    "theme": "back-rank",
+    "rating": 850,
+    "mateIn": 1,
+    "description": "Back-rank mate with the rook on e8."
   },
   {
     "id": "puzzle-006",
@@ -78,44 +76,42 @@
   },
   {
     "id": "puzzle-007",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
     "solution": [
-      "Nf6",
-      "dxe5",
-      "Nxe4"
+      "exd5",
+      "Qxd5",
+      "Nc3"
     ],
-    "theme": "fork",
-    "rating": 1000,
+    "theme": "opening",
+    "rating": 900,
     "mateIn": 2,
-    "description": "Reynolds Attack — Black wins the d4 pawn after ...Nf6."
+    "description": "Scandinavian Defense — capture on d5 and develop Nc3 with tempo."
   },
   {
     "id": "puzzle-008",
-    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
     "solution": [
-      "Bb5+",
-      "Bd7",
-      "Bxd7+",
-      "Qxd7"
+      "a6",
+      "Ba4",
+      "Nf6"
     ],
-    "theme": "exchange",
-    "rating": 1100,
+    "theme": "opening",
+    "rating": 950,
     "mateIn": 2,
-    "description": "Scottish Game — White exchanges the bishop to damage Black's structure."
+    "description": "Morphy Defense — challenge the bishop with a6 and develop Nf6."
   },
   {
     "id": "puzzle-009",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 4 5",
+    "fen": "r2qk2r/ppp2ppp/2n1bn2/2b1p3/4P3/2NP1N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
     "solution": [
-      "Bb5",
-      "Bd7",
-      "Bxc6",
-      "bxc6"
+      "Be2",
+      "O-O",
+      "O-O"
     ],
-    "theme": "double-bishop",
-    "rating": 1200,
+    "theme": "development",
+    "rating": 950,
     "mateIn": 2,
-    "description": "Double the c-pawns after Bb5-Bd7-Bxc6."
+    "description": "Complete kingside development and castle to safety."
   },
   {
     "id": "puzzle-010",
@@ -130,43 +126,40 @@
   },
   {
     "id": "puzzle-011",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 5 5",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
     "solution": [
       "Qxf7#"
     ],
     "theme": "mate",
-    "rating": 700,
+    "rating": 800,
     "mateIn": 1,
-    "description": "Italian Game trap — Qxf7 is checkmate."
+    "description": "Queen and bishop battery delivers checkmate on f7."
   },
   {
     "id": "puzzle-012",
-    "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 3",
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
     "solution": [
-      "c4",
-      "dxc4",
-      "Nf3",
-      "c5",
-      "e5"
+      "e6",
+      "Nc3",
+      "Nf6"
     ],
-    "theme": "opening-trap",
-    "rating": 1100,
-    "mateIn": 3,
-    "description": "Dutch Defense — White punishes ...dxc4 with c4, then builds a strong center."
+    "theme": "opening",
+    "rating": 1000,
+    "mateIn": 2,
+    "description": "Queen's Gambit Declined — solid central setup."
   },
   {
     "id": "puzzle-013",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/6P1/5N1b/PPPP1PBP/RNBQK2R w KQkq - 3 5",
+    "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
     "solution": [
-      "Ng5",
-      "d5",
-      "exd5",
-      "Na5"
+      "Nf3",
+      "e6",
+      "Bg5"
     ],
-    "theme": "attacking-f7",
-    "rating": 1400,
+    "theme": "pin",
+    "rating": 1100,
     "mateIn": 2,
-    "description": "Fried Liver attack — Ng5 puts pressure on f7."
+    "description": "Develop the knight and pin f6 with Bg5."
   },
   {
     "id": "puzzle-014",
@@ -209,60 +202,53 @@
   },
   {
     "id": "puzzle-017",
-    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+    "fen": "4r1k1/5ppp/8/8/8/8/4QPPP/6K1 w - - 0 1",
     "solution": [
-      "Bb5+",
-      "Bd7",
-      "Bxd7+",
-      "Qxd7",
-      "O-O"
+      "Qxe8#"
     ],
-    "theme": "development",
-    "rating": 1200,
-    "mateIn": 3,
-    "description": "Scottish Game — castle after the bishop exchange."
+    "theme": "back-rank",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Capture the rook on e8 with back-rank checkmate."
   },
   {
     "id": "puzzle-018",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/1b1NP3/8/PPPP1PPP/RNBQKB1R w KQkq - 4 5",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 5",
     "solution": [
-      "Qe2",
-      "Bc5",
-      "O-O"
+      "O-O",
+      "O-O",
+      "d6"
     ],
     "theme": "development",
-    "rating": 1000,
+    "rating": 1050,
     "mateIn": 2,
-    "description": "Develop with Qe2, preparing to castle."
+    "description": "Castle to safety and reinforce e5 with d6."
   },
   {
     "id": "puzzle-019",
-    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3NP3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 5",
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
     "solution": [
-      "Nxe5",
       "d6",
-      "Nf3",
-      "Nxe4"
+      "d4",
+      "cxd4"
     ],
-    "theme": "tactics",
-    "rating": 1300,
+    "theme": "opening",
+    "rating": 1050,
     "mateIn": 2,
-    "description": "Scotch Game — Nxe5 wins a central pawn."
+    "description": "Sicilian Defense — prepare to trade the c-pawn for d4."
   },
   {
     "id": "puzzle-020",
-    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 3 4",
+    "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
     "solution": [
-      "Nf6",
-      "Bb5+",
-      "Bd7",
-      "Bxd7+",
-      "Qxd7"
+      "Nc3",
+      "Bg7",
+      "Be3"
     ],
-    "theme": "tactics",
-    "rating": 1200,
-    "mateIn": 3,
-    "description": "Four Knights with Bb5+ — White's best continuation."
+    "theme": "development",
+    "rating": 1100,
+    "mateIn": 2,
+    "description": "Sicilian Dragon setup — reinforce the d4 knight."
   },
   {
     "id": "puzzle-021",
@@ -279,30 +265,29 @@
   },
   {
     "id": "puzzle-022",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 4 5",
+    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
     "solution": [
-      "Qe2",
-      "d6",
-      "Bd3"
+      "Bg5",
+      "h6",
+      "Bh4"
     ],
-    "theme": "development",
-    "rating": 1100,
+    "theme": "pin",
+    "rating": 1150,
     "mateIn": 2,
-    "description": "Control the center with Qe2 and Bd3."
+    "description": "Pin the f6 knight and keep tension on the kingside."
   },
   {
     "id": "puzzle-023",
-    "fen": "r1bqkbnr/ppp2ppp/2np4/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
     "solution": [
-      "O-O",
-      "Bc5",
-      "c3",
-      "Nf6"
+      "Nxe5",
+      "d6",
+      "Nf3"
     ],
-    "theme": "opening",
-    "rating": 1000,
+    "theme": "tactics",
+    "rating": 1100,
     "mateIn": 2,
-    "description": "Scotch Game — castle and build with c3."
+    "description": "Petrov Defense — win the e5 pawn and retreat safely."
   },
   {
     "id": "puzzle-024",
