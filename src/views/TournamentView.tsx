@@ -3,13 +3,20 @@ import {
   computeStandings,
   loadTournament,
   resetTournament,
-  saveTournament,
-  simulateBotResult,
-  type MatchResult,
   type Tournament,
 } from '../tournaments';
 
-export const TournamentView: React.FC = () => {
+interface TournamentViewProps {
+  onPlayMatch: (matchId: string, humanColor: 'w' | 'b', botName: string, botLevel: number) => void;
+}
+
+const BOT_LEVELS: Record<string, number> = {
+  'bot-1': 2,
+  'bot-2': 4,
+  'bot-3': 6,
+};
+
+export const TournamentView: React.FC<TournamentViewProps> = ({ onPlayMatch }) => {
   const [tournament, setTournament] = useState<Tournament>(() => loadTournament());
 
   const standings = useMemo(() => computeStandings(tournament), [tournament]);
@@ -21,26 +28,6 @@ export const TournamentView: React.FC = () => {
 
   const currentMatches = tournament.rounds[tournament.currentRound] ?? [];
   const isFinished = tournament.currentRound >= tournament.rounds.length;
-
-  const recordHumanResult = (matchId: string, result: Exclude<MatchResult, 'pending'>) => {
-    const nextRounds = tournament.rounds.map((round, rIdx) => {
-      if (rIdx !== tournament.currentRound) return round;
-      return round.map((m) => {
-        if (m.id === matchId) return { ...m, result };
-        if (m.result === 'pending') return { ...m, result: simulateBotResult() };
-        return m;
-      });
-    });
-
-    const allDone = nextRounds[tournament.currentRound]?.every((m) => m.result !== 'pending');
-    const updated: Tournament = {
-      ...tournament,
-      rounds: nextRounds,
-      currentRound: allDone ? tournament.currentRound + 1 : tournament.currentRound,
-    };
-    saveTournament(updated);
-    setTournament(updated);
-  };
 
   const handleReset = () => {
     setTournament(resetTournament());
@@ -101,7 +88,12 @@ export const TournamentView: React.FC = () => {
               {currentMatches.map((m) => {
                 const whiteName = playerMap.get(m.whiteId) ?? m.whiteId;
                 const blackName = playerMap.get(m.blackId) ?? m.blackId;
-                const involvesHuman = m.whiteId === 'human' || m.blackId === 'human';
+                const humanIsWhite = m.whiteId === 'human';
+                const involvesHuman = humanIsWhite || m.blackId === 'human';
+                const botId = humanIsWhite ? m.blackId : m.whiteId;
+                const botName = humanIsWhite ? blackName : whiteName;
+                const botLevel = BOT_LEVELS[botId] ?? 3;
+
                 return (
                   <div key={m.id} style={{ padding: 12, borderRadius: 8, border: '1px solid rgba(255,255,255,0.1)' }}>
                     <div style={{ fontWeight: 600, marginBottom: 8 }}>
@@ -110,19 +102,15 @@ export const TournamentView: React.FC = () => {
                     {m.result !== 'pending' ? (
                       <div style={{ fontSize: 13, opacity: 0.8 }}>Result: {m.result}</div>
                     ) : involvesHuman ? (
-                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                        <button type="button" className="btn btn-primary btn-sm" onClick={() => recordHumanResult(m.id, '1-0')}>
-                          1-0 (White)
-                        </button>
-                        <button type="button" className="btn btn-sm" onClick={() => recordHumanResult(m.id, '1/2-1/2')}>
-                          ½-½ (Draw)
-                        </button>
-                        <button type="button" className="btn btn-sm" onClick={() => recordHumanResult(m.id, '0-1')}>
-                          0-1 (Black)
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => onPlayMatch(m.id, humanIsWhite ? 'w' : 'b', botName, botLevel)}
+                      >
+                        Play Match ♟️ ({humanIsWhite ? 'White' : 'Black'})
+                      </button>
                     ) : (
-                      <div style={{ fontSize: 13, opacity: 0.7 }}>Pending (auto-simulated on your result)</div>
+                      <div style={{ fontSize: 13, opacity: 0.7 }}>Pending (plays alongside your match)</div>
                     )}
                   </div>
                 );
