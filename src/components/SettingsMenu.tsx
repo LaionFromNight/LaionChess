@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useSettings, BOARD_THEMES, PIECE_SETS, ACCENT_SWATCHES,
-  type BoardTheme, type PieceSet,
+  type Accent, type BoardTheme, type PieceSet,
 } from '../settings/useSettings';
 
 interface SettingsMenuProps {
@@ -9,18 +9,14 @@ interface SettingsMenuProps {
   sections?: Array<'board' | 'pieces' | 'accent' | 'toggles'>;
 }
 
-function Check({ on }: { on: boolean }) {
-  return <span className="check">{on ? '✓' : ''}</span>;
-}
-
 export default function SettingsMenu({
   sections = ['board', 'pieces', 'accent', 'toggles'],
 }: SettingsMenuProps) {
   const { settings, setSetting } = useSettings();
   const [open, setOpen] = useState(false);
+  const [themeQuery, setThemeQuery] = useState('');
   const hostRef = useRef<HTMLDivElement>(null);
 
-  // Close on outside click.
   useEffect(() => {
     if (!open) return;
     const onDocClick = (e: MouseEvent) => {
@@ -30,6 +26,13 @@ export default function SettingsMenu({
     return () => document.removeEventListener('click', onDocClick, true);
   }, [open]);
 
+  const filteredThemes = useMemo(() => {
+    const q = themeQuery.trim().toLowerCase();
+    const keys = Object.keys(BOARD_THEMES) as BoardTheme[];
+    if (!q) return keys;
+    return keys.filter((k) => BOARD_THEMES[k].label.toLowerCase().includes(q) || k.toLowerCase().includes(q));
+  }, [themeQuery]);
+
   return (
     <div className="menu-host" ref={hostRef} style={{ position: 'relative' }}>
       <button
@@ -38,73 +41,176 @@ export default function SettingsMenu({
         title="Settings"
         aria-haspopup="true"
         aria-expanded={open}
-        onClick={(e) => { e.stopPropagation(); setOpen(o => !o); }}
+        onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}
       >⚙</button>
 
       {open && (
-        <div className="menu" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="menu"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            width: 340,
+            maxWidth: '90vw',
+            maxHeight: '78vh',
+            overflowY: 'auto',
+            padding: 14,
+            borderRadius: 12,
+            boxShadow: '0 18px 44px rgba(0,0,0,0.55)',
+          }}
+        >
           {sections.includes('board') && (
-            <>
-              <div className="menu-section">Board Theme</div>
-              {(Object.keys(BOARD_THEMES) as BoardTheme[]).map(key => (
-                <button
-                  key={key} type="button" className="menu-item"
-                  onClick={() => { setSetting('boardTheme', key); setOpen(false); }}
-                >
-                  <span>{BOARD_THEMES[key].label}</span>
-                  <Check on={settings.boardTheme === key} />
-                </button>
-              ))}
-              <hr className="menu-hr" />
-            </>
+            <div style={{ marginBottom: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <span className="menu-section" style={{ margin: 0 }}>Board Theme ({filteredThemes.length})</span>
+                <span style={{ fontSize: 11, opacity: 0.7 }}>{BOARD_THEMES[settings.boardTheme]?.label}</span>
+              </div>
+              <input
+                type="text"
+                value={themeQuery}
+                onChange={(e) => setThemeQuery(e.target.value)}
+                placeholder="Search 50 themes..."
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  padding: '6px 10px',
+                  marginBottom: 8,
+                  borderRadius: 8,
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  background: 'rgba(255,255,255,0.06)',
+                  color: 'inherit',
+                  fontSize: 12,
+                }}
+              />
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gap: 6,
+                  maxHeight: 220,
+                  overflowY: 'auto',
+                  paddingRight: 2,
+                }}
+              >
+                {filteredThemes.map((key) => {
+                  const t = BOARD_THEMES[key];
+                  const active = settings.boardTheme === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setSetting('boardTheme', key)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        padding: '6px 8px',
+                        borderRadius: 8,
+                        border: active ? '1px solid #4caf50' : '1px solid rgba(255,255,255,0.1)',
+                        background: active ? 'rgba(76, 175, 80, 0.16)' : 'rgba(255,255,255,0.03)',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        fontSize: 12,
+                      }}
+                    >
+                      <span
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: '1fr 1fr',
+                          width: 20,
+                          height: 20,
+                          borderRadius: 4,
+                          overflow: 'hidden',
+                          flexShrink: 0,
+                          border: '1px solid rgba(255,255,255,0.2)',
+                        }}
+                      >
+                        <span style={{ background: t.light }} />
+                        <span style={{ background: t.dark }} />
+                        <span style={{ background: t.dark }} />
+                        <span style={{ background: t.light }} />
+                      </span>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {t.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           )}
 
           {sections.includes('pieces') && (
-            <>
-              <div className="menu-section">Piece Set</div>
-              {(Object.keys(PIECE_SETS) as PieceSet[]).map(key => (
-                <button
-                  key={key} type="button" className="menu-item"
-                  onClick={() => { setSetting('pieceSet', key); setOpen(false); }}
-                >
-                  <span>{PIECE_SETS[key].label}</span>
-                  <Check on={settings.pieceSet === key} />
-                </button>
-              ))}
-              <hr className="menu-hr" />
-            </>
+            <div style={{ marginBottom: 14 }}>
+              <div className="menu-section" style={{ marginBottom: 6 }}>Piece Set</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {(Object.keys(PIECE_SETS) as PieceSet[]).map((key) => {
+                  const active = settings.pieceSet === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
+                      onClick={() => setSetting('pieceSet', key)}
+                    >
+                      {PIECE_SETS[key].label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           )}
 
           {sections.includes('accent') && (
-            <>
-              <div className="menu-section">UI Accent</div>
-              <div className="swatch-row">
-                {ACCENT_SWATCHES.map(({ value, color }) => (
-                  <button
-                    key={value} type="button" title={value}
-                    className={`swatch ${settings.accent === value ? 'sel' : ''}`}
-                    style={{ background: color }}
-                    onClick={() => setSetting('accent', value)}
-                  />
-                ))}
+            <div style={{ marginBottom: 14 }}>
+              <div className="menu-section" style={{ marginBottom: 6 }}>UI Accent</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {(Object.keys(ACCENT_SWATCHES) as Accent[]).map((key) => {
+                  const active = settings.accent === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
+                      onClick={() => setSetting('accent', key)}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <span
+                        style={{
+                          width: 10,
+                          height: 10,
+                          borderRadius: '50%',
+                          background: ACCENT_SWATCHES[key].color,
+                        }}
+                      />
+                      {ACCENT_SWATCHES[key].label}
+                    </button>
+                  );
+                })}
               </div>
-            </>
+            </div>
           )}
 
           {sections.includes('toggles') && (
-            <>
-              <hr className="menu-hr" />
-              <div className="menu-section">Board</div>
-              <button type="button" className="menu-item" onClick={() => setSetting('arrows', !settings.arrows)}>
-                <span>Hint arrows in Learn mode</span>
-                <Check on={settings.arrows} />
-              </button>
-              <button type="button" className="menu-item" onClick={() => setSetting('coords', !settings.coords)}>
-                <span>Coordinates</span>
-                <Check on={settings.coords} />
-              </button>
-              <div className="menu-note">Right-click drag draws arrows (Shift / Alt for colours). ← → ↑ ↓ navigate, F flips.</div>
-            </>
+            <div>
+              <div className="menu-section" style={{ marginBottom: 6 }}>Display</div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${settings.arrows ? 'btn-primary' : ''}`}
+                  onClick={() => setSetting('arrows', !settings.arrows)}
+                >
+                  Arrows: {settings.arrows ? 'On' : 'Off'}
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${settings.coords ? 'btn-primary' : ''}`}
+                  onClick={() => setSetting('coords', !settings.coords)}
+                >
+                  Coords: {settings.coords ? 'On' : 'Off'}
+                </button>
+              </div>
+            </div>
           )}
         </div>
       )}
