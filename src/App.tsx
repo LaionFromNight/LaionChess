@@ -44,6 +44,7 @@ import TrainerView from './views/TrainerView';
 import DailyPuzzleView from './views/DailyPuzzleView';
 import { AchievementsView } from './views/AchievementsView';
 import { AnalyticsView } from './views/AnalyticsView';
+import { BlunderTrackerView } from './views/BlunderTrackerView';
 import { dueSummary } from './courses/srs';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
@@ -145,7 +146,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -217,7 +218,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
-    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics'].includes(view)) {
+    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders'].includes(view)) {
       setActiveView(view);
     }
   }, []);
@@ -708,6 +709,7 @@ export default function App() {
     { view: 'daily-puzzle', label: 'Puzzle', icon: '🧩' },
     { view: 'achievements', label: 'Badges', icon: '🏆' },
     { view: 'analytics', label: 'Stats', icon: '📊' },
+    { view: 'blunders', label: 'Blunders', icon: '⚠️' },
     { view: 'analysis', label: 'Analysis', icon: '♟' },
     { view: 'vision', label: 'Vision', icon: '◉' },
     { view: 'endgames', label: 'Endgames', icon: '♚' },
@@ -888,6 +890,7 @@ export default function App() {
         )}
         {activeView === 'achievements' && <AchievementsView />}
         {activeView === 'analytics' && <AnalyticsView />}
+        {activeView === 'blunders' && <BlunderTrackerView />}
 
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
