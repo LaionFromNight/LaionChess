@@ -1037,3 +1037,38 @@ button.section-head:hover { color: var(--text-dim); }
 .due-card .badge { margin-left: 6px; }
 .srs-chip { font-size: 10px; font-family: var(--mono); padding: 1px 6px; border-radius: 8px; background: var(--surface-3); color: var(--text-faint); }
 .srs-chip.due { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+
+/* ── Global board stability, resize polish & piece visual effects ──────────── */
+html {
+  scrollbar-gutter: stable;
+}
+
+.board-main,
+.board-stage {
+  overflow-anchor: none;
+}
+
+.board-stage {
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.board-stage:hover {
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.board-stage img {
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.14s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  will-change: transform;
+}
+
+.board-stage img:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.board-toolbar {
+  min-height: 36px;
+}
