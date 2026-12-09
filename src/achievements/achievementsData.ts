@@ -1,0 +1,26 @@
+import type { AchievementDefinition } from './types';
+
+export const ACHIEVEMENTS: AchievementDefinition[] = [
+  { id: 'first-puzzle', title: 'First Step', description: 'Solve your first chess puzzle.', icon: '🧩', category: 'puzzles', target: 1 },
+  { id: 'puzzle-5', title: 'Tactical Warmup', description: 'Solve 5 chess puzzles.', icon: '🎯', category: 'puzzles', target: 5 },
+  { id: 'puzzle-10', title: 'Pattern Hunter', description: 'Solve 10 chess puzzles.', icon: '🦅', category: 'puzzles', target: 10 },
+  { id: 'puzzle-25', title: 'Quarter Century', description: 'Solve 25 chess puzzles.', icon: '🏅', category: 'puzzles', target: 25 },
+  { id: 'puzzle-40', title: 'Puzzle Master', description: 'Solve 40 chess puzzles.', icon: '👑', category: 'puzzles', target: 40 },
+  { id: 'back-rank-1', title: 'Back-Rank Specialist', description: 'Solve a back-rank mate puzzle.', icon: '🏰', category: 'puzzles', target: 1 },
+  { id: 'fork-1', title: 'Knight Forker', description: 'Solve a fork puzzle.', icon: '🐴', category: 'puzzles', target: 1 },
+  { id: 'pin-1', title: 'Pinning Down', description: 'Solve a pin puzzle.', icon: '📌', category: 'puzzles', target: 1 },
+  { id: 'gambit-1', title: 'Gambit Accepted', description: 'Solve a gambit puzzle.', icon: '⚡', category: 'puzzles', target: 1 },
+  { id: 'endgame-1', title: 'Endgame Technician', description: 'Solve an endgame puzzle.', icon: '♟️', category: 'puzzles', target: 1 },
+  { id: 'opening-trap-1', title: 'Trap Setter', description: 'Solve an opening-trap puzzle.', icon: '🕸️', category: 'puzzles', target: 1 },
+  { id: 'mate-1', title: 'Checkmate Artist', description: 'Solve a mate puzzle.', icon: '⚔️', category: 'puzzles', target: 1 },
+  { id: 'themes-3', title: 'Versatile Mind', description: 'Solve puzzles across 3 different themes.', icon: '🌈', category: 'mastery', target: 3 },
+  { id: 'themes-6', title: 'All-Rounder', description: 'Solve puzzles across 6 different themes.', icon: '🧠', category: 'mastery', target: 6 },
+  { id: 'themes-10', title: 'Grand Tactician', description: 'Solve puzzles across 10 different themes.', icon: '💎', category: 'mastery', target: 10 },
+  { id: 'first-course', title: 'Opening Student', description: 'Open your first opening course.', icon: '📖', category: 'openings', target: 1 },
+  { id: 'course-3', title: 'Repertoire Builder', description: 'Explore 3 opening courses.', icon: '📚', category: 'openings', target: 3 },
+  { id: 'course-5', title: 'Opening Explorer', description: 'Explore 5 opening courses.', icon: '🧭', category: 'openings', target: 5 },
+  { id: 'course-10', title: 'Encyclopedia', description: 'Explore 10 opening courses.', icon: '🏛️', category: 'openings', target: 10 },
+  { id: 'scholar', title: 'Dedicated Scholar', description: 'Unlock 5 achievements.', icon: '🎓', category: 'streak', target: 5 },
+  { id: 'veteran', title: 'Club Veteran', description: 'Unlock 10 achievements.', icon: '🛡️', category: 'streak', target: 10 },
+  { id: 'legend', title: 'LaionChess Legend', description: 'Unlock 18 achievements.', icon: '🏆', category: 'streak', target: 18 },
+];
