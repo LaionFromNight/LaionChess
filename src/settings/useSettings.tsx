@@ -8,7 +8,19 @@ export { BOARD_THEMES, type BoardTheme, type BoardThemeDef };
 
 // ── types ───────────────────────────────────────────────────────────────────
 export type Accent = 'cyan' | 'green' | 'magenta' | 'amber';
-export type PieceSet = 'classic' | 'merida' | 'alpha' | 'glyph';
+export type PieceSet =
+  | 'classic'
+  | 'merida'
+  | 'alpha'
+  | 'glyph'
+  | 'neon'
+  | 'gold'
+  | 'retro'
+  | 'glass'
+  | 'obsidian'
+  | 'pastel'
+  | 'sepia'
+  | 'emerald';
 
 export type ExplorerSpeed = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence';
 export const EXPLORER_SPEEDS: ExplorerSpeed[] = ['ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence'];
@@ -50,10 +62,18 @@ export type PieceSetDef =
 // public/pieces/LICENSES.md). Served from the app base so they work offline.
 const PIECES_DIR = `${import.meta.env.BASE_URL}pieces/`;
 export const PIECE_SETS: Record<PieceSet, PieceSetDef> = {
-  classic: { label: 'Classic (Cburnett)', kind: 'img', dir: PIECES_DIR + 'cburnett/' },
-  merida:  { label: 'Merida',             kind: 'img', dir: PIECES_DIR + 'merida/' },
-  alpha:   { label: 'Alpha',              kind: 'img', dir: PIECES_DIR + 'alpha/' },
-  glyph:   { label: 'Glyph (Unicode)',    kind: 'glyph' },
+  classic:  { label: 'Classic (Cburnett)', kind: 'img', dir: PIECES_DIR + 'cburnett/' },
+  merida:   { label: 'Merida',             kind: 'img', dir: PIECES_DIR + 'merida/' },
+  alpha:    { label: 'Alpha',              kind: 'img', dir: PIECES_DIR + 'alpha/' },
+  glyph:    { label: 'Glyph (Unicode)',    kind: 'glyph' },
+  neon:     { label: 'Neon Glow',          kind: 'img', dir: PIECES_DIR + 'alpha/' },
+  gold:     { label: 'Royal Gold',         kind: 'img', dir: PIECES_DIR + 'merida/' },
+  retro:    { label: '8-Bit Retro',        kind: 'img', dir: PIECES_DIR + 'alpha/' },
+  glass:    { label: 'Frosted Glass',      kind: 'img', dir: PIECES_DIR + 'cburnett/' },
+  obsidian: { label: 'Obsidian',           kind: 'img', dir: PIECES_DIR + 'merida/' },
+  pastel:   { label: 'Soft Pastel',        kind: 'img', dir: PIECES_DIR + 'cburnett/' },
+  sepia:    { label: 'Vintage Sepia',      kind: 'img', dir: PIECES_DIR + 'merida/' },
+  emerald:  { label: 'Emerald Tint',       kind: 'img', dir: PIECES_DIR + 'alpha/' },
 };
 
 export const ACCENT_SWATCHES: Array<{ value: Accent; color: string }> = [
@@ -111,6 +131,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   // Apply accent to <html data-accent> so CSS overrides recolor the whole UI.
   useEffect(() => {
     document.documentElement.dataset.accent = settings.accent;
+    document.documentElement.dataset.pieceSet = settings.pieceSet;
   }, [settings.accent]);
 
   // Persist on change.
