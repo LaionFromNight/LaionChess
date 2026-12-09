@@ -43,6 +43,7 @@ import { loadProgress, loadLastCourse, saveLastCourse } from './courses/progress
 import TrainerView from './views/TrainerView';
 import DailyPuzzleView from './views/DailyPuzzleView';
 import { AchievementsView } from './views/AchievementsView';
+import { AnalyticsView } from './views/AnalyticsView';
 import { dueSummary } from './courses/srs';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
@@ -144,7 +145,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -216,7 +217,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
-    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements'].includes(view)) {
+    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics'].includes(view)) {
       setActiveView(view);
     }
   }, []);
@@ -706,6 +707,7 @@ export default function App() {
     { view: 'openings', label: 'Openings', icon: '♘' },
     { view: 'daily-puzzle', label: 'Puzzle', icon: '🧩' },
     { view: 'achievements', label: 'Badges', icon: '🏆' },
+    { view: 'analytics', label: 'Stats', icon: '📊' },
     { view: 'analysis', label: 'Analysis', icon: '♟' },
     { view: 'vision', label: 'Vision', icon: '◉' },
     { view: 'endgames', label: 'Endgames', icon: '♚' },
@@ -885,6 +887,7 @@ export default function App() {
           <DailyPuzzleView onAnalysis={openAnalysisFromState} />
         )}
         {activeView === 'achievements' && <AchievementsView />}
+        {activeView === 'analytics' && <AnalyticsView />}
 
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
