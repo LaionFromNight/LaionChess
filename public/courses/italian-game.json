@@ -960,6 +960,62 @@
           "note": "Prepare O-O-O and a kingside pawn storm."
         }
       ]
+    },
+    {
+      "id": "giuoco-open-center",
+      "name": "Alternate repertoire — Giuoco Piano, Open Center",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "Bc4"},
+        {"san": "Bc5"},
+        {"san": "c3"},
+        {"san": "Nf6"},
+        {"san": "d4", "note": "Use c3 to support an immediate d4 break."},
+        {"san": "exd4"},
+        {"san": "cxd4"},
+        {"san": "Bb4+"},
+        {"san": "Nc3", "note": "Interpose the knight while developing it toward the center."},
+        {"san": "Nxe4"},
+        {"san": "O-O"},
+        {"san": "Bxc3"},
+        {"san": "d5", "note": "Hit the c6 knight with tempo after Black takes on c3."},
+        {"san": "Bf6"},
+        {"san": "Re1"},
+        {"san": "Ne7"},
+        {"san": "Rxe4", "note": "Take back the knight on e4 using the open file."}
+      ]
+    },
+    {
+      "id": "two-knights-polerio",
+      "name": "Alternate repertoire — Two Knights, Polerio Defense",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "Bc4"},
+        {"san": "Nf6"},
+        {"san": "Ng5", "note": "Attack f7 with the bishop and knight."},
+        {"san": "d5"},
+        {"san": "exd5"},
+        {"san": "Na5"},
+        {"san": "Bb5+", "note": "Use the bishop check before Black can take it with the a5 knight."},
+        {"san": "c6"},
+        {"san": "dxc6"},
+        {"san": "bxc6"},
+        {"san": "Be2", "note": "Withdraw the bishop from the c6 pawn’s attack and prepare to castle."},
+        {"san": "h6"},
+        {"san": "Nf3"},
+        {"san": "e4"},
+        {"san": "Ne5", "note": "Move the knight to e5 and then build a center with d4."},
+        {"san": "Bd6"},
+        {"san": "d4"}
+      ]
     }
   ]
 }
