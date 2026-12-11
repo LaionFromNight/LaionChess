@@ -1004,6 +1004,58 @@
           "note": "Castle — White is ready for e4."
         }
       ]
+    },
+    {
+      "id": "tarrasch-classical-iqp",
+      "name": "Tarrasch Defense — Réti Variation",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "Nc3"},
+        {"san": "c5"},
+        {"san": "cxd5", "note": "Exchange the c-pawn to expose Black’s d-pawn."},
+        {"san": "exd5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "g3", "note": "Prepare Bg2 to put long-term pressure on the center."},
+        {"san": "Nf6"},
+        {"san": "Bg2"},
+        {"san": "Be7"},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "dxc5", "note": "Exchange on c5 to leave Black with an isolated d5 pawn."},
+        {"san": "Bxc5"},
+        {"san": "Bg5", "note": "Pin the knight that helps defend d5."}
+      ]
+    },
+    {
+      "id": "qgd-exchange-carlsbad",
+      "name": "Alternate repertoire — QGD Exchange, Carlsbad Structure",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "Nc3"},
+        {"san": "Nf6"},
+        {"san": "cxd5", "note": "Choose the Exchange Variation and create an asymmetric pawn structure."},
+        {"san": "exd5"},
+        {"san": "Bg5", "note": "Develop the bishop before closing its diagonal with e3."},
+        {"san": "Be7"},
+        {"san": "e3"},
+        {"san": "O-O"},
+        {"san": "Bd3", "note": "Develop toward h7 while preparing to castle."},
+        {"san": "Nbd7"},
+        {"san": "Nf3"},
+        {"san": "Re8"},
+        {"san": "O-O"},
+        {"san": "Nf8"},
+        {"san": "Qc2", "note": "Connect the rooks and prepare to bring one to the semi-open c-file."}
+      ]
     }
   ]
 }
