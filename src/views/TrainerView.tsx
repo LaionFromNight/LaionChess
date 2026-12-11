@@ -18,7 +18,8 @@ import { toFen } from '../chess/fen';
 import { detectPlan } from '../chess/structures';
 import PlanCardView from '../components/PlanCardView';
 import { renderSanForMoveList } from '../chess/san';
-import type { Course } from '../courses/useCourses';
+import type { Course, CoursePly } from '../courses/useCourses';
+import trainerMessages from '../locales/trainer/en.json';
 import {
   loadProgress, saveProgress, countDone, type Progress, type TrainerMode,
 } from '../courses/progress';
@@ -104,6 +105,7 @@ export default function TrainerView({
   const [viewIdx, setViewIdx] = useState<number | null>(null); // null = live position
   const [selected, setSelected] = useState<Position | null>(null);
   const [done, setDone] = useState(false);
+  const [lineFailed, setLineFailed] = useState(false);
   const [mistakes, setMistakes] = useState(0);
   const [hintUsed, setHintUsed] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; sub?: string; tone?: 'ok' | 'bad' | 'info' }>({ text: '' });
@@ -234,22 +236,19 @@ export default function TrainerView({
     });
   }, [lineAt, course.id]);
 
-  const promptUser = useCallback(() => {
-    const ln = lineAt(lineIdxRef.current);
-    const expected = ln.plies[plyRef.current];
-    const mv = expected ? resolvePly(stateRef.current, expected) : null;
+  const promptUser = useCallback((expected: CoursePly, mv: ResolvedMove) => {
     plyMistakesRef.current = 0;
     setPieceHint(null);
     if (modeRef.current === 'learn') {
-      setFeedback({ text: expected?.note || 'Your move — find it.', sub: expected ? `Play ${expected.san}` : '', tone: 'info' });
-      setHintArrow(arrowsRef.current && mv ? { from: mv.from, to: mv.to, color: HINT_COLOR, width: 2.4 } : null);
+      setFeedback({ text: expected.note || 'Your move — find it.', sub: `Play ${expected.san}`, tone: 'info' });
+      setHintArrow(arrowsRef.current ? { from: mv.from, to: mv.to, color: HINT_COLOR, width: 2.4 } : null);
     } else {
       const mk = mistakesRef.current;
       const text = modeRef.current === 'drill' ? 'Your move — what does the repertoire say?' : 'Your move — recall the line.';
       setFeedback({ text, sub: mk ? `${mk} mistake${mk > 1 ? 's' : ''} so far` : '', tone: 'info' });
       setHintArrow(null);
     }
-  }, [lineAt]);
+  }, []);
 
   // Plays consecutive opponent plies, then prompts the user (or finishes the line).
   const replyLoop = useCallback(() => {
@@ -259,9 +258,18 @@ export default function TrainerView({
       const i = plyRef.current;
       const expected = ln.plies[i];
       if (!expected) { finishLine(); return; }
-      if (stateRef.current.currentTurn === userColor) { promptUser(); return; }
-      const mv = resolvePly(stateRef.current, expected);
-      if (!mv) { finishLine(); return; }
+      const state = stateRef.current;
+      const mv = resolvePly(state, expected);
+      if (!mv || state.board[mv.from.row][mv.from.col]?.color !== state.currentTurn
+        || !legalTargets(state, mv.from).some(to => same(to, mv.to))) {
+        doneRef.current = true;
+        setLineFailed(true);
+        setSelected(null);
+        setHintArrow(null);
+        setFeedback({ text: trainerMessages.invalidMove, sub: expected.san, tone: 'bad' });
+        return;
+      }
+      if (state.currentTurn === userColor) { promptUser(expected, mv); return; }
       later(() => {
         if (doneRef.current) return;
         const piece = stateRef.current.board[mv.from.row][mv.from.col];
@@ -291,6 +299,7 @@ export default function TrainerView({
     setMode(m);
     setSelected(null);
     setDone(false);
+    setLineFailed(false);
     setMistakes(0);
     setHintUsed(false);
     setWrongSquare(null);
@@ -385,7 +394,7 @@ export default function TrainerView({
     return true;
   }, [lineAt, playUserMove, wrongMove]);
 
-  const canInteract = !done && viewIdx === null && gameState.currentTurn === userColor;
+  const canInteract = !done && !lineFailed && viewIdx === null && gameState.currentTurn === userColor;
 
   const onSquareClick = useCallback((pos: Position) => {
     if (viewIdx !== null) { setViewIdx(null); return; } // reviewing → back to live
@@ -500,9 +509,9 @@ export default function TrainerView({
 
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 150 });
 
-  const learnDone = countDone(progress, 'learn');
-  const practiceDone = countDone(progress, 'practice');
-  const drillDone = countDone(progress, 'drill');
+  const learnDone = countDone(progress, 'learn', course.lines);
+  const practiceDone = countDone(progress, 'practice', course.lines);
+  const drillDone = countDone(progress, 'drill', course.lines);
   const counts: Record<TrainerMode, number> = { learn: learnDone, practice: practiceDone, drill: drillDone };
   const perfect = mistakes === 0 && !hintUsed;
   const plan = useMemo(() => (done ? detectPlan(gameState.board, userColor) : null), [done, gameState, userColor]);
@@ -639,7 +648,7 @@ export default function TrainerView({
           ))}
         </div>
 
-        <div className={`coach tone-${feedback.tone ?? 'info'}`}>
+        <div className={`coach tone-${feedback.tone ?? 'info'}`} role={lineFailed ? 'alert' : undefined}>
           <div className="avatar">♞</div>
           <div className="bubble">
             <p>{feedback.text}</p>

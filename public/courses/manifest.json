@@ -15,7 +15,7 @@
       "file": "kings-gambit.json",
       "name": "King's Gambit",
       "desc": "Aggressive 1.e4 e5 2.f4: sacrifice a pawn for rapid development and attack on the kingside.",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/5PP1/8/PPPPPKBP/RNBQN1B1 b kq - 0 3"
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2"
     },
     {
       "id": "four-knights",

@@ -31,8 +31,10 @@ export function saveProgress(courseId: string, progress: Progress): void {
   try { localStorage.setItem(progressKey(courseId), JSON.stringify(progress)); } catch { /* ignore */ }
 }
 
-export function countDone(progress: Progress, mode: TrainerMode): number {
-  return Object.values(progress[mode]).filter(Boolean).length;
+export function countDone(
+  progress: Progress, mode: TrainerMode, activeLines: ReadonlyArray<{ id: string }>,
+): number {
+  return activeLines.filter(({ id }) => progress[mode][id]).length;
 }
 
 /** Remembers the last opened course so Home can offer "continue training". */
