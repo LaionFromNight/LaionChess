@@ -875,6 +875,60 @@
           "note": "Retreat, keeping an eye on the e5 pawn for a later ...Qc7."
         }
       ]
+    },
+    {
+      "id": "winawer-warsaw",
+      "name": "Alternate repertoire — Winawer, Warsaw Variation",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e6"},
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "Nc3"},
+        {"san": "Bb4", "note": "Choose the Winawer and pin the c3 knight."},
+        {"san": "e5"},
+        {"san": "c5", "note": "Attack the base of White’s pawn chain on d4."},
+        {"san": "a3"},
+        {"san": "Bxc3+", "note": "Exchange the bishop and double the c-pawns."},
+        {"san": "bxc3"},
+        {"san": "Ne7"},
+        {"san": "Qg4"},
+        {"san": "O-O", "note": "Castle to move the king out of the center and put the rook behind f7."},
+        {"san": "Bd3"},
+        {"san": "Ng6"},
+        {"san": "h4"},
+        {"san": "f5", "note": "Attack the queen with tempo. Be ready for the en passant capture."},
+        {"san": "exf6"},
+        {"san": "Qxf6"}
+      ]
+    },
+    {
+      "id": "french-rubinstein-blackburne",
+      "name": "Alternate repertoire — Rubinstein, Blackburne Defense",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e6"},
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "Nc3"},
+        {"san": "dxe4", "note": "Release the central tension and choose steady development."},
+        {"san": "Nxe4"},
+        {"san": "Nd7", "note": "Develop the b8 knight to support a later knight trade on f6."},
+        {"san": "Nf3"},
+        {"san": "Ngf6"},
+        {"san": "Nxf6+"},
+        {"san": "Nxf6", "note": "Recapture with the knight and keep the kingside pawn structure intact."},
+        {"san": "Bd3"},
+        {"san": "c5", "note": "Challenge the d4 pawn before White can build around it."},
+        {"san": "O-O"},
+        {"san": "Be7"},
+        {"san": "dxc5"},
+        {"san": "O-O"},
+        {"san": "Qe2"},
+        {"san": "Bxc5", "note": "Recover the c5 pawn after finishing kingside development."}
+      ]
     }
   ]
 }
