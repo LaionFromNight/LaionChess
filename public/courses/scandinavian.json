@@ -838,6 +838,56 @@
           "note": "Kick the knight — Black is a pawn up in a sound position."
         }
       ]
+    },
+    {
+      "id": "scandi-qd6",
+      "name": "Alternate repertoire — Gubinsky–Melts Defense",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "d5"},
+        {"san": "exd5"},
+        {"san": "Qxd5"},
+        {"san": "Nc3"},
+        {"san": "Qd6", "note": "Retreat to d6 instead of a5, keeping an eye on d4."},
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "Nf3"},
+        {"san": "c6", "note": "Control b5 and prepare to develop the c8 bishop."},
+        {"san": "Be2"},
+        {"san": "Bf5", "note": "Develop the bishop outside the pawn chain before playing e6."},
+        {"san": "O-O"},
+        {"san": "e6"},
+        {"san": "Re1"},
+        {"san": "Be7"},
+        {"san": "Bf4"},
+        {"san": "Qd8", "note": "Retreat when the bishop attacks the queen from f4."}
+      ]
+    },
+    {
+      "id": "scandi-qd8",
+      "name": "Alternate repertoire — Queen Retreat to d8",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "d5"},
+        {"san": "exd5"},
+        {"san": "Qxd5"},
+        {"san": "Nc3"},
+        {"san": "Qd8", "note": "Put the queen back on d8 and focus on quick development."},
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "Nf3"},
+        {"san": "Bf5", "note": "Bring the bishop outside the pawn chain before playing e6."},
+        {"san": "Bc4"},
+        {"san": "e6", "note": "Block the bishop’s diagonal to f7 and prepare to castle."},
+        {"san": "O-O"},
+        {"san": "Be7"},
+        {"san": "Re1"},
+        {"san": "O-O"},
+        {"san": "Ne5"},
+        {"san": "Nbd7", "note": "Finish developing the knight and challenge the outpost on e5."}
+      ]
     }
   ]
 }
