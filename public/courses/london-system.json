@@ -782,6 +782,56 @@
           "note": "Support d4: the London structure holds firm."
         }
       ]
+    },
+    {
+      "id": "vs-early-bf5-queen-trade",
+      "name": "Early 2...Bf5 — Pressure on b7",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "Bf4"},
+        {"san": "Bf5"},
+        {"san": "e3"},
+        {"san": "e6"},
+        {"san": "c4", "note": "Challenge d5 directly instead of building the usual c3 setup."},
+        {"san": "c6"},
+        {"san": "Nc3"},
+        {"san": "Nf6"},
+        {"san": "Qb3", "note": "Put pressure on b7 after Black develops the bishop outside its pawn chain."},
+        {"san": "Qb6"},
+        {"san": "Qxb6", "note": "Trade queens and leave Black with doubled b-pawns."},
+        {"san": "axb6"},
+        {"san": "cxd5"},
+        {"san": "exd5"},
+        {"san": "Nf3"},
+        {"san": "Nbd7"},
+        {"san": "Bd3", "note": "Offer a bishop exchange before castling."}
+      ]
+    },
+    {
+      "id": "vs-e6-b6",
+      "name": "Against 2...e6 and ...b6 — Queenside Fianchetto",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "Bf4"},
+        {"san": "e6"},
+        {"san": "e3"},
+        {"san": "b6"},
+        {"san": "Nf3"},
+        {"san": "Bb7"},
+        {"san": "h3", "note": "Give the bishop a retreat to h2 before Black can chase it."},
+        {"san": "Be7"},
+        {"san": "Bd3", "note": "Develop toward h7 and prepare to castle."},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "c5"},
+        {"san": "c3", "note": "Reinforce d4 against Black’s c-pawn rather than resolving the center immediately."},
+        {"san": "d5"},
+        {"san": "Nbd2", "note": "Develop the knight and add support to e4."}
+      ]
     }
   ]
 }
