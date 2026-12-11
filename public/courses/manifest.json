@@ -35,8 +35,8 @@
       "id": "benoni-defense",
       "file": "benoni-defense.json",
       "name": "Benoni Defense",
-      "desc": "1.d4 c5: the Benoni — dynamic counterplay on the queenside. Modern Benoni, Classical and Austrian variants.",
-      "fen": "rnbqkbnr/pp3ppp/4p3/3p1B2/3P4/8/PPP1PPPP/RNBQK1NR w KQkq - 0 5"
+      "desc": "Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, with queenside counterplay and an alternate 1...c5 repertoire.",
+      "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
     },
     {
       "id": "trompowsky-attack",
