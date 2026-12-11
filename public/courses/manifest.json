@@ -28,8 +28,8 @@
       "id": "dutch-defense",
       "file": "dutch-defense.json",
       "name": "Dutch Defense",
-      "desc": "1.d4 f5: aggressive counterattacking system for Black. Covers Stonewall, Leningrad and Staunton Gambit.",
-      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2"
+      "desc": "1.d4 f5: fight for e4 with the Leningrad, Classical and Stonewall, and learn to answer early gambits.",
+      "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2"
     },
     {
       "id": "benoni-defense",
