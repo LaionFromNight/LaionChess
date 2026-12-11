@@ -1138,6 +1138,54 @@
           "note": "Castle — Black has a fine central share."
         }
       ]
+    },
+    {
+      "id": "fantasy-central-exchange",
+      "name": "Alternate repertoire — Fantasy with 3...dxe4",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c6"},
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "f3"},
+        {"san": "dxe4", "note": "Open the center before White completes development."},
+        {"san": "fxe4"},
+        {"san": "e5", "note": "Strike at d4 while White’s f-pawn is on e4."},
+        {"san": "Nf3"},
+        {"san": "Be6", "note": "Develop the light-squared bishop before the position closes."},
+        {"san": "c3"},
+        {"san": "Nd7"},
+        {"san": "Bd3"},
+        {"san": "Ngf6", "note": "Develop the second knight and prepare to castle."},
+        {"san": "O-O"},
+        {"san": "Be7"}
+      ]
+    },
+    {
+      "id": "two-knights-central-exchange",
+      "name": "Alternate repertoire — Two Knights with 3...dxe4",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c6"},
+        {"san": "Nc3"},
+        {"san": "d5"},
+        {"san": "Nf3"},
+        {"san": "dxe4", "note": "Choose a central exchange instead of pinning the knight on f3."},
+        {"san": "Nxe4"},
+        {"san": "Nf6", "note": "Challenge the knight on e4 immediately."},
+        {"san": "Nxf6+"},
+        {"san": "exf6", "note": "Accept doubled f-pawns, controlling e5 and opening the e-file."},
+        {"san": "d4"},
+        {"san": "Bd6", "note": "Develop the bishop toward h2 and clear the path for castling."},
+        {"san": "Bd3"},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "Re8", "note": "Place the rook on the open e-file once the king is safe."},
+        {"san": "c3"},
+        {"san": "Nd7"}
+      ]
     }
   ]
 }
