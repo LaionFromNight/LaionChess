@@ -2,28 +2,46 @@
   "id": "trompowsky-attack",
   "name": "Trompowsky Attack",
   "playAs": "w",
-  "description": "1.d4 Nf6 2.Bg5: the Trompowsky — aggressive bishop pin that avoids mainline theory. Covers Ruy Lopez Exchange (3...d5), Isolated Queen's Pawn (IQP) positions, and the Japanese Variation (2...Ne4).",
+  "description": "Challenge the f6 knight with 1.d4 Nf6 2.Bg5. Train the main retreats and exchanges, the Poisoned Pawn, and the Edge and Raptor alternatives.",
   "lines": [
     {
-      "id": "tromp-main",
-      "name": "Main Line — Classical Tromp",
+      "id": "tromp-ne4-bf4",
+      "name": "Main Line — 2...Ne4 and ...c5",
       "tag": "Main",
       "plies": [
-        { "san": "d4", "from": "d2", "to": "d4" },
-        { "san": "Nf6", "note": "Black develops naturally." },
-        { "san": "Bg5", "note": "Trompowsky: pin the knight; avoid mainline d4 openings." },
-        { "san": "Ne4", "note": "Japanese Variation: exchange the bishop." },
-        { "san": "Bxf6", "note": "Double Black's pawns; but White gains the bishop pair." },
-        { "san": "gxf6", "note": "Black accepts doubled pawns; open g-file." },
-        { "san": "Qd2", "note": "Develop and prepare e4 push." },
-        { "san": "d5", "note": "Establish a strong center." },
-        { "san": "e3", "note": "Solid development; prepare e4." },
-        { "san": "Bg7", "note": "Fianchetto the bishop." },
-        { "san": "f3", "note": "Support the center; prepare e4." },
-        { "san": "c6", "note": "Support the d5 pawn." },
-        { "san": "c3", "note": "Support d4; prepare e4." },
-        { "san": "e6", "note": "Solid development." },
-        { "san": "Nd2", "note": "Prepare f4 push; develop the knight." }
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "Ne4"},
+        {"san": "Bf4", "note": "Keep the bishop active on f4 while the knight is exposed."},
+        {"san": "c5"},
+        {"san": "f3", "note": "Drive the knight away and prepare e4."},
+        {"san": "Qa5+"},
+        {"san": "c3", "note": "Block the queen check and reinforce d4."},
+        {"san": "Nf6"},
+        {"san": "d5", "note": "Gain space now that the knight has retreated."},
+        {"san": "d6"},
+        {"san": "e4"}
+      ]
+    },
+    {
+      "id": "tromp-classical-exchange",
+      "name": "Classical Defense — Exchange on f6",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "e6"},
+        {"san": "Bxf6", "note": "Trade the bishop for the knight and draw Black’s queen out early."},
+        {"san": "Qxf6"},
+        {"san": "e3"},
+        {"san": "d5"},
+        {"san": "Nf3"},
+        {"san": "c5"},
+        {"san": "c3", "note": "Reinforce d4 before developing the b1 knight."},
+        {"san": "Nc6"},
+        {"san": "Nbd2"}
       ]
     },
     {
@@ -45,20 +63,105 @@
       ]
     },
     {
-      "id": "tromp-trap-nxe4",
-      "name": "Trap: 2...Ne4 3.Bxf6 gxf6? (Weak kingside)",
-      "tag": "Trap",
+      "id": "tromp-poisoned-pawn",
+      "name": "Poisoned Pawn Variation",
+      "tag": "Sideline",
       "plies": [
-        { "san": "d4", "from": "d2", "to": "d4" },
-        { "san": "Nf6", "note": "Black develops." },
-        { "san": "Bg5", "note": "Trompousky." },
-        { "san": "Ne4", "note": "Japanese Variation." },
-        { "san": "Bxf6", "note": "Double the pawns." },
-        { "san": "gxf6", "note": "Doubled f-pawns; kingside weakened." },
-        { "san": "Qe2+", "note": "Check; exploit the weakened kingside." },
-        { "san": "Qe7", "note": "Block; but the king is exposed." },
-        { "san": "Nc3", "note": "Develop with tempo." },
-        { "san": "d6", "note": "Solidify the center." }
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "c5"},
+        {"san": "d5", "note": "Gain space and make Black choose between development and the b-pawn."},
+        {"san": "Qb6"},
+        {"san": "Nc3", "note": "Develop even though b2 is under attack."},
+        {"san": "Qxb2"},
+        {"san": "Bd2", "note": "Retreat the bishop so the rook can use the open b-file."},
+        {"san": "Qb6"},
+        {"san": "e4"},
+        {"san": "d6"},
+        {"san": "Rb1", "note": "Attack the queen with tempo and activate the rook."},
+        {"san": "Qc7"},
+        {"san": "Nf3"}
+      ]
+    },
+    {
+      "id": "tromp-borg",
+      "name": "Borg Variation",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "Ne4"},
+        {"san": "Bf4", "note": "Use f4 as the active retreat against the knight."},
+        {"san": "g5"},
+        {"san": "Be5", "note": "Save the bishop and provoke another weakening pawn move."},
+        {"san": "f6"},
+        {"san": "Bg3"},
+        {"san": "h5"},
+        {"san": "h4", "note": "Challenge the kingside pawn advance before Black can close the file."},
+        {"san": "Nxg3"},
+        {"san": "fxg3"}
+      ]
+    },
+    {
+      "id": "tromp-fianchetto-exchange",
+      "name": "Fianchetto Defense — Exchange on f6",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "g6"},
+        {"san": "Bxf6", "note": "Double the f-pawns and clear the way for your central setup."},
+        {"san": "exf6"},
+        {"san": "e3"},
+        {"san": "Bg7"},
+        {"san": "c4", "note": "Build a broad center before Black organizes counterplay."},
+        {"san": "O-O"},
+        {"san": "Nc3"},
+        {"san": "d6"},
+        {"san": "Bd3"}
+      ]
+    },
+    {
+      "id": "tromp-edge",
+      "name": "Alternate repertoire — Edge Variation",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "Ne4"},
+        {"san": "Bh4", "note": "Keep the bishop on the h4–d8 diagonal instead of using the f4 retreat."},
+        {"san": "d5"},
+        {"san": "f3", "note": "Make the e4 knight retreat so you can claim the center."},
+        {"san": "Nf6"},
+        {"san": "Nc3"},
+        {"san": "Bf5"},
+        {"san": "e4"},
+        {"san": "dxe4"},
+        {"san": "fxe4", "note": "Recapture toward the center and attack the bishop on f5."}
+      ]
+    },
+    {
+      "id": "tromp-raptor",
+      "name": "Alternate repertoire — Raptor Variation",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
+        {"san": "Nf6"},
+        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
+        {"san": "Ne4"},
+        {"san": "h4", "note": "Let Black trade the knight for the bishop so your rook can use the h-file."},
+        {"san": "Nxg5"},
+        {"san": "hxg5", "note": "Open the h-file and use the g-pawn to control f6 and h6."},
+        {"san": "e5"},
+        {"san": "dxe5"},
+        {"san": "Nc6"},
+        {"san": "Nf3"},
+        {"san": "Qe7"},
+        {"san": "Nc3", "note": "Develop while keeping options for queenside castling."}
       ]
     }
   ]
