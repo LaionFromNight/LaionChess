@@ -49,8 +49,8 @@
       "id": "birds-opening",
       "file": "birds-opening.json",
       "name": "Bird's Opening",
-      "desc": "1.f4: Bird's Opening — aggressive flank opening that controls e5. Dutch, Stoltz-Grob and Haldex Gambit.",
-      "fen": "rnbqkbnr/ppp1pppp/8/3p4/5P2/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1"
+      "desc": "1.f4: control e5 from the flank. Train reversed Dutch setups, the From Gambit, and the Myers Defense.",
+      "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1"
     },
     {
       "id": "benko-gambit",
