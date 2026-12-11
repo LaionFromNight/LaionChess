@@ -1080,6 +1080,62 @@
           "note": "The knight lands on a strong outpost; Black is comfortable."
         }
       ]
+    },
+    {
+      "id": "amsterdam-f4",
+      "name": "Amsterdam Variation — 6.f4",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c5"},
+        {"san": "Nf3"},
+        {"san": "d6"},
+        {"san": "d4"},
+        {"san": "cxd4"},
+        {"san": "Nxd4"},
+        {"san": "Nf6"},
+        {"san": "Nc3"},
+        {"san": "a6"},
+        {"san": "f4"},
+        {"san": "e5", "note": "Hit the d4 knight before White can build an unrestricted pawn center."},
+        {"san": "Nf3"},
+        {"san": "Nbd7", "note": "Support e5 and develop the b8 knight."},
+        {"san": "Bd3"},
+        {"san": "Be7"},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "Kh1"},
+        {"san": "b5", "note": "Gain queenside space once the king is safe."}
+      ]
+    },
+    {
+      "id": "english-attack-e6",
+      "name": "Alternate repertoire — English Attack with 6...e6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c5"},
+        {"san": "Nf3"},
+        {"san": "d6"},
+        {"san": "d4"},
+        {"san": "cxd4"},
+        {"san": "Nxd4"},
+        {"san": "Nf6"},
+        {"san": "Nc3"},
+        {"san": "a6"},
+        {"san": "Be3"},
+        {"san": "e6", "note": "Choose a Scheveningen-style center instead of moving the pawn to e5."},
+        {"san": "f3"},
+        {"san": "b5", "note": "Gain space to attack on the queenside if White castles long."},
+        {"san": "Qd2"},
+        {"san": "Nbd7"},
+        {"san": "g4"},
+        {"san": "h6", "note": "Slow g5 before developing the c8 bishop."},
+        {"san": "O-O-O"},
+        {"san": "Bb7"},
+        {"san": "Kb1"},
+        {"san": "Rc8", "note": "Put the rook on the half-open c-file against the castled king."}
+      ]
     }
   ]
 }
