@@ -4,7 +4,7 @@
   "name": "Scotch Game",
   "author": "LaionChess",
   "playAs": "w",
-  "description": "A direct weapon against 1...e5 — open the center on move 3 and develop with tempo.",
+  "description": "Open the center with 3.d4 and develop with tempo. Train the Scotch main lines and choose the Göring or Scotch Gambit as an alternate repertoire.",
   "lines": [
     {
       "id": "main-bc5",
@@ -893,6 +893,54 @@
           "to": "g1",
           "note": "Castle — clearly more comfortable for White."
         }
+      ]
+    },
+    {
+      "id": "goring-gambit-accepted",
+      "name": "Alternate repertoire — Göring Gambit Accepted",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "d4"},
+        {"san": "exd4"},
+        {"san": "c3", "note": "Offer the c-pawn to develop quickly and open lines."},
+        {"san": "dxc3"},
+        {"san": "Nxc3", "note": "Develop the knight by recapturing and keep pressure on the center."},
+        {"san": "Bb4"},
+        {"san": "Bc4", "note": "Develop toward f7 and prepare to castle."},
+        {"san": "d6"},
+        {"san": "O-O"},
+        {"san": "Nf6"},
+        {"san": "Bg5"},
+        {"san": "O-O"},
+        {"san": "Nd5", "note": "Centralize the knight and attack the bishop on b4."}
+      ]
+    },
+    {
+      "id": "scotch-gambit-dubois-reti",
+      "name": "Alternate repertoire — Scotch Gambit against 4...Nf6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "d4"},
+        {"san": "exd4"},
+        {"san": "Bc4", "note": "Develop toward f7 and leave the d4 pawn for now."},
+        {"san": "Nf6"},
+        {"san": "O-O", "note": "Castle before opening the e-file."},
+        {"san": "Nxe4"},
+        {"san": "Re1", "note": "Attack the knight on e4 with the rook."},
+        {"san": "d5"},
+        {"san": "Bxd5"},
+        {"san": "Qxd5"},
+        {"san": "Nc3", "note": "Develop with tempo against the queen."},
+        {"san": "Qa5"},
+        {"san": "Nxe4", "note": "Capture the knight on e4 and keep the rook active on the e-file."}
       ]
     }
   ]
