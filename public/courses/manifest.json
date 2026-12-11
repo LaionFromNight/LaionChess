@@ -56,8 +56,8 @@
       "id": "benko-gambit",
       "file": "benko-gambit.json",
       "name": "Benko Gambit",
-      "desc": "1.d4 Nf6 2.c4 c5 3.Nf3 cxd4: sacrifice a pawn for long-term queenside pressure. Accepted and Modern variations.",
-      "fen": "rnbqkbnr/ppp1pppp/3p4/8/3Pp3/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 0 4"
+      "desc": "1.d4 Nf6 2.c4 c5 3.d5 b5: offer a pawn for long-term queenside pressure. Accepted and declined variations.",
+      "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4"
     },
     {
       "id": "italian-game",
