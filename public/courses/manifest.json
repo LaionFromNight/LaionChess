@@ -41,9 +41,9 @@
     {
       "id": "trompowsky-attack",
       "file": "trompowsky-attack.json",
-      "name": "Trompousky Attack",
-      "desc": "1.d4 Nf6 2.Bg5: aggressive bishop pin that avoids mainline theory. Classical, Japanese and Rubinstein variations.",
-      "fen": "rnbqkbnr/ppp1pppp/3p4/3P4/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 1 3"
+      "name": "Trompowsky Attack",
+      "desc": "1.d4 Nf6 2.Bg5: challenge the f6 knight and train bishop retreats, exchanges, and sharp alternatives.",
+      "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2"
     },
     {
       "id": "birds-opening",
