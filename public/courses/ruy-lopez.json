@@ -1002,6 +1002,68 @@
           "note": "White wins a pawn. If ...Bxe4 Nxe4 Nxe4, then Nd3 and f3 trap Black's pieces."
         }
       ]
+    },
+    {
+      "id": "ruy-exchange-f6",
+      "name": "Alternate repertoire — Exchange Variation with 5...f6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "Bb5"},
+        {"san": "a6"},
+        {"san": "Bxc6", "note": "Trade the bishop for the c6 knight and create doubled c-pawns."},
+        {"san": "dxc6"},
+        {"san": "O-O"},
+        {"san": "f6"},
+        {"san": "d4", "note": "Open the center before Black finishes developing."},
+        {"san": "exd4"},
+        {"san": "Nxd4"},
+        {"san": "Qd6"},
+        {"san": "Be3", "note": "Develop the bishop while keeping a grip on d4."},
+        {"san": "Bd7"},
+        {"san": "Nd2"},
+        {"san": "O-O-O"},
+        {"san": "Qe2", "note": "Connect the rooks and prepare to challenge Black’s king on the queenside."}
+      ]
+    },
+    {
+      "id": "ruy-marshall-accepted",
+      "name": "Marshall Attack Accepted — Main Line",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "Bb5"},
+        {"san": "a6"},
+        {"san": "Ba4"},
+        {"san": "Nf6"},
+        {"san": "O-O"},
+        {"san": "Be7"},
+        {"san": "Re1"},
+        {"san": "b5"},
+        {"san": "Bb3"},
+        {"san": "O-O"},
+        {"san": "c3", "note": "Prepare d4. Since Black castled before playing d6, be ready for the Marshall pawn break."},
+        {"san": "d5"},
+        {"san": "exd5", "note": "Accept the gambit and prepare for an attack against your castled king."},
+        {"san": "Nxd5"},
+        {"san": "Nxe5"},
+        {"san": "Nxe5"},
+        {"san": "Rxe5"},
+        {"san": "c6"},
+        {"san": "d4"},
+        {"san": "Bd6"},
+        {"san": "Re1", "note": "Return the rook to e1 before Black brings the queen to h4."},
+        {"san": "Qh4"},
+        {"san": "g3", "note": "Attack the queen and block the bishop’s diagonal from d6 to h2."},
+        {"san": "Qh3"},
+        {"san": "Be3", "note": "Develop and contest the attacking squares while keeping the g-pawn in place."}
+      ]
     }
   ]
 }
