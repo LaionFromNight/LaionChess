@@ -1105,6 +1105,64 @@
           "note": "Seize the center."
         }
       ]
+    },
+    {
+      "id": "maroczy-early-a5",
+      "name": "Alternate repertoire — Maróczy Bind with Early ...a5",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "d4"},
+        {"san": "cxd4"},
+        {"san": "Nxd4"},
+        {"san": "g6"},
+        {"san": "c4"},
+        {"san": "Bg7"},
+        {"san": "Be3"},
+        {"san": "Nf6"},
+        {"san": "Nc3"},
+        {"san": "O-O"},
+        {"san": "Be2"},
+        {"san": "a5", "note": "Choose early queenside expansion before committing the d-pawn."},
+        {"san": "O-O"},
+        {"san": "d6", "note": "Free the c8 bishop and support a later central break."},
+        {"san": "Qd2"},
+        {"san": "a4", "note": "Gain space and make a white b-pawn advance harder."},
+        {"san": "f3"},
+        {"san": "Be6", "note": "Develop the bishop where it can put pressure on c4."}
+      ]
+    },
+    {
+      "id": "bc4-immediate-d5",
+      "name": "Alternate repertoire — Open Dragon with Immediate ...d5",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "c5"},
+        {"san": "Nf3"},
+        {"san": "Nc6"},
+        {"san": "d4"},
+        {"san": "cxd4"},
+        {"san": "Nxd4"},
+        {"san": "g6"},
+        {"san": "Nc3"},
+        {"san": "Bg7"},
+        {"san": "Be3"},
+        {"san": "Nf6"},
+        {"san": "Bc4"},
+        {"san": "O-O"},
+        {"san": "Bb3"},
+        {"san": "d5", "note": "Use the accelerated move order to break in the center in one move."},
+        {"san": "exd5"},
+        {"san": "Na5", "note": "Attack the b3 bishop before recapturing on d5."},
+        {"san": "O-O"},
+        {"san": "Nxb3"},
+        {"san": "axb3"},
+        {"san": "Nxd5", "note": "Recover the d5 pawn after the bishop exchange."}
+      ]
     }
   ]
 }
