@@ -591,6 +591,52 @@
           "note": "Castle — a healthy Scotch-like position with a small space edge."
         }
       ]
+    },
+    {
+      "id": "vienna-meitner-mieses",
+      "name": "Meitner–Mieses Gambit — 4...Qf6",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nc3"},
+        {"san": "Nc6"},
+        {"san": "Bc4"},
+        {"san": "Bc5"},
+        {"san": "Qg4", "note": "Attack g7 before Black can castle."},
+        {"san": "Qf6"},
+        {"san": "Nd5", "note": "Attack the queen with the knight and threaten the fork on c7."},
+        {"san": "Qxf2+"},
+        {"san": "Kd1", "note": "Move out of check while keeping the pieces active."},
+        {"san": "g6"},
+        {"san": "Nh3", "note": "Attack the queen on f2 and open the rook’s route to f1."},
+        {"san": "Qf6"},
+        {"san": "Rf1", "note": "Bring the rook to the open f-file and attack the queen again."}
+      ]
+    },
+    {
+      "id": "vienna-mieses-fianchetto",
+      "name": "Alternate repertoire — Mieses Fianchetto",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nc3"},
+        {"san": "Nf6"},
+        {"san": "g3", "note": "Choose a kingside fianchetto instead of the Vienna Gambit."},
+        {"san": "d5"},
+        {"san": "exd5"},
+        {"san": "Nxd5"},
+        {"san": "Bg2", "note": "Develop the bishop to pressure the center."},
+        {"san": "Nxc3"},
+        {"san": "bxc3", "note": "Recapture toward the center and keep the d-pawn available for d4."},
+        {"san": "Bd6"},
+        {"san": "Nf3"},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "Re8"},
+        {"san": "d4", "note": "Challenge e5 once the king is safe."}
+      ]
     }
   ]
 }
