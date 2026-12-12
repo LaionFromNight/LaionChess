@@ -558,6 +558,76 @@
           "note": "Transpose to a Panov Attack — active pieces against an isolated-pawn position."
         }
       ]
+    },
+    {
+      "id": "symmetrical-botvinnik",
+      "name": "Alternate repertoire — Symmetrical English, Botvinnik Setup",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "c4"},
+        {"san": "c5"},
+        {"san": "Nc3"},
+        {"san": "Nc6"},
+        {"san": "g3"},
+        {"san": "g6"},
+        {"san": "Bg2"},
+        {"san": "Bg7"},
+        {"san": "e4", "note": "Use pawns on c4 and e4 to keep a firm hold on d5."},
+        {"san": "d6"},
+        {"san": "Nge2", "note": "Develop via e2 so the f-pawn remains free for f4."},
+        {"san": "Nf6"},
+        {"san": "d3", "note": "Support e4 and open a diagonal for the c1 bishop."},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "a6"},
+        {"san": "a4", "note": "Slow Black’s b5 break before deciding where to expand."}
+      ]
+    },
+    {
+      "id": "english-qgd-transposition",
+      "name": "1...e6 — Queen’s Gambit by Transposition",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "Nc3"},
+        {"san": "d5"},
+        {"san": "d4", "note": "Take space with d4 and transpose into a Queen’s Gambit Declined structure."},
+        {"san": "Nf6"},
+        {"san": "Nf3"},
+        {"san": "Be7"},
+        {"san": "Bg5", "note": "Develop the bishop before putting the e-pawn on e3."},
+        {"san": "O-O"},
+        {"san": "e3"},
+        {"san": "h6"},
+        {"san": "Bh4"},
+        {"san": "b6"},
+        {"san": "Bd3", "note": "Develop toward h7 and prepare to castle."},
+        {"san": "Bb7"},
+        {"san": "O-O"}
+      ]
+    },
+    {
+      "id": "english-queenside-fianchetto",
+      "name": "Against 1...b6 — Build the Center",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "c4"},
+        {"san": "b6"},
+        {"san": "Nc3"},
+        {"san": "Bb7"},
+        {"san": "e4", "note": "Occupy the center while the c3 knight supports e4."},
+        {"san": "e6"},
+        {"san": "d4"},
+        {"san": "Bb4"},
+        {"san": "Bd3", "note": "Develop and add a defender to e4 after the knight is pinned."},
+        {"san": "Nf6"},
+        {"san": "Ne2", "note": "Keep c3 supported and clear the way to castle."},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "d5"},
+        {"san": "cxd5", "note": "Resolve the pressure on c4 and leave a half-open c-file for the rook."}
+      ]
     }
   ]
 }
