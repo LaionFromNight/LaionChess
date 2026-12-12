@@ -1153,7 +1153,7 @@
         {"san": "cxd5"},
         {"san": "Nxd5"},
         {"san": "Bg2"},
-        {"san": "Nb6", "note": "Move the knight off the long diagonal and keep c5 in reach."},
+        {"san": "Nb6", "note": "Clear the d-file for the queen and keep the knight in control of d5."},
         {"san": "O-O"},
         {"san": "O-O"},
         {"san": "Nc3"},
