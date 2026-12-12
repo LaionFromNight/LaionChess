@@ -1262,6 +1262,60 @@
           "note": "Prepare ...b5 to hold the extra pawn."
         }
       ]
+    },
+    {
+      "id": "rubinstein-ne2",
+      "name": "Rubinstein — 6.Ne2",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "Nc3"},
+        {"san": "Bb4"},
+        {"san": "e3"},
+        {"san": "O-O"},
+        {"san": "Bd3"},
+        {"san": "d5"},
+        {"san": "Ne2"},
+        {"san": "c5", "note": "Challenge the center after White develops the king’s knight to e2."},
+        {"san": "O-O"},
+        {"san": "Nc6"},
+        {"san": "a3"},
+        {"san": "Bxc3", "note": "Exchange the bishop when a3 attacks it and bring the recapturing knight to c3."},
+        {"san": "Nxc3"},
+        {"san": "dxc4"},
+        {"san": "Bxc4"},
+        {"san": "cxd4", "note": "Resolve the pawn tension to leave White with an isolated pawn on d4."},
+        {"san": "exd4"},
+        {"san": "Nd5", "note": "Blockade the isolated d-pawn and attack the c3 knight."}
+      ]
+    },
+    {
+      "id": "classical-qc2-d5",
+      "name": "Alternate repertoire — Classical with 4...d5",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "Nc3"},
+        {"san": "Bb4"},
+        {"san": "Qc2"},
+        {"san": "d5", "note": "Challenge White’s center before castling."},
+        {"san": "a3"},
+        {"san": "Bxc3+"},
+        {"san": "Qxc3"},
+        {"san": "Ne4", "note": "Attack the queen on c3 with the knight."},
+        {"san": "Qc2"},
+        {"san": "c5", "note": "Use the tempo from the queen retreat to challenge d4."},
+        {"san": "dxc5"},
+        {"san": "Nc6"},
+        {"san": "Nf3"},
+        {"san": "O-O", "note": "Castle after both knights have entered play."}
+      ]
     }
   ]
 }
