@@ -1058,6 +1058,58 @@
           "note": "Strike the center — e5 is now defended three times."
         }
       ]
+    },
+    {
+      "id": "averbakh-immediate-e6",
+      "name": "Alternate repertoire — Averbakh with Immediate ...e6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "g6"},
+        {"san": "Nc3"},
+        {"san": "Bg7"},
+        {"san": "e4"},
+        {"san": "d6"},
+        {"san": "Be2"},
+        {"san": "O-O"},
+        {"san": "Bg5"},
+        {"san": "c5", "note": "Attack d4 before White can build behind the bishop on g5."},
+        {"san": "d5"},
+        {"san": "e6", "note": "Challenge the advanced d5 pawn immediately."},
+        {"san": "Qd2"},
+        {"san": "exd5"},
+        {"san": "exd5"},
+        {"san": "Re8", "note": "Use the open e-file to put pressure on White’s uncastled king."},
+        {"san": "Nf3"},
+        {"san": "a6", "note": "Prepare queenside counterplay with b5."}
+      ]
+    },
+    {
+      "id": "makogonov-karpov",
+      "name": "Makogonov Variation — 6.Be3 Karpov System",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "g6"},
+        {"san": "Nc3"},
+        {"san": "Bg7"},
+        {"san": "e4"},
+        {"san": "d6"},
+        {"san": "h3"},
+        {"san": "O-O", "note": "Castle before choosing a central break against the h3 setup."},
+        {"san": "Be3"},
+        {"san": "e5", "note": "Challenge d4 before White can push g4."},
+        {"san": "d5"},
+        {"san": "c6", "note": "Undermine the d5 pawn from the queenside."},
+        {"san": "Bd3"},
+        {"san": "cxd5"},
+        {"san": "cxd5"},
+        {"san": "Nh5", "note": "Move the knight to h5 to clear the f-pawn for counterplay."}
+      ]
     }
   ]
 }
