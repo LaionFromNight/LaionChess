@@ -892,6 +892,60 @@
           "note": "Castle — the Closed Catalan."
         }
       ]
+    },
+    {
+      "id": "open-a6-b5-bb7",
+      "name": "Open Catalan — Pressure on the b5 Pawn",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "g3"},
+        {"san": "d5"},
+        {"san": "Bg2"},
+        {"san": "dxc4"},
+        {"san": "Nf3"},
+        {"san": "a6"},
+        {"san": "O-O"},
+        {"san": "b5"},
+        {"san": "a4", "note": "Attack the b5 pawn before Black secures the queenside."},
+        {"san": "Bb7"},
+        {"san": "axb5"},
+        {"san": "axb5"},
+        {"san": "Rxa8", "note": "Trade rooks while the a-file is open and Black’s bishop can be drawn away."},
+        {"san": "Bxa8"},
+        {"san": "Nc3", "note": "Develop with pressure on b5."},
+        {"san": "b4"},
+        {"san": "Na4", "note": "Move the knight to a4 and keep an eye on c5."}
+      ]
+    },
+    {
+      "id": "closed-c6-c5",
+      "name": "Closed Catalan — Against the ...c5 Break",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "e6"},
+        {"san": "g3"},
+        {"san": "d5"},
+        {"san": "Bg2"},
+        {"san": "Be7"},
+        {"san": "Nf3"},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "c6"},
+        {"san": "Qc2", "note": "Defend c4 and clear d1 for a rook."},
+        {"san": "Nbd7"},
+        {"san": "Nbd2", "note": "Develop the knight to support e4 without blocking the queen."},
+        {"san": "c5"},
+        {"san": "dxc5", "note": "Exchange the d-pawn before Black can increase the pressure on it."},
+        {"san": "Bxc5"},
+        {"san": "a3", "note": "Prepare b4 to gain space against the bishop on c5."}
+      ]
     }
   ]
 }
