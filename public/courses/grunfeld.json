@@ -1109,6 +1109,60 @@
           "note": "Undermine the d5-pawn."
         }
       ]
+    },
+    {
+      "id": "russian-byrne",
+      "name": "Alternate repertoire — Russian, Byrne Variation",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "g6"},
+        {"san": "Nc3"},
+        {"san": "d5"},
+        {"san": "Nf3"},
+        {"san": "Bg7"},
+        {"san": "Qb3"},
+        {"san": "dxc4"},
+        {"san": "Qxc4"},
+        {"san": "O-O"},
+        {"san": "e4"},
+        {"san": "Nc6", "note": "Choose active knight development instead of the Hungarian ...a6."},
+        {"san": "Be2"},
+        {"san": "Bg4", "note": "Put pressure on the f3 knight and the d4 pawn behind it."},
+        {"san": "Be3"},
+        {"san": "Nd7", "note": "Reroute the f6 knight so the g7 bishop can pressure d4."},
+        {"san": "O-O"},
+        {"san": "Nb6", "note": "Attack the queen on c4 with tempo."}
+      ]
+    },
+    {
+      "id": "fianchetto-nb6-c5",
+      "name": "Fianchetto Grünfeld — The ...c5 Break",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "d4"},
+        {"san": "Nf6"},
+        {"san": "c4"},
+        {"san": "g6"},
+        {"san": "Nf3"},
+        {"san": "Bg7"},
+        {"san": "g3"},
+        {"san": "d5"},
+        {"san": "cxd5"},
+        {"san": "Nxd5"},
+        {"san": "Bg2"},
+        {"san": "Nb6", "note": "Clear the d-file for the queen and keep the knight in control of d5."},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "Nc3"},
+        {"san": "c5", "note": "Challenge the d4 pawn before White can build behind it."},
+        {"san": "dxc5"},
+        {"san": "Qxd1", "note": "Trade queens along the newly opened d-file."},
+        {"san": "Rxd1"},
+        {"san": "Na6", "note": "Develop the remaining knight and threaten the pawn on c5."}
+      ]
     }
   ]
 }
