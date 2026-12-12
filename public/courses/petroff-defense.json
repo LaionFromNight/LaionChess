@@ -867,6 +867,60 @@
           "note": "Solid."
         }
       ]
+    },
+    {
+      "id": "cochrane-center",
+      "name": "Cochrane Gambit — Center Variation",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nf6"},
+        {"san": "Nxe5"},
+        {"san": "d6"},
+        {"san": "Nxf7"},
+        {"san": "Kxf7", "note": "Accept the knight and plan how to bring the king back to safety."},
+        {"san": "d4"},
+        {"san": "Be7"},
+        {"san": "Nc3"},
+        {"san": "Re8", "note": "Put the rook on the e-file and free f8 for the bishop."},
+        {"san": "Bd3"},
+        {"san": "Kg8", "note": "Tuck the king away before committing to a central break."},
+        {"san": "O-O"},
+        {"san": "Nc6"},
+        {"san": "Be3"},
+        {"san": "Bf8", "note": "Bring the bishop back to cover the king while keeping the extra piece."}
+      ]
+    },
+    {
+      "id": "classical-bd6",
+      "name": "Alternate repertoire — Classical with 6...Bd6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4"},
+        {"san": "e5"},
+        {"san": "Nf3"},
+        {"san": "Nf6"},
+        {"san": "Nxe5"},
+        {"san": "d6"},
+        {"san": "Nf3"},
+        {"san": "Nxe4"},
+        {"san": "d4"},
+        {"san": "d5"},
+        {"san": "Bd3"},
+        {"san": "Bd6", "note": "Develop the bishop toward h2 instead of bringing out the b8 knight."},
+        {"san": "O-O"},
+        {"san": "O-O"},
+        {"san": "c4"},
+        {"san": "c6", "note": "Reinforce d5 before White increases the pressure."},
+        {"san": "Nc3"},
+        {"san": "Nxc3", "note": "Exchange on c3 and make White recapture with the b-pawn."},
+        {"san": "bxc3"},
+        {"san": "dxc4"},
+        {"san": "Bxc4"},
+        {"san": "Bg4", "note": "Develop the bishop with a pin against the queen."}
+      ]
     }
   ]
 }
