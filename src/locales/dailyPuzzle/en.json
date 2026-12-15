@@ -1,0 +1,9 @@
+{
+  "todayBadge": "Today's puzzle",
+  "practiceBadge": "Extra practice",
+  "solvedTodayLine": "Solved today at {time} · {moves} moves — review the solution or practice more.",
+  "backToToday": "← Back to today's puzzle",
+  "practiceAnother": "Practice another puzzle →",
+  "nextPuzzle": "Next puzzle →",
+  "homeSolvedToday": "Solved today ✓ — a new one comes tomorrow."
+}
