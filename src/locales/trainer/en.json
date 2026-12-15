@@ -1,3 +1,9 @@
 {
-  "invalidMove": "This line contains an illegal move. Choose another line or restart."
+  "invalidMove": "This line contains an illegal move. Choose another line or restart.",
+  "drillRepertoireLabel": "Repertoire",
+  "drillScopeMain": "Main",
+  "drillScopeAll": "All lines",
+  "drillScopeMainHint": "Drill draws only from the main repertoire — alternate lines stay out of this session.",
+  "drillScopeAllHint": "Drill also draws alternate repertoire lines — they mix into retries and reviews.",
+  "drillScopeExcluded": "Out of the current repertoire — switch to All lines to drill it."
 }
