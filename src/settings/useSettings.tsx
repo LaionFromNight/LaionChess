@@ -76,11 +76,11 @@ export const PIECE_SETS: Record<PieceSet, PieceSetDef> = {
   emerald:  { label: 'Emerald Tint',       kind: 'img', dir: PIECES_DIR + 'alpha/' },
 };
 
-export const ACCENT_SWATCHES: Array<{ value: Accent; color: string }> = [
-  { value: 'cyan',    color: '#5cc8e8' },
-  { value: 'green',   color: '#4fc98a' },
-  { value: 'magenta', color: '#b99af5' },
-  { value: 'amber',   color: '#e8b64c' },
+export const ACCENT_SWATCHES: Array<{ value: Accent; color: string; label: string }> = [
+  { value: 'cyan',    color: '#5cc8e8', label: 'Cyan' },
+  { value: 'green',   color: '#4fc98a', label: 'Green' },
+  { value: 'magenta', color: '#b99af5', label: 'Magenta' },
+  { value: 'amber',   color: '#e8b64c', label: 'Amber' },
 ];
 
 // ── persistence ───────────────────────────────────────────────────────────────

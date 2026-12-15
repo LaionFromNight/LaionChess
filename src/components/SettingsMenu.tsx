@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useSettings, BOARD_THEMES, PIECE_SETS, ACCENT_SWATCHES,
-  type Accent, type BoardTheme, type PieceSet,
+  type BoardTheme, type PieceSet,
 } from '../settings/useSettings';
 
 interface SettingsMenuProps {
@@ -165,14 +165,14 @@ export default function SettingsMenu({
             <div style={{ marginBottom: 14 }}>
               <div className="menu-section" style={{ marginBottom: 6 }}>UI Accent</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {(Object.keys(ACCENT_SWATCHES) as Accent[]).map((key) => {
-                  const active = settings.accent === key;
+                {ACCENT_SWATCHES.map((swatch) => {
+                  const active = settings.accent === swatch.value;
                   return (
                     <button
-                      key={key}
+                      key={swatch.value}
                       type="button"
                       className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
-                      onClick={() => setSetting('accent', key)}
+                      onClick={() => setSetting('accent', swatch.value)}
                       style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                     >
                       <span
@@ -180,10 +180,10 @@ export default function SettingsMenu({
                           width: 10,
                           height: 10,
                           borderRadius: '50%',
-                          background: ACCENT_SWATCHES[key].color,
+                          background: swatch.color,
                         }}
                       />
-                      {ACCENT_SWATCHES[key].label}
+                      {swatch.label}
                     </button>
                   );
                 })}
