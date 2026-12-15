@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "validate:courses": "tsx scripts/validate-courses.ts",
     "preview": "vite preview",
     "server": "node server/book-server.mjs",
     "script": "node server/book-script.mjs",
@@ -25,6 +26,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vite": "^8.0.10"
   }

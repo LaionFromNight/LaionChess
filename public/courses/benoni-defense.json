@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "benoni-defense",
   "name": "Benoni Defense",
   "playAs": "b",
