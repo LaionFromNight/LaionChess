@@ -1,10 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   computeStandings,
+  isBotResolutionActive,
   loadTournament,
   resetTournament,
+  subscribeTournament,
   type Tournament,
 } from '../tournaments';
+import tournamentMessages from '../locales/tournament/en.json';
 
 interface TournamentViewProps {
   onPlayMatch: (matchId: string, humanColor: 'w' | 'b', botName: string, botLevel: number) => void;
@@ -18,6 +21,13 @@ const BOT_LEVELS: Record<string, number> = {
 
 export const TournamentView: React.FC<TournamentViewProps> = ({ onPlayMatch }) => {
   const [tournament, setTournament] = useState<Tournament>(() => loadTournament());
+  const [resolving, setResolving] = useState(isBotResolutionActive());
+
+  // Bot-vs-bot games resolve in the background; re-read whenever the store changes.
+  useEffect(() => subscribeTournament(() => {
+    setTournament(loadTournament());
+    setResolving(isBotResolutionActive());
+  }), []);
 
   const standings = useMemo(() => computeStandings(tournament), [tournament]);
   const playerMap = useMemo(() => {
@@ -100,7 +110,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({ onPlayMatch }) =
                       {whiteName} vs {blackName}
                     </div>
                     {m.result !== 'pending' ? (
-                      <div style={{ fontSize: 13, opacity: 0.8 }}>Result: {m.result}</div>
+                      <div style={{ fontSize: 13, opacity: 0.8 }}>
+                        {tournamentMessages.result.replace('{result}', m.result)}
+                        {m.game && (
+                          <div style={{ opacity: 0.7, marginTop: 2 }}>
+                            {tournamentMessages.gameInfo.replace('{moves}', String(Math.ceil(m.game.moves.length / 2)))}
+                          </div>
+                        )}
+                      </div>
                     ) : involvesHuman ? (
                       <button
                         type="button"
@@ -110,7 +127,9 @@ export const TournamentView: React.FC<TournamentViewProps> = ({ onPlayMatch }) =
                         Play Match ♟️ ({humanIsWhite ? 'White' : 'Black'})
                       </button>
                     ) : (
-                      <div style={{ fontSize: 13, opacity: 0.7 }}>Pending (plays alongside your match)</div>
+                      <div style={{ fontSize: 13, opacity: 0.7 }}>
+                        {resolving ? tournamentMessages.botGamePlaying : tournamentMessages.pendingBotMatch}
+                      </div>
                     )}
                   </div>
                 );

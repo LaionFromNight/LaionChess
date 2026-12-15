@@ -1,0 +1,6 @@
+{
+  "result": "Result: {result}",
+  "gameInfo": "{moves}-move game · Stockfish",
+  "pendingBotMatch": "Pending (plays alongside your match)",
+  "botGamePlaying": "Playing Stockfish game…"
+}
