@@ -911,7 +911,7 @@ export default function App() {
         )}
 
         {activeView === 'daily-puzzle' && (
-          <DailyPuzzleView onAnalysis={openAnalysisFromState} />
+          <DailyPuzzleView />
         )}
         {activeView === 'achievements' && <AchievementsView />}
         {activeView === 'analytics' && <AnalyticsView />}
@@ -923,7 +923,7 @@ export default function App() {
               openSparring(
                 {
                   fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-                  you: humanColor,
+                  you: humanColor === 'w' ? 'white' : 'black',
                   title: `Tourney: vs ${botName}`,
                   goal: 'win',
                   level: botLevel,

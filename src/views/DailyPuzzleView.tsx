@@ -50,7 +50,7 @@ export async function fetchRandomPuzzle(): Promise<Puzzle | null> {
   return puzzles[dayOfYear % puzzles.length];
 }
 
-export default function DailyPuzzleView(): JSX.Element {
+export default function DailyPuzzleView() {
   const { settings } = useSettings();
   const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
 
