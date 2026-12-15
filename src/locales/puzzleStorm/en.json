@@ -1,0 +1,17 @@
+{
+  "badge": "Puzzle Storm",
+  "intro": "Solve as many puzzles as you can before the clock runs out. A correct solve adds time and grows your streak; a miss resets the streak.",
+  "start": "Start storm",
+  "time": "Time",
+  "solved": "Solved",
+  "streak": "Streak",
+  "best": "Best",
+  "bonus": "+{s}s",
+  "overTitle": "Storm over",
+  "resultLine": "You solved {score} puzzle{plural} · best streak {streak}",
+  "newBest": "New personal best!",
+  "bestLine": "Personal best — {score} solved · {streak} streak",
+  "playAgain": "Play again",
+  "back": "← Back to puzzle",
+  "flip": "⇅ Flip Board"
+}

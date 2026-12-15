@@ -8,6 +8,7 @@ import { pieceSrc } from '../board/pieceSrc';
 import { recordPuzzleSolved } from '../achievements/achievementStore';
 import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puzzles/dailyState';
 import dailyMessages from '../locales/dailyPuzzle/en.json';
+import PuzzleStormView from './PuzzleStormView';
 
 export interface Puzzle {
   id: string;
@@ -76,6 +77,7 @@ export default function DailyPuzzleView() {
   const [dailyPuzzleId, setDailyPuzzleId] = useState<string | null>(null);
   const [restoredRecord, setRestoredRecord] = useState<DailyPuzzleRecord | null>(null);
   const wasRestoredRef = useRef(false);
+  const [stormMode, setStormMode] = useState(false);
 
   useEffect(() => {
     const onResize = () => setWinWidth(window.innerWidth);
@@ -262,6 +264,8 @@ export default function DailyPuzzleView() {
     ? new Date(restoredRecord.solvedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : '';
 
+  if (stormMode) return <PuzzleStormView onExit={() => setStormMode(false)} />;
+
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
       <div style={{ textAlign: 'center', marginBottom: 20 }}>
@@ -432,12 +436,17 @@ export default function DailyPuzzleView() {
             <div style={{ textAlign: 'center', padding: 40, color: '#f44336' }}>{error}</div>
           )}
 
-          {!solved && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <button className="btn btn-sm" type="button" onClick={handleFlip}>⇅ Flip Board</button>
-              <button className="btn btn-sm" type="button" onClick={handleRestart}>↻ Restart</button>
-            </div>
-          )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <button className="btn btn-primary btn-sm" type="button" onClick={() => setStormMode(true)}>
+              {dailyMessages.playStorm}
+            </button>
+            {!solved && (
+              <>
+                <button className="btn btn-sm" type="button" onClick={handleFlip}>⇅ Flip Board</button>
+                <button className="btn btn-sm" type="button" onClick={handleRestart}>↻ Restart</button>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
