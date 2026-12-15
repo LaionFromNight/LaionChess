@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, PieceColor, PieceType, Position } from '../chess/types';
 import { executeMove, findKing, getLegalMoves } from '../chess/logic';
 import { parseFen, toFen } from '../chess/fen';
+import { detectTerminal } from '../chess/terminal';
 import { renderSanForMoveList } from '../chess/san';
 import type { SpottingMode } from '../chess/analysis';
 import { detectPlan } from '../chess/structures';
@@ -57,32 +58,6 @@ function legalTargets(s: GameState, from: Position) {
   return getLegalMoves(s.board, from, s.enPassantTarget, s.whiteCanCastleKingside, s.whiteCanCastleQueenside, s.blackCanCastleKingside, s.blackCanCastleQueenside);
 }
 
-function material(s: GameState) {
-  const out: Record<PieceColor, PieceType[]> = { white: [], black: [] };
-  for (const row of s.board) for (const p of row) if (p && p.type !== 'king') out[p.color].push(p.type);
-  return out;
-}
-
-function insufficient(s: GameState): boolean {
-  const m = material(s);
-  const weak = (l: PieceType[]) => l.length === 0 || (l.length === 1 && (l[0] === 'knight' || l[0] === 'bishop'));
-  return weak(m.white) && weak(m.black);
-}
-
-const posKey = (s: GameState) => toFen(s).split(' ').slice(0, 4).join(' ');
-
-/** Draw / mate detection for the final position of a game history. */
-function terminal(hist: Ply[]): { result: 'mate' | 'stalemate' | 'insufficient' | 'repetition' | 'fifty'; loser?: PieceColor } | null {
-  const s = hist[hist.length - 1].state;
-  if (s.isCheckmate) return { result: 'mate', loser: s.currentTurn };
-  if (s.isStalemate) return { result: 'stalemate' };
-  if (insufficient(s)) return { result: 'insufficient' };
-  if (s.halfmoveClock >= 100) return { result: 'fifty' };
-  const k = posKey(s);
-  if (hist.filter(h => posKey(h.state) === k).length >= 3) return { result: 'repetition' };
-  return null;
-}
-
 const DRAW_TEXT: Record<string, string> = {
   stalemate: 'Stalemate', insufficient: 'Draw — insufficient material', repetition: 'Draw by repetition', fifty: 'Draw — 50-move rule',
 };
@@ -127,7 +102,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
   // ── outcome ──────────────────────────────────────────────────────────────────
   const outcome: Outcome = useMemo(() => {
     if (!hist.length) return null;
-    const end = terminal(hist);
+    const end = detectTerminal(hist.map(h => h.state));
     const s = cur;
     // Promotion goal: the trainee has a queen that isn't just hanging to the king.
     if (setup.goal === 'promote') {
@@ -142,13 +117,13 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
       if (moves >= survive) return { kind: 'success', title: 'Held!', sub: `You survived ${survive} moves with correct defence.` };
     }
     if (!end) return null;
-    if (end.result === 'mate') {
+    if (end.reason === 'mate') {
       const youWon = end.loser !== setup.you;
       if (setup.goal === 'draw') return youWon ? { kind: 'success', title: 'You even won!', sub: 'Checkmate.' } : { kind: 'fail', title: 'Checkmated', sub: 'Try the defence again.' };
       if (setup.goal === 'play') return { kind: 'over', title: youWon ? 'You won by checkmate' : 'Checkmated', sub: '' };
       return youWon ? { kind: 'success', title: 'Checkmate!', sub: 'Goal reached.' } : { kind: 'fail', title: 'Checkmated', sub: 'Try again.' };
     }
-    const txt = DRAW_TEXT[end.result];
+    const txt = DRAW_TEXT[end.reason];
     if (setup.goal === 'draw') return { kind: 'success', title: txt, sub: 'Goal reached — a draw.' };
     if (setup.goal === 'play') return { kind: 'over', title: txt, sub: '' };
     return { kind: 'fail', title: txt, sub: 'The win slipped away — try again.' };

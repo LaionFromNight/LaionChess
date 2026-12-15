@@ -1,4 +1,4 @@
-import type { MatchResult, Tournament, TournamentMatch, TournamentPlayer, TournamentStanding } from './types';
+import type { Tournament, TournamentMatch, TournamentPlayer, TournamentStanding } from './types';
 
 export function createRoundRobinTournament(name: string, humanName: string): Tournament {
   const players: TournamentPlayer[] = [
@@ -31,13 +31,6 @@ export function createRoundRobinTournament(name: string, humanName: string): Tou
     currentRound: 0,
     createdAt: new Date().toISOString(),
   };
-}
-
-export function simulateBotResult(): Exclude<MatchResult, 'pending'> {
-  const r = Math.random();
-  if (r < 0.4) return '1-0';
-  if (r < 0.8) return '0-1';
-  return '1/2-1/2';
 }
 
 export function computeStandings(tournament: Tournament): TournamentStanding[] {

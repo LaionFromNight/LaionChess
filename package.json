@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "validate:courses": "tsx scripts/validate-courses.ts",
+    "validate:bot-games": "tsx scripts/validate-bot-games.ts",
     "preview": "vite preview",
     "server": "node server/book-server.mjs",
     "script": "node server/book-script.mjs",

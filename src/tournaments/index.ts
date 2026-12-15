@@ -4,15 +4,17 @@ export type {
   TournamentMatch,
   TournamentPlayer,
   TournamentStanding,
+  BotGameRecord,
 } from './types';
 export {
   computeStandings,
   createRoundRobinTournament,
-  simulateBotResult,
 } from './tournamentEngine';
 export {
   loadTournament,
   recordTournamentMatchResult,
   resetTournament,
   saveTournament,
+  subscribeTournament,
+  isBotResolutionActive,
 } from './tournamentStore';
