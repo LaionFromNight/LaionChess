@@ -24,6 +24,10 @@ import {
   loadProgress, saveProgress, countDone, type Progress, type TrainerMode,
 } from '../courses/progress';
 import { loadSrs, reviewLine, seedLine, dueIds, nextLabel, type SrsState } from '../courses/srs';
+import {
+  type DrillScope, drillPool, drillPoolLines, isAlternateLine, inScope,
+  loadDrillScope, saveDrillScope,
+} from '../courses/repertoire';
 
 interface TrainerViewProps {
   course: Course;
@@ -93,6 +97,7 @@ export default function TrainerView({
 
   const [mode, setMode] = useState<TrainerMode>('learn');
   const [lineIdx, setLineIdx] = useState(0);
+  const [scope, setScope] = useState<DrillScope>(() => loadDrillScope(course.id));
   const [progress, setProgress] = useState<Progress>(() => loadProgress(course.id));
   const [srs, setSrs] = useState<SrsState>(() => loadSrs(course.id));
   const srsRef = useRef(srs);
@@ -144,7 +149,9 @@ export default function TrainerView({
   const markSeq = useRef(0);
   const streakRef = useRef(0);
   const bestStreakRef = useRef(bestStreak);
+  const scopeRef = useRef<DrillScope>(scope);
   arrowsRef.current = settings.arrows;
+  scopeRef.current = scope;
 
   const line = course.lines[lineIdx] ?? course.lines[0];
   const lineAt = useCallback((idx: number) => course.lines[idx] ?? course.lines[0], [course.lines]);
@@ -173,17 +180,19 @@ export default function TrainerView({
   }, []);
 
   const pickDrillIdx = useCallback((exclude: number, prog: Progress) => {
-    const n = course.lines.length;
-    if (n <= 1) return 0;
+    // The pool respects the repertoire scope chosen for this session.
+    const poolIdx = drillPool(course, scopeRef.current);
+    if (poolIdx.length <= 1) return poolIdx[0] ?? 0;
+    const inPool = new Set(poolIdx);
     // Spaced retry: a line you stumbled on comes back a couple of lines later.
-    const due = retryRef.current.find(r => r.due <= drillPlayedRef.current && r.idx !== exclude);
+    const due = retryRef.current.find(r => r.due <= drillPlayedRef.current && r.idx !== exclude && inPool.has(r.idx));
     if (due) return due.idx;
     // Then lines the spaced-repetition schedule says are due.
     const dueNow = new Set(dueIds(course, srsRef.current));
-    const srsDue = course.lines.map((l, i) => (dueNow.has(l.id) && i !== exclude ? i : -1)).filter(i => i >= 0);
+    const srsDue = poolIdx.filter(i => i !== exclude && dueNow.has(course.lines[i].id));
     if (srsDue.length) return srsDue[Math.floor(Math.random() * srsDue.length)];
     const queued = new Set(retryRef.current.map(r => r.idx));
-    const all = course.lines.map((_, i) => i).filter(i => i !== exclude);
+    const all = poolIdx.filter(i => i !== exclude);
     const fresh = all.filter(i => !prog.drill[course.lines[i].id] && !queued.has(i));
     const rest = all.filter(i => !queued.has(i));
     const pool = fresh.length ? fresh : rest.length ? rest : all;
@@ -327,6 +336,9 @@ export default function TrainerView({
     const fresh = loadSrs(course.id);
     setSrs(fresh);
     srsRef.current = fresh;
+    const sc = loadDrillScope(course.id);
+    setScope(sc);
+    scopeRef.current = sc;
     if (startMode === 'drill') startLine(pickDrillIdx(-1, loadProgress(course.id)), 'drill');
     else startLine(0, startMode);
     return clearTimers;
@@ -477,6 +489,16 @@ export default function TrainerView({
     else startLine(lineIdx, m);
   };
 
+  // Repertoire scope applies to this Drill session: redraw from the new pool.
+  const changeScope = (s: DrillScope) => {
+    if (s === scope) return;
+    setScope(s);
+    scopeRef.current = s;
+    saveDrillScope(course.id, s);
+    retryRef.current = [];
+    if (modeRef.current === 'drill') startLine(pickDrillIdx(-1, progress), 'drill');
+  };
+
   // ── keyboard: ← → review the moves played so far, F flips ─────────────────
   useBoardKeys({
     prev: () => setViewIdx(v => Math.max(0, (v ?? ply) - 1)),
@@ -511,8 +533,16 @@ export default function TrainerView({
 
   const learnDone = countDone(progress, 'learn', course.lines);
   const practiceDone = countDone(progress, 'practice', course.lines);
-  const drillDone = countDone(progress, 'drill', course.lines);
+  const hasAlternates = useMemo(() => course.lines.some(isAlternateLine), [course.lines]);
+  const poolLines = useMemo(() => drillPoolLines(course, scope), [course, scope]);
+  const poolIds = useMemo(() => new Set(poolLines.map(l => l.id)), [poolLines]);
+  const drillDone = countDone(progress, 'drill', poolLines);
+  const drillDue = useMemo(
+    () => dueIds(course, srs).filter(id => poolIds.has(id)).length,
+    [course, srs, poolIds],
+  );
   const counts: Record<TrainerMode, number> = { learn: learnDone, practice: practiceDone, drill: drillDone };
+  const modeTotal = mode === 'drill' ? poolLines.length : total;
   const perfect = mistakes === 0 && !hintUsed;
   const plan = useMemo(() => (done ? detectPlan(gameState.board, userColor) : null), [done, gameState, userColor]);
   const attempts = session.correct + session.wrong;
@@ -643,10 +673,28 @@ export default function TrainerView({
             <button key={m.key} type="button" role="tab" aria-selected={mode === m.key}
               className={mode === m.key ? 'on' : ''} onClick={() => switchMode(m.key)} title={m.blurb}>
               <span className="t">{m.icon} {m.label}</span>
-              <span className="s">{counts[m.key]}/{total}</span>
+              <span className="s">{counts[m.key]}/{m.key === 'drill' ? poolLines.length : total}</span>
             </button>
           ))}
         </div>
+
+        {mode === 'drill' && hasAlternates && (
+          <div className="repertoire-choice" role="group" aria-label={trainerMessages.drillRepertoireLabel}>
+            <span className="rc-label">{trainerMessages.drillRepertoireLabel}</span>
+            <div className="rc-options">
+              <button type="button" className={scope === 'main' ? 'on' : ''}
+                title={trainerMessages.drillScopeMainHint}
+                onClick={() => changeScope('main')}>
+                {trainerMessages.drillScopeMain}
+              </button>
+              <button type="button" className={scope === 'all' ? 'on' : ''}
+                title={trainerMessages.drillScopeAllHint}
+                onClick={() => changeScope('all')}>
+                {trainerMessages.drillScopeAll}
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className={`coach tone-${feedback.tone ?? 'info'}`} role={lineFailed ? 'alert' : undefined}>
           <div className="avatar">♞</div>
@@ -662,8 +710,8 @@ export default function TrainerView({
             <span>Best <strong>{bestStreak}</strong></span>
             <span>Session <strong>{session.clean}/{session.lines}</strong></span>
             {accuracy !== null && <span>Accuracy <strong>{accuracy}%</strong></span>}
-            <span>Mastered <strong>{drillDone}/{total}</strong></span>
-            <span>Due <strong>{dueIds(course, srs).length}</strong></span>
+            <span>Mastered <strong>{drillDone}/{poolLines.length}</strong></span>
+            <span>Due <strong>{drillDue}</strong></span>
           </div>
         )}
 
@@ -713,13 +761,15 @@ export default function TrainerView({
         <div className="section">
           <div className="section-head">
             <span>Lines</span>
-            <span className="muted">{counts[mode]}/{total} {mode === 'learn' ? 'learned' : mode === 'practice' ? 'recalled' : 'clean'}</span>
+            <span className="muted">{counts[mode]}/{modeTotal} {mode === 'learn' ? 'learned' : mode === 'practice' ? 'recalled' : 'clean'}</span>
           </div>
           <div className="lines-list">
             {course.lines.map((l, i) => {
               const isDone = !!progress[mode][l.id];
+              const excluded = mode === 'drill' && !inScope(l, scope);
               return (
-                <button key={l.id} className={`line-row${i === lineIdx && !hideLineName ? ' current' : ''}`} type="button"
+                <button key={l.id} className={`line-row${i === lineIdx && !hideLineName ? ' current' : ''}${excluded ? ' excluded' : ''}`}
+                  type="button" title={excluded ? trainerMessages.drillScopeExcluded : undefined}
                   onClick={() => startLine(i, mode)}>
                   <span className={`st${isDone ? ' done' : ''}`}>{isDone ? '✓' : ''}</span>
                   <span className="nm">{l.name}</span>
