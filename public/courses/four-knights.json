@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "four-knights",
   "name": "Four Knights Game",
   "playAs": "w",

@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "birds-opening",
   "name": "Bird's Opening",
   "playAs": "w",

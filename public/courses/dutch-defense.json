@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "dutch-defense",
   "name": "Dutch Defense",
   "playAs": "b",

@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "benko-gambit",
   "name": "Benko Gambit",
   "playAs": "b",

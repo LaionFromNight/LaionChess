@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "kings-gambit",
   "name": "King's Gambit",
   "playAs": "w",

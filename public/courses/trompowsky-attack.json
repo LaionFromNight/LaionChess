@@ -1,4 +1,5 @@
 {
+  "schema": "laionchess.course.v1",
   "id": "trompowsky-attack",
   "name": "Trompowsky Attack",
   "playAs": "w",

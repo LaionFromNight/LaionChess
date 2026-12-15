@@ -22,13 +22,11 @@ export function checkCourse(file: string, raw: unknown): CourseCheck {
     return { problems, warnings };
   }
 
-  // The app's normalize() treats every non-folded file as course.v1, so a
-  // missing schema is tolerated the same way here — with a warning. An
-  // unknown non-empty schema string is a real error.
+  // The app's normalize() treats every non-folded file as course.v1, but the
+  // published data must state its schema explicitly: a missing field is an
+  // error, so new course files can never drift into the tolerated shape.
   const schema = data.schema;
-  if (schema === undefined || schema === '') {
-    warnings.push({ file, message: `no schema field, treated as "${COURSE_SCHEMA}"` });
-  } else if (schema !== COURSE_SCHEMA && schema !== FOLDED_SCHEMA) {
+  if (schema !== COURSE_SCHEMA && schema !== FOLDED_SCHEMA) {
     problems.push({ file, message: `unknown schema ${JSON.stringify(schema)} (expected "${COURSE_SCHEMA}" or "${FOLDED_SCHEMA}")` });
     return { problems, warnings };
   }
