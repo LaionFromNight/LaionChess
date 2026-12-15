@@ -1060,6 +1060,18 @@ button.section-head:hover { color: var(--text-dim); }
 .srs-chip { font-size: 10px; font-family: var(--mono); padding: 1px 6px; border-radius: 8px; background: var(--surface-3); color: var(--text-faint); }
 .srs-chip.due { background: var(--ok-soft); color: var(--ok); font-weight: 700; }
 
+/* ── cross-course review session ───────────────────────────────────────────── */
+.review-session { display: flex; flex-direction: column; min-height: 0; }
+.review-banner {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--ok-soft), transparent 70%), var(--surface);
+}
+.review-banner .review-title { font-weight: 800; color: var(--ok); white-space: nowrap; }
+.review-banner .review-progress { flex: 1; min-width: 0; font-size: 13px; color: var(--text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-done { max-width: 560px; margin: 24px auto; }
+.review-done .body { display: flex; flex-direction: column; gap: 6px; }
+
 /* ── Global board stability, resize polish & piece visual effects ──────────── */
 html {
   scrollbar-gutter: stable;
