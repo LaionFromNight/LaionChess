@@ -49,6 +49,8 @@ import { LeaderboardView } from './views/LeaderboardView';
 import { TournamentView } from './views/TournamentView';
 import { recordTournamentMatchResult } from './tournaments';
 import { dueSummary } from './courses/srs';
+import { buildReviewSession, type ReviewItem } from './courses/reviewSession';
+import trainerMessages from './locales/trainer/en.json';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
 import SparringView, { type SparringSetup } from './views/SparringView';
@@ -149,7 +151,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -625,6 +627,44 @@ export default function App() {
   // Spaced-repetition lines due now (re-read whenever Home is shown).
   const due = useMemo(() => (activeView === 'home' ? dueSummary(courses) : { total: 0, top: [] }), [activeView, courses]);
 
+  // ── cross-course review session ─────────────────────────────────────────────
+  // A short queue of due lines from different courses, played one at a time by
+  // the trainer in Practice mode. Results land in the usual per-course SRS.
+  const [reviewSession, setReviewSession] = useState<ReviewItem[] | null>(null);
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [reviewClean, setReviewClean] = useState(0);
+  const reviewTimerRef = useRef<number | null>(null);
+
+  const clearReviewTimer = () => {
+    if (reviewTimerRef.current !== null) { window.clearTimeout(reviewTimerRef.current); reviewTimerRef.current = null; }
+  };
+
+  const startReviewSession = () => {
+    const session = buildReviewSession(courses);
+    if (session.length === 0) return;
+    clearReviewTimer();
+    setReviewSession(session);
+    setReviewIdx(0);
+    setReviewClean(0);
+    setActiveView('reviews');
+  };
+
+  const endReviewSession = () => {
+    clearReviewTimer();
+    setReviewSession(null);
+    setActiveView('home');
+  };
+
+  const handleReviewLine = (flawless: boolean) => {
+    setReviewClean(c => c + (flawless ? 1 : 0));
+    // Let the trainer's result card be seen before the next course loads in.
+    clearReviewTimer();
+    reviewTimerRef.current = window.setTimeout(() => setReviewIdx(i => i + 1), 1400);
+  };
+
+  const reviewItem = reviewSession?.[reviewIdx];
+  const reviewCourse = reviewItem ? courses[reviewItem.courseId] : undefined;
+
   // Analysis → handoff: load a position from another view into a fresh tree.
   const openAnalysisFromState = (state: GameState) => {
     applyNewTree(createGameTree(parseFen(toFen(state)) ?? state), null);
@@ -794,6 +834,9 @@ export default function App() {
                   <h3>{due.total} line{due.total > 1 ? 's' : ''} due for review</h3>
                   <p className="muted">Spaced repetition: review them now and they come back after longer and longer breaks.</p>
                   <div className="btn-row">
+                    <button className="btn btn-sm btn-primary" type="button" onClick={startReviewSession}>
+                      {trainerMessages.reviewStart}
+                    </button>
                     {due.top.slice(0, 4).map(d => (
                       <button key={d.course.id} className="btn btn-sm" type="button" onClick={() => openTrainerCourse(d.course.id, 'drill')}>
                         {d.course.name} <span className="badge">{d.due}</span>
@@ -981,6 +1024,47 @@ export default function App() {
           ) : (
             <main className="catalog-view">
               <div className="empty-state">{coursesLoading ? 'Loading course…' : 'Course not found. Check public/courses/manifest.json.'}</div>
+            </main>
+          )
+        )}
+
+        {/* Cross-course review session: one due line at a time, Practice mode. */}
+        {activeView === 'reviews' && reviewSession && (
+          reviewItem && reviewCourse ? (
+            <div className="review-session">
+              <div className="review-banner">
+                <span className="review-title">↻ {trainerMessages.reviewBanner}</span>
+                <span className="review-progress">
+                  {trainerMessages.reviewOf.replace('{current}', String(reviewIdx + 1)).replace('{total}', String(reviewSession.length))}
+                  {' · '}{reviewItem.courseName}
+                </span>
+                <button className="btn btn-sm" type="button" onClick={endReviewSession}>{trainerMessages.reviewEnd}</button>
+              </div>
+              <TrainerView
+                key={`${reviewItem.courseId}:${reviewItem.lineId}:${reviewIdx}`}
+                course={reviewCourse}
+                spottingModes={spottingModes}
+                setSpottingModes={setSpottingModes}
+                onAnalysis={openAnalysisFromState}
+                onBack={endReviewSession}
+                active
+                startMode="practice"
+                startLineId={reviewItem.lineId}
+                onLineFinished={handleReviewLine}
+              />
+            </div>
+          ) : (
+            <main className="home-view">
+              <section className="continue-card review-done">
+                <div className="body">
+                  <span className="eyebrow">↻ {trainerMessages.reviewBanner}</span>
+                  <h3>{trainerMessages.reviewDoneTitle}</h3>
+                  <span className="muted">
+                    {trainerMessages.reviewDoneSummary.replace('{clean}', String(reviewClean)).replace('{total}', String(reviewSession.length))}
+                  </span>
+                </div>
+                <button className="btn btn-primary" type="button" onClick={endReviewSession}>{trainerMessages.reviewBackHome}</button>
+              </section>
             </main>
           )
         )}

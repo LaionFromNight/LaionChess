@@ -41,6 +41,10 @@ interface TrainerViewProps {
   active?: boolean;
   /** Open straight into this mode (Home's "review due lines" opens Drill). */
   startMode?: TrainerMode;
+  /** Open straight into this line (cross-course review sessions). */
+  startLineId?: string;
+  /** Called once per mount when the opened line finishes, with a clean-run flag. */
+  onLineFinished?: (flawless: boolean) => void;
 }
 
 interface HistEntry {
@@ -91,7 +95,14 @@ const same = (a: Position | null | undefined, b: Position | null | undefined) =>
 
 export default function TrainerView({
   course, spottingModes, setSpottingModes, onAnalysis, onBack, onPlayOut, active = true, startMode = 'learn',
+  startLineId, onLineFinished,
 }: TrainerViewProps) {
+  // Review sessions advance the queue on line finish; keep the callback in a
+  // ref so finishLine's dependency list stays stable, and fire it at most
+  // once per mount so re-running the line cannot advance the queue twice.
+  const onLineFinishedRef = useRef(onLineFinished);
+  onLineFinishedRef.current = onLineFinished;
+  const lineNotifiedRef = useRef(false);
   const { settings, setSetting } = useSettings();
   const userColor = course.playAs === 'w' ? 'white' : 'black';
 
@@ -221,6 +232,10 @@ export default function TrainerView({
       return next;
     });
     setSrs(m === 'learn' ? seedLine(course.id, ln.id) : reviewLine(course.id, ln.id, flawless));
+    if (onLineFinishedRef.current && !lineNotifiedRef.current) {
+      lineNotifiedRef.current = true;
+      onLineFinishedRef.current(flawless);
+    }
     if (m === 'drill') {
       drillPlayedRef.current += 1;
       const idx = lineIdxRef.current;
@@ -339,11 +354,16 @@ export default function TrainerView({
     const sc = loadDrillScope(course.id);
     setScope(sc);
     scopeRef.current = sc;
+    lineNotifiedRef.current = false;
     if (startMode === 'drill') startLine(pickDrillIdx(-1, loadProgress(course.id)), 'drill');
+    else if (startLineId) {
+      const idx = course.lines.findIndex(l => l.id === startLineId);
+      startLine(idx >= 0 ? idx : 0, startMode);
+    }
     else startLine(0, startMode);
     return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [course.id, startMode]);
+  }, [course.id, startMode, startLineId]);
 
   const playUserMove = useCallback((mv: ResolvedMove) => {
     const expected = lineAt(lineIdxRef.current).plies[plyRef.current];

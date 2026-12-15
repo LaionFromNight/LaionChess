@@ -5,5 +5,12 @@
   "drillScopeAll": "All lines",
   "drillScopeMainHint": "Drill draws only from the main repertoire — alternate lines stay out of this session.",
   "drillScopeAllHint": "Drill also draws alternate repertoire lines — they mix into retries and reviews.",
-  "drillScopeExcluded": "Out of the current repertoire — switch to All lines to drill it."
+  "drillScopeExcluded": "Out of the current repertoire — switch to All lines to drill it.",
+  "reviewStart": "Review session →",
+  "reviewBanner": "Review session",
+  "reviewOf": "line {current} of {total}",
+  "reviewEnd": "End session",
+  "reviewDoneTitle": "Session complete",
+  "reviewDoneSummary": "{clean} of {total} lines recalled cleanly. They come back on the SRS schedule.",
+  "reviewBackHome": "Back to home"
 }
