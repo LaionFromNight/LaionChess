@@ -6,6 +6,8 @@ import type { GameState, Position, PieceColor, PieceType } from '../chess/types'
 import { useSettings, BOARD_THEMES } from '../settings/useSettings';
 import { pieceSrc } from '../board/pieceSrc';
 import { recordPuzzleSolved } from '../achievements/achievementStore';
+import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puzzles/dailyState';
+import dailyMessages from '../locales/dailyPuzzle/en.json';
 
 export interface Puzzle {
   id: string;
@@ -69,6 +71,11 @@ export default function DailyPuzzleView() {
   const [locked, setLocked] = useState(false);
   const restartToken = useRef(0);
   const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
+  // Today's puzzle identity + the solve record restored on mount, so a refresh
+  // shows the daily as already done and "practice" stays separate from it.
+  const [dailyPuzzleId, setDailyPuzzleId] = useState<string | null>(null);
+  const [restoredRecord, setRestoredRecord] = useState<DailyPuzzleRecord | null>(null);
+  const wasRestoredRef = useRef(false);
 
   useEffect(() => {
     const onResize = () => setWinWidth(window.innerWidth);
@@ -92,14 +99,23 @@ export default function DailyPuzzleView() {
     setFlipped(false);
   };
 
-  // Fetch puzzle on mount
+  // Fetch puzzle on mount; if today's puzzle was already solved, restore that state.
   useEffect(() => {
     setLoading(true);
     setError(null);
     fetchRandomPuzzle()
       .then(p => {
         if (p) {
-          applyPuzzle(p);
+          setDailyPuzzleId(p.id);
+          const record = loadDailyRecord();
+          if (record && record.puzzleId === p.id) {
+            applyPuzzle(p);
+            setSolved(true);
+            setRestoredRecord(record);
+            wasRestoredRef.current = true;
+          } else {
+            applyPuzzle(p);
+          }
         } else {
           setError('No puzzles available. Check public/courses/puzzles.json');
         }
@@ -185,7 +201,9 @@ export default function DailyPuzzleView() {
       setFeedback('correct');
       setFeedbackMsg('Puzzle Solved!');
       if (puzzle) {
-        recordPuzzleSolved(puzzle.id, puzzle.theme);
+        // A restored daily re-play must not double-count the achievement.
+        if (!wasRestoredRef.current) recordPuzzleSolved(puzzle.id, puzzle.theme);
+        if (puzzle.id === dailyPuzzleId) saveDailySolved(puzzle.id, newUserSolutions.length);
       }
       return;
     }
@@ -222,18 +240,58 @@ export default function DailyPuzzleView() {
     const idx = list.findIndex(p => p.id === puzzle.id);
     const next = list[(idx + 1) % list.length];
     applyPuzzle(next);
+    setRestoredRecord(null); // extra practice is never "today's" puzzle
   };
+
+  const handleBackToToday = () => {
+    if (!dailyPuzzleId) return;
+    const daily = (puzzleCache ?? []).find(p => p.id === dailyPuzzleId);
+    if (!daily) return;
+    applyPuzzle(daily);
+    const record = loadDailyRecord();
+    if (record && record.puzzleId === dailyPuzzleId) {
+      setSolved(true);
+      setRestoredRecord(record);
+    } else {
+      setRestoredRecord(null);
+    }
+  };
+
+  const isPractice = !!puzzle && !!dailyPuzzleId && puzzle.id !== dailyPuzzleId;
+  const solvedTimeLabel = restoredRecord
+    ? new Date(restoredRecord.solvedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : '';
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
       <div style={{ textAlign: 'center', marginBottom: 20 }}>
-        <span style={{ display: 'block', marginBottom: 8 }}>Daily Puzzle</span>
+        <span style={{
+          display: 'inline-block', marginBottom: 8, padding: '2px 10px', borderRadius: 12,
+          fontSize: 12, fontWeight: 600,
+          background: isPractice ? 'rgba(255, 152, 0, 0.15)' : 'rgba(76, 175, 80, 0.15)',
+          border: `1px solid ${isPractice ? '#ff9800' : '#4caf50'}`,
+          color: isPractice ? '#ff9800' : '#4caf50',
+        }}>
+          {isPractice ? dailyMessages.practiceBadge : dailyMessages.todayBadge}
+        </span>
         <h2 style={{ margin: 0, fontSize: winWidth < 640 ? 22 : 28 }}>
           {puzzle ? `${puzzle.theme} • ${puzzle.rating} rating` : 'Loading puzzle...'}
         </h2>
         <p style={{ color: '#888', margin: '8px 0 0' }}>
           {puzzle ? `Find the best move${puzzle.solution?.length > 1 ? 's' : ''}. ${puzzle.description}` : 'Find the best move.'}
         </p>
+        {restoredRecord && solved && (
+          <p style={{ color: '#4caf50', margin: '8px 0 0', fontSize: 14 }}>
+            {dailyMessages.solvedTodayLine
+              .replace('{time}', solvedTimeLabel)
+              .replace('{moves}', String(restoredRecord.moves))}
+          </p>
+        )}
+        {isPractice && (
+          <button className="btn btn-sm" type="button" onClick={handleBackToToday} style={{ marginTop: 10 }}>
+            {dailyMessages.backToToday}
+          </button>
+        )}
       </div>
 
       <div
@@ -261,12 +319,14 @@ export default function DailyPuzzleView() {
       {solved && (
         <div style={{ textAlign: 'center', padding: 20, borderRadius: 12, background: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', marginBottom: 20 }}>
           <div style={{ fontSize: 48, marginBottom: 8 }}>🏆</div>
-          <h3 style={{ margin: 0, color: '#4caf50' }}>Puzzle Solved!</h3>
+          <h3 style={{ margin: 0, color: '#4caf50' }}>
+            {restoredRecord ? dailyMessages.homeSolvedToday : 'Puzzle Solved!'}
+          </h3>
           <p style={{ margin: '4px 0 0', color: '#888' }}>
             Solution: {puzzle?.solution.join(' ')}
           </p>
           <button className="btn btn-primary btn-sm" type="button" onClick={handleNextPuzzle} style={{ marginTop: 12 }}>
-            Next Puzzle →
+            {isPractice ? dailyMessages.nextPuzzle : dailyMessages.practiceAnother}
           </button>
         </div>
       )}

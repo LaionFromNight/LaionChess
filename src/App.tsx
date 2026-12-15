@@ -51,6 +51,8 @@ import { recordTournamentMatchResult } from './tournaments';
 import { dueSummary } from './courses/srs';
 import { buildReviewSession, type ReviewItem } from './courses/reviewSession';
 import trainerMessages from './locales/trainer/en.json';
+import { loadDailyRecord } from './puzzles/dailyState';
+import dailyMessages from './locales/dailyPuzzle/en.json';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
 import SparringView, { type SparringSetup } from './views/SparringView';
@@ -665,6 +667,9 @@ export default function App() {
   const reviewItem = reviewSession?.[reviewIdx];
   const reviewCourse = reviewItem ? courses[reviewItem.courseId] : undefined;
 
+  // Today's daily-puzzle status, re-read whenever Home is shown.
+  const dailyRecord = activeView === 'home' ? loadDailyRecord() : null;
+
   // Analysis → handoff: load a position from another view into a fresh tree.
   const openAnalysisFromState = (state: GameState) => {
     applyNewTree(createGameTree(parseFen(toFen(state)) ?? state), null);
@@ -860,15 +865,15 @@ export default function App() {
               </section>
             )}
 
-            {/* Daily Puzzle card on Home */}
+            {/* Daily Puzzle card on Home — shows today's status after a refresh */}
             <section className="continue-card" style={{ cursor: 'pointer' }} onClick={() => setActiveView('daily-puzzle')}>
               <div className="mini" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>🧩</div>
               <div className="body">
                 <span className="eyebrow">Daily Puzzle</span>
-                <h3>Solve today's tactical puzzle</h3>
-                <span className="muted">Find the best move — new puzzle every 24 hours. Rating updates automatically from Lichess.</span>
+                <h3>{dailyRecord ? dailyMessages.homeSolvedToday : "Solve today's tactical puzzle"}</h3>
+                <span className="muted">{dailyRecord ? dailyMessages.todayBadge : 'Find the best move — new puzzle every 24 hours. Rating updates automatically from Lichess.'}</span>
               </div>
-              <button className="btn btn-primary" type="button">Solve →</button>
+              <button className="btn btn-primary" type="button">{dailyRecord ? 'Review →' : 'Solve →'}</button>
             </section>
 
             <section className="home-section">
