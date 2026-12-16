@@ -177,6 +177,8 @@ export default function PgnReviewView({ onNavigate }: Props) {
             <p style={{ marginTop: 0 }}>
               {msgs.clean}: <strong>{summary.cleanPct}%</strong>
               {summary.accuracyPct !== null && <>{' · '}{msgs.accuracy}: <strong>{summary.accuracyPct}%</strong></>}
+              {summary.accuracyWhitePct !== null && <>{' · '}{msgs.accuracyWhite} <strong>{summary.accuracyWhitePct}%</strong></>}
+              {summary.accuracyBlackPct !== null && <>{' · '}{msgs.accuracyBlack} <strong>{summary.accuracyBlackPct}%</strong></>}
               {' · '}{msgs.blunders}:{' '}
               <strong style={{ color: SEV_COLOR.blunder }}>{summary.blunders}</strong> · {msgs.mistakes}:{' '}
               <strong style={{ color: SEV_COLOR.mistake }}>{summary.mistakes}</strong> · {msgs.inaccuracies}:{' '}
