@@ -12,14 +12,16 @@ import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
 import { loadPlayedGames } from '../review/playedGamesState';
 import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
 import Board from '../components/Board';
-import { useFitBoardSize } from '../board/useBoardLayout';
+import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
 import msgs from '../locales/pgnReview/en.json';
 
 interface Props { onNavigate: (view: string) => void }
 
 const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy, good: msgs.sevGood, brilliant: msgs.sevBrilliant };
-const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040', good: '#50b86c', brilliant: '#3aa6dd' };
+// LC-94: severity colours derive from the theme variables (mistake and
+// inaccuracy share amber — the icons and the names tell them apart).
+const SEV_COLOR: Record<string, string> = { blunder: 'var(--bad)', mistake: 'var(--warn)', inaccuracy: 'var(--warn)', good: 'var(--ok)', brilliant: 'var(--accent)' };
 const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?', good: '!', brilliant: '!!' };
 const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n: 'knight' };
 
@@ -39,6 +41,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const [suggestions, setSuggestions] = useState<Record<number, string>>({});
   const [saved] = useState(() => loadPlayedGames());
   const runIdRef = useRef(0);
+  const [flipped, setFlipped] = useState(false);
 
   // Unmounting invalidates a running analysis so it cannot set state afterwards.
   useEffect(() => () => { runIdRef.current += 1; }, []);
@@ -48,6 +51,21 @@ export default function PgnReviewView({ onNavigate }: Props) {
   // Last-move highlight (LC-85): the move that led to the viewed position.
   const prevPly = viewIdx !== null && viewIdx > 0 && reviewed ? reviewed[viewIdx - 1] : null;
   const lastMove = prevPly?.from && prevPly?.to ? { from: prevPly.from, to: prevPly.to } : null;
+
+  // Keyboard navigation (LC-94): ←/→ step through positions, Home/End jump to
+  // the ends, F flips — the same keys as the analysis, sparring and trainer.
+  const step = (delta: number) => setViewIdx((i) => {
+    const total = states.length;
+    const at = Math.min(i ?? total - 1, total - 1);
+    return Math.max(0, Math.min(total - 1, at + delta));
+  });
+  useBoardKeys({
+    prev: () => step(-1),
+    next: () => step(1),
+    first: () => setViewIdx(0),
+    last: () => setViewIdx(states.length - 1),
+    flip: () => setFlipped((f) => !f),
+  }, !!reviewed);
 
   // Engine suggestions for blunders (LC-84): the best move for the position
   // before each blunder, as SAN. Sequential — the sparring engine has a single
@@ -114,7 +132,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
           onChange={(e) => setPgnText(e.target.value)}
           rows={3}
           placeholder={msgs.paste}
-          style={{ flex: 1, minWidth: 260, padding: 8, borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'inherit', font: 'inherit' }}
+          style={{ flex: 1, minWidth: 260, padding: 8, borderRadius: 8, border: '1px solid var(--line-2)', background: 'var(--bg-2)', color: 'inherit', font: 'inherit' }}
         />
         <button type="button" className="btn btn-primary" disabled={analysing} onClick={() => void load(pgnText)}>{msgs.load}</button>
       </div>
@@ -125,12 +143,12 @@ export default function PgnReviewView({ onNavigate }: Props) {
             {msgs.analysing}
             {progress && ` ${msgs.progress.replace('{done}', String(progress.done)).replace('{total}', String(progress.total))}`}
           </p>
-          <div style={{ height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+          <div style={{ height: 6, borderRadius: 3, background: 'var(--surface-3)', overflow: 'hidden' }}>
             <div
               style={{
                 height: '100%',
                 width: progress && progress.total > 0 ? `${Math.round((progress.done / progress.total) * 100)}%` : '0%',
-                background: '#50a0ff',
+                background: 'var(--accent)',
                 transition: 'width 0.2s',
               }}
             />
@@ -154,8 +172,9 @@ export default function PgnReviewView({ onNavigate }: Props) {
       {error && <p style={{ color: SEV_COLOR.blunder }}>{error === 'noGame' ? msgs.errorNoGame : msgs.errorMove}</p>}
 
       {cur && reviewed && summary && (
-        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <div ref={fitRef}>
+        <div className="board-page">
+          <div className="board-main" ref={fitRef}>
+            <div className="board-stage">
             <Board
               board={cur.board}
               selectedPos={null}
@@ -168,11 +187,23 @@ export default function PgnReviewView({ onNavigate }: Props) {
               onMove={() => {}}
               canDrag={() => false}
               boardSize={boardSize}
-              flipped={false}
+              flipped={flipped}
             />
+            </div>
+            <div className="board-toolbar">
+              <span className="tb-nav">
+                <button type="button" className="btn btn-sm" onClick={() => setViewIdx(0)} title={msgs.navFirst} aria-label={msgs.navFirst}>⏮</button>
+                <button type="button" className="btn btn-sm" onClick={() => step(-1)} title={msgs.navPrev} aria-label={msgs.navPrev}>◀</button>
+                <button type="button" className="btn btn-sm" onClick={() => step(1)} title={msgs.navNext} aria-label={msgs.navNext}>▶</button>
+                <button type="button" className="btn btn-sm" onClick={() => setViewIdx(states.length - 1)} title={msgs.navLast} aria-label={msgs.navLast}>⏭</button>
+              </span>
+              <span className="tb-spacer" />
+              <span className="tb-count">{(viewIdx ?? states.length - 1) + 1}/{states.length}</span>
+              <button type="button" className="btn btn-sm" onClick={() => setFlipped((f) => !f)} title={msgs.navFlip} aria-label={msgs.navFlip}>⇅</button>
+            </div>
           </div>
 
-          <div style={{ flex: 1, minWidth: 280 }}>
+          <div className="panel">
             <h3 style={{ margin: '0 0 8px' }}>{msgs.summary}</h3>
             <p style={{ marginTop: 0 }}>
               {msgs.clean}: <strong>{summary.cleanPct}%</strong>
@@ -217,7 +248,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
                   style={{
                     textAlign: 'left',
                     borderColor: p.severity ? SEV_COLOR[p.severity] : undefined,
-                    background: viewIdx === i + 1 ? 'rgba(80,160,255,0.18)' : undefined,
+                    background: viewIdx === i + 1 ? 'var(--accent-soft)' : undefined,
                   }}
                 >
                   {Math.floor(i / 2) + 1}{p.color === 'w' ? '.' : '…'} {p.san}
