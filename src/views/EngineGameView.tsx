@@ -9,6 +9,8 @@ import { useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
 import { applyIncrement, flaggedSide, initialClock, secondsLeft, tick, TIME_CONTROLS, type ClockState, type Side, type TimeControl } from '../chess/timeControl';
 import msgs from '../locales/engineGame/en.json';
+import { exportPgn, gameStateToPgnGame } from '../chess/pgn';
+import { savePlayedGame } from '../review/playedGamesState';
 
 const PLAYER: PieceColor = 'white';
 const ENGINE: PieceColor = 'black';
@@ -40,6 +42,14 @@ export default function EngineGameView({ onExit }: Props) {
   const finish = (r: Result) => {
     gen.current++;
     sparringEngine.cancel();
+    // Archive the finished game as PGN for the review view (LC-75), best-effort.
+    try {
+      const last = states[states.length - 1];
+      if (last && last.moveHistory.length > 0) {
+        const g = gameStateToPgnGame(last);
+        savePlayedGame({ pgn: exportPgn(g), date: new Date().toISOString(), result: g.result });
+      }
+    } catch { /* archive is best-effort */ }
     setResult(r);
     setPhase('over');
   };
