@@ -54,16 +54,19 @@ export function replayGame(game: PgnGame): ReplayResult {
   return { states, plies, result: game.result, startFen: game.tags.FEN ?? null, error: null };
 }
 
-/** Eval source: centipawns from White's perspective for a FEN; null = unavailable. */
-export type EvalFn = (fen: string) => Promise<number | null>;
+/**
+ * Eval source: one White-relative-centipawn eval per fen (null = unavailable).
+ * Takes the whole batch so an engine worker can run the searches sequentially.
+ */
+export type EvalBatchFn = (fens: string[]) => Promise<Array<number | null>>;
 
 /** Full review pipeline: replay → injected evals → classification → summary. */
 export async function analyseGame(
-  game: PgnGame, evalFn: EvalFn,
+  game: PgnGame, evalBatch: EvalBatchFn,
 ): Promise<{ reviewed: ReviewedPly[]; summary: ReviewSummary; states: GameState[]; result: string } | null> {
   const r = replayGame(game);
   if (r.error) return null;
-  const evals = await Promise.all(r.states.map((s) => evalFn(toFen(s))));
+  const evals = await evalBatch(r.states.map((s) => toFen(s)));
   const raw: RawReviewedPly[] = r.plies.map((p, i) => ({
     ply: p.ply, san: p.san, color: p.color,
     evalBefore: evals[i] ?? null, evalAfter: evals[i + 1] ?? null,

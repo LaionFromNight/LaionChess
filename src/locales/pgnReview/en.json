@@ -3,6 +3,8 @@
   "subtitle": "Paste a PGN or pick a saved game — review it move by move with evals and blunder marks.",
   "paste": "Paste PGN",
   "load": "Review game",
+  "analysing": "Analysing with Stockfish…",
+  "progress": "{done}/{total}",
   "saved": "Saved games",
   "noSaved": "No saved games yet — finish an Engine Game to archive it here.",
   "errorNoGame": "No valid PGN found.",
