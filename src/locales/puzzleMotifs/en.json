@@ -1,0 +1,11 @@
+{
+  "badge": "Tactical Motifs",
+  "back": "← Back to puzzle",
+  "intro": "Learn the tactical themes behind the puzzles — what each motif is, how to recognize it, and a short example.",
+  "whatLabel": "What it is:",
+  "recognizeLabel": "How to recognize it:",
+  "exampleLabel": "Example:",
+  "examplePosition": "Example position",
+  "motifCount": "{n} motifs",
+  "noMotifs": "No motifs to show yet."
+}
