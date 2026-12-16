@@ -35,6 +35,8 @@ export interface UiSettings {
   pieceSet: PieceSet;
   arrows: boolean;
   coords: boolean;
+  /** Move sounds in games (LC-89). */
+  soundEnabled: boolean;
   /** Spotting modes chosen on any board screen, persisted across views. */
   spotModes: SpottingMode[];
   /** Lichess opening-explorer filters (Common Moves). Empty = all. */
@@ -92,6 +94,7 @@ const DEFAULTS: UiSettings = {
   pieceSet: 'classic',
   arrows: true,
   coords: true,
+  soundEnabled: true,
   spotModes: [],
   bookSpeeds: [...EXPLORER_SPEEDS],
   bookRatings: [...EXPLORER_RATINGS],

@@ -209,6 +209,13 @@ export default function SettingsMenu({
                 >
                   Coords: {settings.coords ? 'On' : 'Off'}
                 </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${settings.soundEnabled ? 'btn-primary' : ''}`}
+                  onClick={() => setSetting('soundEnabled', !settings.soundEnabled)}
+                >
+                  Sound: {settings.soundEnabled ? 'On' : 'Off'}
+                </button>
               </div>
             </div>
           )}
