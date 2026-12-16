@@ -258,6 +258,14 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
 
         <div className="board-toolbar" style={{ width: boardSize }}>
           <span className={`turn-chip${thinking ? ' thinking' : ''}`}>{status}</span>
+          {playing && (
+            <>
+              <span className="tb-spacer" />
+              <button type="button" className="btn btn-sm" onClick={() => finish({ title: msgs.resultLoseResign, tone: 'lose' })}>
+                {msgs.resign}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>
