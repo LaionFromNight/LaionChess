@@ -12,9 +12,7 @@ import msgs from '../locales/engineGame/en.json';
 import { exportPgn, gameStateToPgnGame } from '../chess/pgn';
 import { savePlayedGame } from '../review/playedGamesState';
 
-const PLAYER: PieceColor = 'white';
-const ENGINE: PieceColor = 'black';
-const ENGINE_LEVEL = 2;
+const otherSide = (c: PieceColor): PieceColor => (c === 'white' ? 'black' : 'white');
 const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n: 'knight' };
 const fromUci = (s: string): Position => ({ col: s.charCodeAt(0) - 97, row: 8 - Number(s[1]) });
 const same = (a: Position, b: Position) => a.row === b.row && a.col === b.col;
@@ -28,6 +26,8 @@ export default function EngineGameView({ onExit }: Props) {
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 220 });
 
   const [phase, setPhase] = useState<'setup' | 'playing' | 'over'>('setup');
+  const [playerSide, setPlayerSide] = useState<PieceColor>('white');
+  const [levelIdx, setLevelIdx] = useState(2);
   const [tc, setTc] = useState<TimeControl>(TIME_CONTROLS[1]);
   const [clock, setClock] = useState<ClockState>(() => initialClock(TIME_CONTROLS[1]));
   const [states, setStates] = useState<GameState[]>(() => [createInitialState()]);
@@ -35,6 +35,9 @@ export default function EngineGameView({ onExit }: Props) {
   const [thinking, setThinking] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const gen = useRef(0);
+
+  const player = playerSide;
+  const engine = otherSide(playerSide);
 
   const cur = states[states.length - 1];
   const playing = phase === 'playing' && !result;
@@ -58,7 +61,7 @@ export default function EngineGameView({ onExit }: Props) {
     const end = detectTerminal(hist);
     if (!end) return;
     if (end.reason === 'mate') {
-      finish(end.loser === PLAYER ? { title: msgs.resultLoseMate, tone: 'lose' } : { title: msgs.resultWinMate, tone: 'win' });
+      finish(end.loser === player ? { title: msgs.resultLoseMate, tone: 'lose' } : { title: msgs.resultWinMate, tone: 'win' });
       return;
     }
     const title = end.reason === 'stalemate' ? msgs.resultDrawStalemate
@@ -92,24 +95,24 @@ export default function EngineGameView({ onExit }: Props) {
     if (!playing) return;
     const flagged = flaggedSide(clock);
     if (!flagged) return;
-    finish(flagged === PLAYER ? { title: msgs.resultLoseFlag, tone: 'lose' } : { title: msgs.resultWinFlag, tone: 'win' });
+    finish(flagged === player ? { title: msgs.resultLoseFlag, tone: 'lose' } : { title: msgs.resultWinFlag, tone: 'win' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clock, playing]);
 
-  // Engine reply (black) right after the player's move.
+  // Engine reply right after the move; the engine opens the game when the player is Black.
   useEffect(() => {
-    if (!playing || cur.currentTurn !== ENGINE) return;
+    if (!playing || cur.currentTurn !== engine) return;
     const g = gen.current;
     setThinking(true);
     const t = window.setTimeout(async () => {
-      const uci = await sparringEngine.bestMove(toFen(cur), SPARRING_LEVELS[ENGINE_LEVEL]);
+      const uci = await sparringEngine.bestMove(toFen(cur), SPARRING_LEVELS[levelIdx]);
       if (g !== gen.current) return;
       setThinking(false);
       if (!uci) return;
       const next = executeMove(cur, fromUci(uci.slice(0, 2)), fromUci(uci.slice(2, 4)), uci[4] ? PROMO[uci[4]] : undefined);
       const hist = [...states, next];
       setStates(hist);
-      setClock(c => applyIncrement(c, ENGINE, tc));
+      setClock(c => applyIncrement(c, engine, tc));
       settle(hist);
     }, 250);
     return () => window.clearTimeout(t);
@@ -120,7 +123,7 @@ export default function EngineGameView({ onExit }: Props) {
     getLegalMoves(cur.board, from, cur.enPassantTarget, cur.whiteCanCastleKingside, cur.whiteCanCastleQueenside, cur.blackCanCastleKingside, cur.blackCanCastleQueenside);
 
   const play = (from: Position, to: Position): boolean => {
-    if (!playing || cur.currentTurn !== PLAYER) return false;
+    if (!playing || cur.currentTurn !== player) return false;
     if (!legalFrom(from).some(t => same(t, to))) return false;
     const piece = cur.board[from.row][from.col];
     if (!piece) return false;
@@ -128,22 +131,22 @@ export default function EngineGameView({ onExit }: Props) {
     const next = executeMove(cur, from, to, promo);
     const hist = [...states, next];
     setStates(hist);
-    setClock(c => applyIncrement(c, PLAYER, tc));
+    setClock(c => applyIncrement(c, player, tc));
     setSelected(null);
     settle(hist);
     return true;
   };
 
   const onSquareClick = (pos: Position) => {
-    if (!playing || cur.currentTurn !== PLAYER) return;
+    if (!playing || cur.currentTurn !== player) return;
     const p = cur.board[pos.row][pos.col];
     if (selected) {
       if (same(selected, pos)) { setSelected(null); return; }
-      if (p && p.color === PLAYER) { setSelected(pos); return; }
+      if (p && p.color === player) { setSelected(pos); return; }
       if (!play(selected, pos)) setSelected(null);
       return;
     }
-    if (p && p.color === PLAYER) setSelected(pos);
+    if (p && p.color === player) setSelected(pos);
   };
 
   const leave = () => {
@@ -168,6 +171,20 @@ export default function EngineGameView({ onExit }: Props) {
             <span />
           </div>
           <p style={{ maxWidth: 540, margin: '20px auto', fontSize: 14, opacity: 0.85 }}>{msgs.intro}</p>
+          <p style={{ fontSize: 15, fontWeight: 600 }}>{msgs.chooseSide}</p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', margin: '12px 0 20px' }}>
+            {(['white', 'black'] as PieceColor[]).map(c => (
+              <button key={c} type="button" className={`btn btn-sm${playerSide === c ? ' btn-primary' : ''}`} onClick={() => setPlayerSide(c)}>
+                {c === 'white' ? msgs.playAsWhite : msgs.playAsBlack}
+              </button>
+            ))}
+          </div>
+          <p style={{ fontSize: 15, fontWeight: 600 }}>{msgs.chooseLevel}</p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', margin: '12px 0 20px' }}>
+            {SPARRING_LEVELS.map((l, i) => (
+              <button key={l.label} type="button" className={`btn btn-sm${levelIdx === i ? ' btn-primary' : ''}`} onClick={() => setLevelIdx(i)}>{l.label}</button>
+            ))}
+          </div>
           <p style={{ fontSize: 15, fontWeight: 600 }}>{msgs.chooseTime}</p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', margin: '12px 0 20px' }}>
             {TIME_CONTROLS.map(c => (
@@ -182,7 +199,7 @@ export default function EngineGameView({ onExit }: Props) {
 
   const running = (side: Side) => playing && cur.currentTurn === side;
   const status = result ? result.title
-    : thinking || cur.currentTurn !== PLAYER ? msgs.thinking
+    : thinking || cur.currentTurn !== player ? msgs.thinking
     : cur.isCheck ? msgs.check
     : msgs.yourMove;
 
@@ -192,13 +209,13 @@ export default function EngineGameView({ onExit }: Props) {
         <div className="board-head" style={{ width: boardSize }}>
           <button type="button" className="link-btn" onClick={leave}>{msgs.back}</button>
           <div className="bh-title"><strong>{msgs.badge}</strong><span>{tc.id}</span></div>
-          <span className="side-pill white">{msgs.you}</span>
+          <span className={`side-pill ${playerSide}`}>{msgs.you}</span>
         </div>
 
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', width: boardSize, margin: '0 auto 10px' }}>
           {(['white', 'black'] as Side[]).map(side => (
             <div key={side} style={{ flex: 1, maxWidth: 200, padding: '8px 12px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)', textAlign: 'center', fontVariantNumeric: 'tabular-nums', background: running(side) ? 'rgba(80,160,255,0.18)' : 'transparent' }}>
-              <div style={{ fontSize: 12, opacity: 0.75 }}>{side === 'white' ? msgs.you : msgs.engine}</div>
+              <div style={{ fontSize: 12, opacity: 0.75 }}>{side === playerSide ? msgs.you : msgs.engine}</div>
               <div style={{ fontSize: 22, fontWeight: 700 }}>{fmt(side)}</div>
             </div>
           ))}
@@ -215,9 +232,9 @@ export default function EngineGameView({ onExit }: Props) {
             currentTurn={cur.currentTurn}
             onSquareClick={onSquareClick}
             onMove={(f, t) => { if (!play(f, t)) setSelected(null); }}
-            canDrag={p => playing && cur.currentTurn === PLAYER && cur.board[p.row][p.col]?.color === PLAYER}
+            canDrag={p => playing && cur.currentTurn === player && cur.board[p.row][p.col]?.color === player}
             boardSize={boardSize}
-            flipped={false}
+            flipped={playerSide === 'black'}
           />
           {result && (
             <div className="board-result fade-in-up" role="dialog">
