@@ -28,7 +28,7 @@ interface Props {
 }
 
 export default function PuzzleThemeStatsView({ onExit }: Props) {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   // ── per-theme stats (localStorage) + view mode ───────────────────────────────
@@ -376,6 +376,7 @@ export default function PuzzleThemeStatsView({ onExit }: Props) {
                   onMove={(from, to) => handleDestClick(to.row, to.col, from)}
                   canDrag={canDragPiece}
                   boardSize={boardSize}
+                  onResize={n => setSetting('boardMax', n)}
                   flipped={flipped}
                 />
               </div>

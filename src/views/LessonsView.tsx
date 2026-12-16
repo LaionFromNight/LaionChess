@@ -10,7 +10,7 @@ import Board from '../components/Board';
 import msgs from '../locales/lessons/en.json';
 
 export default function LessonsView() {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 220 });
 
   const [active, setActive] = useState<Lesson | null>(null);
@@ -21,6 +21,7 @@ export default function LessonsView() {
   const [wrong, setWrong] = useState(false);
   const [selected, setSelected] = useState<Position | null>(null);
   const [lastMove, setLastMove] = useState<{ from: Position; to: Position } | null>(null);
+  const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState<string[]>(() => loadLessonProgress().done);
   const wrongTimer = useRef(0);
 
@@ -141,7 +142,8 @@ export default function LessonsView() {
               onMove={(f, t) => tryMove(f, t)}
               canDrag={() => phase === 'playing' && frame != null && frame.player}
               boardSize={boardSize}
-              flipped={false}
+              onResize={n => setSetting('boardMax', n)}
+              flipped={flipped}
             />
           )}
           {phase === 'done' && (
@@ -158,6 +160,8 @@ export default function LessonsView() {
 
         <div className="board-toolbar" style={{ width: boardSize }}>
           <span className="turn-chip">{status}</span>
+          <span className="tb-spacer" />
+          <button type="button" className="btn btn-sm" onClick={() => setFlipped(f => !f)}>{msgs.flip}</button>
         </div>
         {explain && phase === 'playing' && (
           <p style={{ width: boardSize, margin: '8px auto 0', opacity: 0.85, fontSize: 14 }}>{explain}</p>

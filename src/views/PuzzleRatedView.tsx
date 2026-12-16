@@ -47,7 +47,7 @@ function Sparkline({ values, width, height }: { values: number[]; width: number;
 }
 
 export default function PuzzleRatedView({ onExit }: Props) {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   // LC-92: the hint banner below keeps its space (visibility), so the reserve
   // covers the banner too and the board never jumps when a hint appears.
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
@@ -381,6 +381,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
               onMove={(from, to) => handleDestClick(to.row, to.col, from)}
               canDrag={canDragPiece}
               boardSize={boardSize}
+              onResize={n => setSetting('boardMax', n)}
               flipped={flipped}
               overlay={hintOverlay}
             />

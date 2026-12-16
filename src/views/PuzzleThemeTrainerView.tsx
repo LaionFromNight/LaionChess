@@ -25,7 +25,7 @@ interface Props {
 }
 
 export default function PuzzleThemeTrainerView({ onExit }: Props) {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   const [pool, setPool] = useState<Puzzle[]>([]);
@@ -328,6 +328,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
               onMove={(from, to) => handleDestClick(to.row, to.col, from)}
               canDrag={canDragPiece}
               boardSize={boardSize}
+              onResize={n => setSetting('boardMax', n)}
               flipped={flipped}
             />
           </div>
