@@ -26,5 +26,6 @@
   "resign": "Resign",
   "toReview": "Review this game",
   "you": "You",
-  "engine": "Stockfish"
+  "engine": "Stockfish",
+  "flip": "⇅ Flip Board"
 }

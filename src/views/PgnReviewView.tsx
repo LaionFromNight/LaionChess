@@ -28,7 +28,7 @@ const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n
 const fmtEval = (cp: number | null) => (cp === null ? '—' : `${cp > 0 ? '+' : ''}${(cp / 100).toFixed(1)}`);
 
 export default function PgnReviewView({ onNavigate }: Props) {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
   const [pgnText, setPgnText] = useState('');
   const [reviewed, setReviewed] = useState<ReviewedPly[] | null>(null);
@@ -187,6 +187,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
               onMove={() => {}}
               canDrag={() => false}
               boardSize={boardSize}
+              onResize={n => setSetting('boardMax', n)}
               flipped={flipped}
             />
             </div>

@@ -23,11 +23,12 @@ interface Result { title: string; tone: 'win' | 'lose' | 'draw' }
 interface Props { onExit: () => void; onNavigate: (view: string) => void }
 
 export default function EngineGameView({ onExit, onNavigate }: Props) {
-  const { settings } = useSettings();
+  const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 220 });
 
   const [phase, setPhase] = useState<'setup' | 'playing' | 'over'>('setup');
   const [playerSide, setPlayerSide] = useState<PieceColor>('white');
+  const [flipOverride, setFlipOverride] = useState(false);
   const [levelIdx, setLevelIdx] = useState(2);
   const [tc, setTc] = useState<TimeControl>(TIME_CONTROLS[1]);
   const [clock, setClock] = useState<ClockState>(() => initialClock(TIME_CONTROLS[1]));
@@ -257,7 +258,8 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
             onMove={(f, t) => { if (!play(f, t)) setSelected(null); }}
             canDrag={p => playing && cur.currentTurn === player && cur.board[p.row][p.col]?.color === player}
             boardSize={boardSize}
-            flipped={playerSide === 'black'}
+            onResize={n => setSetting('boardMax', n)}
+            flipped={(playerSide === 'black') !== flipOverride}
           />
           {result && (
             <div className="board-result fade-in-up" role="dialog">
@@ -276,6 +278,8 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
 
         <div className="board-toolbar" style={{ width: boardSize }}>
           <span className={`turn-chip${thinking ? ' thinking' : ''}`}>{status}</span>
+          <span className="tb-spacer" />
+          <button type="button" className="btn btn-sm" onClick={() => setFlipOverride(f => !f)}>{msgs.flip}</button>
           {playing && (
             <>
               <span className="tb-spacer" />
