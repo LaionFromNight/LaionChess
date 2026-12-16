@@ -1,0 +1,22 @@
+{
+  "title": "Game review",
+  "subtitle": "Paste a PGN or pick a saved game — review it move by move with evals and blunder marks.",
+  "paste": "Paste PGN",
+  "load": "Review game",
+  "saved": "Saved games",
+  "noSaved": "No saved games yet — finish an Engine Game to archive it here.",
+  "errorNoGame": "No valid PGN found.",
+  "errorMove": "A move in this PGN doesn't fit the position — check the PGN.",
+  "moves": "Moves",
+  "summary": "Summary",
+  "clean": "Clean moves",
+  "blunders": "Blunders",
+  "mistakes": "Mistakes",
+  "inaccuracies": "Inaccuracies",
+  "keyMoments": "Key moments",
+  "sevBlunder": "Blunder",
+  "sevMistake": "Mistake",
+  "sevInaccuracy": "Inaccuracy",
+  "toThemes": "Theme stats",
+  "toPath": "Learning path"
+}

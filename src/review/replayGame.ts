@@ -60,7 +60,7 @@ export type EvalFn = (fen: string) => Promise<number | null>;
 /** Full review pipeline: replay → injected evals → classification → summary. */
 export async function analyseGame(
   game: PgnGame, evalFn: EvalFn,
-): Promise<{ reviewed: ReviewedPly[]; summary: ReviewSummary } | null> {
+): Promise<{ reviewed: ReviewedPly[]; summary: ReviewSummary; states: GameState[]; result: string } | null> {
   const r = replayGame(game);
   if (r.error) return null;
   const evals = await Promise.all(r.states.map((s) => evalFn(toFen(s))));
@@ -69,5 +69,5 @@ export async function analyseGame(
     evalBefore: evals[i] ?? null, evalAfter: evals[i + 1] ?? null,
   }));
   const reviewed = classifyGame(raw);
-  return { reviewed, summary: summarize(reviewed) };
+  return { reviewed, summary: summarize(reviewed), states: r.states, result: r.result };
 }

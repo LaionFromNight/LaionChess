@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import type { GameState } from '../chess/types';
+import { parseFen } from '../chess/fen';
+import { parsePgn } from '../chess/pgn';
+import { findKing } from '../chess/logic';
+import { getEvaluation } from '../board/evaluation';
+import { analyseGame, type EvalFn } from '../review/replayGame';
+import { loadPlayedGames } from '../review/playedGamesState';
+import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
+import Board from '../components/Board';
+import { useFitBoardSize } from '../board/useBoardLayout';
+import { useSettings } from '../settings/useSettings';
+import msgs from '../locales/pgnReview/en.json';
+
+interface Props { onNavigate: (view: string) => void }
+
+// getEvaluation is the material balance in pawns (white positive); the blunder
+// detector speaks centipawns, so scale by 100 (1 pawn = 100 cp).
+const evalFn: EvalFn = async (fen) => {
+  const s = parseFen(fen);
+  return s ? getEvaluation(s) * 100 : null;
+};
+
+const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy };
+const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040' };
+const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?' };
+
+const fmtEval = (cp: number | null) => (cp === null ? '—' : `${cp > 0 ? '+' : ''}${(cp / 100).toFixed(1)}`);
+
+export default function PgnReviewView({ onNavigate }: Props) {
+  const { settings } = useSettings();
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
+  const [pgnText, setPgnText] = useState('');
+  const [reviewed, setReviewed] = useState<ReviewedPly[] | null>(null);
+  const [summary, setSummary] = useState<ReviewSummary | null>(null);
+  const [states, setStates] = useState<GameState[]>([]);
+  const [viewIdx, setViewIdx] = useState<number | null>(null);
+  const [error, setError] = useState<'noGame' | 'invalidMove' | null>(null);
+  const [saved] = useState(() => loadPlayedGames());
+
+  const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
+
+  const load = async (text: string) => {
+    const game = parsePgn(text).games[0];
+    if (!game || game.moves.length === 0) {
+      setReviewed(null); setSummary(null); setStates([]); setError('noGame'); return;
+    }
+    setError(null);
+    const a = await analyseGame(game, evalFn);
+    if (!a) { setReviewed(null); setSummary(null); setStates([]); setError('invalidMove'); return; }
+    setReviewed(a.reviewed); setSummary(a.summary); setStates(a.states); setViewIdx(a.states.length - 1);
+  };
+
+  return (
+    <div style={{ maxWidth: 1100, margin: '0 auto', padding: 20 }}>
+      <h1 style={{ margin: '4px 0' }}>{msgs.title}</h1>
+      <p style={{ marginTop: 0, opacity: 0.75 }}>{msgs.subtitle}</p>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'stretch', marginBottom: 10 }}>
+        <textarea
+          value={pgnText}
+          onChange={(e) => setPgnText(e.target.value)}
+          rows={3}
+          placeholder={msgs.paste}
+          style={{ flex: 1, minWidth: 260, padding: 8, borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'inherit', font: 'inherit' }}
+        />
+        <button type="button" className="btn btn-primary" onClick={() => void load(pgnText)}>{msgs.load}</button>
+      </div>
+
+      {saved.length > 0 ? (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
+          <span style={{ opacity: 0.7 }}>{msgs.saved}:</span>
+          {saved.map((g, i) => (
+            <button key={i} type="button" className="btn btn-sm" onClick={() => void load(g.pgn)}>
+              {g.date.slice(0, 10)} · {g.result}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p style={{ opacity: 0.6, fontSize: 13, marginBottom: 12 }}>{msgs.noSaved}</p>
+      )}
+
+      {error && <p style={{ color: SEV_COLOR.blunder }}>{error === 'noGame' ? msgs.errorNoGame : msgs.errorMove}</p>}
+
+      {cur && reviewed && summary && (
+        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+          <div ref={fitRef}>
+            <Board
+              board={cur.board}
+              selectedPos={null}
+              validMoves={[]}
+              lastMove={null}
+              checkSquare={cur.isCheck ? findKing(cur.board, cur.currentTurn) : null}
+              isCheckmate={cur.isCheckmate}
+              currentTurn={cur.currentTurn}
+              onSquareClick={() => {}}
+              onMove={() => {}}
+              canDrag={() => false}
+              boardSize={boardSize}
+              flipped={false}
+            />
+          </div>
+
+          <div style={{ flex: 1, minWidth: 280 }}>
+            <h3 style={{ margin: '0 0 8px' }}>{msgs.summary}</h3>
+            <p style={{ marginTop: 0 }}>
+              {msgs.clean}: <strong>{summary.cleanPct}%</strong> · {msgs.blunders}:{' '}
+              <strong style={{ color: SEV_COLOR.blunder }}>{summary.blunders}</strong> · {msgs.mistakes}:{' '}
+              <strong style={{ color: SEV_COLOR.mistake }}>{summary.mistakes}</strong> · {msgs.inaccuracies}:{' '}
+              <strong style={{ color: SEV_COLOR.inaccuracy }}>{summary.inaccuracies}</strong>
+            </p>
+            {summary.keyMoments.length > 0 && (
+              <p>
+                {msgs.keyMoments}:{' '}
+                {summary.keyMoments.map((k) => (
+                  <button key={k} type="button" className="btn btn-sm" style={{ color: SEV_COLOR.blunder }} onClick={() => setViewIdx(k + 1)}>
+                    #{k + 1}
+                  </button>
+                ))}
+              </p>
+            )}
+
+            <h3 style={{ margin: '14px 0 6px' }}>{msgs.moves}</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 4 }}>
+              {reviewed.map((p, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setViewIdx(i + 1)}
+                  style={{
+                    textAlign: 'left',
+                    borderColor: p.severity ? SEV_COLOR[p.severity] : undefined,
+                    background: viewIdx === i + 1 ? 'rgba(80,160,255,0.18)' : undefined,
+                  }}
+                >
+                  {Math.floor(i / 2) + 1}{p.color === 'w' ? '.' : '…'} {p.san}
+                  <span style={{ opacity: 0.75, marginLeft: 6 }}>{fmtEval(p.evalAfter)}</span>
+                  {p.severity && (
+                    <span title={SEV_NAME[p.severity]} style={{ color: SEV_COLOR[p.severity], marginLeft: 4 }}>{SEV_ICON[p.severity]}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+              <button type="button" className="btn btn-sm" onClick={() => onNavigate('daily-puzzle')}>{msgs.toThemes}</button>
+              <button type="button" className="btn btn-sm" onClick={() => onNavigate('learning-path')}>{msgs.toPath}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
