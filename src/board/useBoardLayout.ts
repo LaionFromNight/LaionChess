@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Fits the board into its column: as large as the column width and the
@@ -10,14 +10,19 @@ export function useFitBoardSize(
   opts: { reserveWidth?: number; reserveHeight?: number; min?: number } = {},
 ) {
   const { reserveWidth = 0, reserveHeight = 150, min = 240 } = opts;
-  const ref = useRef<HTMLDivElement>(null);
+  // Callback ref: views mount their board column conditionally (setup screens,
+  // hash-routed views), so the element can appear after the hook mounts. A
+  // plain ref would measure null then and never re-measure (no ResizeObserver
+  // without an element), leaving the board wider than its column. The
+  // callback ref re-runs the measuring effect whenever it attaches (LC-93).
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const ref = useCallback((node: HTMLDivElement | null) => setEl(node), []);
   const [avail, setAvail] = useState<{ w: number; h: number }>(() => ({
     w: typeof window === 'undefined' ? 800 : window.innerWidth,
     h: typeof window === 'undefined' ? 800 : window.innerHeight,
   }));
 
   useLayoutEffect(() => {
-    const el = ref.current;
     const measure = () => {
       setAvail({ w: el ? el.clientWidth : window.innerWidth, h: window.innerHeight });
     };
@@ -26,7 +31,7 @@ export function useFitBoardSize(
     const ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     if (el && ro) ro.observe(el);
     return () => { window.removeEventListener('resize', measure); ro?.disconnect(); };
-  }, []);
+  }, [el]);
 
   // On phones the preferred size (set with the drag handle, easy to nudge by
   // accident with a finger) is ignored: the board fills the column. The
