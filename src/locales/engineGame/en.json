@@ -1,0 +1,23 @@
+{
+  "badge": "Engine Game",
+  "back": "← Back",
+  "intro": "Play a full game against Stockfish with a chess clock. You are White; the engine is Black. Run your flag and you lose on time.",
+  "chooseTime": "Choose a time control",
+  "start": "Start game",
+  "time": "Time",
+  "yourMove": "Your move",
+  "thinking": "Stockfish is thinking…",
+  "check": "Check",
+  "resultWinMate": "You won by checkmate",
+  "resultLoseMate": "Checkmated",
+  "resultWinFlag": "You won — the engine flagged",
+  "resultLoseFlag": "You lost on time",
+  "resultDrawStalemate": "Draw — stalemate",
+  "resultDrawInsufficient": "Draw — insufficient material",
+  "resultDrawRepetition": "Draw by repetition",
+  "resultDrawFifty": "Draw — 50-move rule",
+  "playAgain": "Play again",
+  "newGame": "New game",
+  "you": "You (White)",
+  "engine": "Stockfish (Black)"
+}
