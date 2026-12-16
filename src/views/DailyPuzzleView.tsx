@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves, getPieceLabel } from '../chess/logic';
+import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
-import type { GameState, Position, PieceColor, PieceType } from '../chess/types';
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
-import { pieceSrc } from '../board/pieceSrc';
+import type { GameState, Position, PieceColor } from '../chess/types';
+import { useSettings } from '../settings/useSettings';
+import Board from '../components/Board';
+import { useFitBoardSize } from '../board/useBoardLayout';
 import { recordPuzzleSolved } from '../achievements/achievementStore';
 import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puzzles/dailyState';
 import dailyMessages from '../locales/dailyPuzzle/en.json';
@@ -61,7 +62,7 @@ export async function fetchRandomPuzzle(): Promise<Puzzle | null> {
 
 export default function DailyPuzzleView() {
   const { settings } = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -77,7 +78,6 @@ export default function DailyPuzzleView() {
   const [flipped, setFlipped] = useState(false);
   const [locked, setLocked] = useState(false);
   const restartToken = useRef(0);
-  const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
   // Today's puzzle identity + the solve record restored on mount, so a refresh
   // shows the daily as already done and "practice" stays separate from it.
   const [dailyPuzzleId, setDailyPuzzleId] = useState<string | null>(null);
@@ -89,12 +89,6 @@ export default function DailyPuzzleView() {
   const [themeStatsMode, setThemeStatsMode] = useState(false);
   const [motifsMode, setMotifsMode] = useState(false);
   const [hintStage, setHintStage] = useState<HintStage>('none');
-
-  useEffect(() => {
-    const onResize = () => setWinWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const applyPuzzle = (p: Puzzle) => {
     restartToken.current++;
@@ -142,7 +136,6 @@ export default function DailyPuzzleView() {
   }, []);
 
   const state = parseFen(currentFen) ?? gameState;
-  const rows = flipped ? [...state.board].reverse().map(r => [...r].reverse()) : state.board;
   const legalMoves = selectedPos ? getLegalMoves(state.board, selectedPos, state.enPassantTarget,
     state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
     state.blackCanCastleKingside, state.blackCanCastleQueenside) : [];
@@ -165,9 +158,31 @@ export default function DailyPuzzleView() {
 
   const handleFlip = () => setFlipped(f => !f);
 
-  const handleDestClick = (toRow: number, toCol: number) => {
-    if (!selectedPos || locked || solved) return;
-    const from = selectedPos;
+  // Board-level wiring: a click selects one of the user's pieces and moves it to
+  // a legal destination; a drag drops the piece straight onto a destination and
+  // runs the same solution validation as clicks.
+  const handleBoardClick = (pos: Position) => {
+    const piece = state.board[pos.row][pos.col];
+    if (piece && piece.color === userColor) handleSquareClick(pos.row, pos.col);
+    else if (selectedPos) handleDestClick(pos.row, pos.col);
+  };
+
+  const canDragPiece = (pos: Position) =>
+    !solved && !locked && state.board[pos.row][pos.col]?.color === userColor;
+
+  const hintOverlay = hint ? (
+    <>
+      <div className="lc-hint-from" style={{ left: `${hint.from.col * 12.5}%`, top: `${hint.from.row * 12.5}%` }} />
+      {hintStage === 'move' && (
+        <div className="lc-hint-to" style={{ left: `${hint.to.col * 12.5}%`, top: `${hint.to.row * 12.5}%` }} />
+      )}
+    </>
+  ) : null;
+
+  const handleDestClick = (toRow: number, toCol: number, fromPos?: Position) => {
+    if (locked || solved) return;
+    const from = fromPos ?? selectedPos;
+    if (!from) return;
     const legal = getLegalMoves(state.board, from, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
       state.blackCanCastleKingside, state.blackCanCastleQueenside);
@@ -289,25 +304,26 @@ export default function DailyPuzzleView() {
   if (motifsMode) return <PuzzleMotifsView onExit={() => setMotifsMode(false)} />;
 
   return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
+    <div className="board-page">
+    <div className="board-main" ref={fitRef}>
       <div style={{ textAlign: 'center', marginBottom: 20 }}>
         <span style={{
           display: 'inline-block', marginBottom: 8, padding: '2px 10px', borderRadius: 12,
           fontSize: 12, fontWeight: 600,
-          background: isPractice ? 'rgba(255, 152, 0, 0.15)' : 'rgba(76, 175, 80, 0.15)',
-          border: `1px solid ${isPractice ? '#ff9800' : '#4caf50'}`,
-          color: isPractice ? '#ff9800' : '#4caf50',
+          background: isPractice ? 'var(--warn-soft)' : 'var(--ok-soft)',
+          border: `1px solid ${isPractice ? 'var(--warn)' : 'var(--ok)'}`,
+          color: isPractice ? 'var(--warn)' : 'var(--ok)',
         }}>
           {isPractice ? dailyMessages.practiceBadge : dailyMessages.todayBadge}
         </span>
-        <h2 style={{ margin: 0, fontSize: winWidth < 640 ? 22 : 28 }}>
+        <h2 style={{ margin: 0, fontSize: 'clamp(22px, 3.5vw, 28px)' }}>
           {puzzle ? `${puzzle.theme} • ${puzzle.rating} rating` : 'Loading puzzle...'}
         </h2>
-        <p style={{ color: '#888', margin: '8px 0 0' }}>
+        <p style={{ color: 'var(--text-faint)', margin: '8px 0 0' }}>
           {puzzle ? `Find the best move${puzzle.solution?.length > 1 ? 's' : ''}. ${puzzle.description}` : 'Find the best move.'}
         </p>
         {restoredRecord && solved && (
-          <p style={{ color: '#4caf50', margin: '8px 0 0', fontSize: 14 }}>
+          <p style={{ color: 'var(--ok)', margin: '8px 0 0', fontSize: 14 }}>
             {dailyMessages.solvedTodayLine
               .replace('{time}', solvedTimeLabel)
               .replace('{moves}', String(restoredRecord.moves))}
@@ -332,9 +348,9 @@ export default function DailyPuzzleView() {
           borderRadius: 8,
           marginBottom: 16,
           visibility: feedback ? 'visible' : 'hidden',
-          background: feedback === 'correct' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)',
-          border: `1px solid ${feedback === 'correct' ? '#4caf50' : '#f44336'}`,
-          color: feedback === 'correct' ? '#4caf50' : '#f44336',
+          background: feedback === 'correct' ? 'var(--ok-soft)' : 'var(--bad-soft)',
+          border: `1px solid ${feedback === 'correct' ? 'var(--ok)' : 'var(--bad)'}`,
+          color: feedback === 'correct' ? 'var(--ok)' : 'var(--bad)',
           fontSize: 16,
           fontWeight: 500,
         }}
@@ -343,7 +359,7 @@ export default function DailyPuzzleView() {
       </div>
 
       {hintStage !== 'none' && puzzle && (
-        <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+        <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14 }}>
           {hintStage === 'move' && hint
             ? dailyMessages.hintMove.replace('{san}', hint.san)
             : hintStage === 'solution'
@@ -353,12 +369,12 @@ export default function DailyPuzzleView() {
       )}
 
       {solved && (
-        <div style={{ textAlign: 'center', padding: 20, borderRadius: 12, background: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', marginBottom: 20 }}>
+        <div style={{ textAlign: 'center', padding: 20, borderRadius: 12, background: 'var(--ok-soft)', border: '1px solid var(--ok)', marginBottom: 20 }}>
           <div style={{ fontSize: 48, marginBottom: 8 }}>🏆</div>
-          <h3 style={{ margin: 0, color: '#4caf50' }}>
+          <h3 style={{ margin: 0, color: 'var(--ok)' }}>
             {restoredRecord ? dailyMessages.homeSolvedToday : 'Puzzle Solved!'}
           </h3>
-          <p style={{ margin: '4px 0 0', color: '#888' }}>
+          <p style={{ margin: '4px 0 0', color: 'var(--text-faint)' }}>
             Solution: {puzzle?.solution.join(' ')}
           </p>
           {puzzle && <MotifExplanation theme={puzzle.theme} />}
@@ -368,94 +384,54 @@ export default function DailyPuzzleView() {
         </div>
       )}
 
-      <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gridTemplateRows: 'repeat(8, 1fr)',
-          width: Math.max(220, Math.floor(Math.min(560, winWidth - (winWidth < 640 ? 24 : 40)) / 8) * 8),
-          aspectRatio: '1', border: '2px solid #333', borderRadius: 8, overflow: 'hidden',
-          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35)',
-        }}>
-          {rows.map((row, rowIdx) =>
-            row.map((piece, colIdx) => {
-              const boardRow = flipped ? 7 - rowIdx : rowIdx;
-              const boardCol = flipped ? 7 - colIdx : colIdx;
-              const light = (rowIdx + colIdx) % 2 === 0;
-              const key = `${rowIdx}-${colIdx}`;
-              const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
-              const isLegalHighlight = legalMoves.some(m => m.row === boardRow && m.col === boardCol);
-              const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
-              const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
-              const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
-              return (
-                <span key={key} style={{
-                  background: light ? theme.light : theme.dark,
-                  cursor: (piece && piece.color === userColor && !locked && !solved) ? 'pointer' : 'default',
-                  position: 'relative',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}
-                onClick={() => {
-                  if (piece && piece.color === userColor) {
-                    handleSquareClick(boardRow, boardCol);
-                  } else if (selectedPos) {
-                    handleDestClick(boardRow, boardCol);
-                  }
-                }}>
-                  {src ? (
-                    <img src={src} alt="" style={{ width: '86%', height: '86%', objectFit: 'contain', pointerEvents: 'none', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35))' }} />
-                  ) : piece ? (
-                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: 'clamp(20px, 4vw, 48px)', pointerEvents: 'none', textShadow: '0 2px 3px rgba(0, 0, 0, 0.4)' }}>{getPieceLabel(piece)}</span>
-                  ) : null}
-                  {isLegalHighlight && !piece && (
-                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '28%', height: '28%', borderRadius: '50%', background: theme.light, opacity: 0.5 }} />
-                  )}
-                  {isSelected && (
-                    <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
-                  )}
-                  {isHintFrom && (
-                    <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
-                  )}
-                  {isHintTo && (
-                    <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
-                  )}
-                  {rowIdx === 7 && (
-                    <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: '12px', fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
-                  )}
-                  {colIdx === 0 && (
-                    <span style={{ position: 'absolute', top: 2, left: 4, fontSize: '12px', fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{8 - boardRow}</span>
-                  )}
-                </span>
-              );
-            })
-          )}
-        </div>
+      <div className="board-stage">
+        <Board
+          board={state.board}
+          selectedPos={selectedPos}
+          validMoves={legalMoves}
+          lastMove={null}
+          checkSquare={null}
+          currentTurn={state.currentTurn}
+          onSquareClick={handleBoardClick}
+          onMove={(from, to) => handleDestClick(to.row, to.col, from)}
+          canDrag={canDragPiece}
+          boardSize={boardSize}
+          flipped={flipped}
+          overlay={hintOverlay}
+        />
+      </div>
 
-        {/* Sidebar */}
-        <div style={{ width: winWidth < 720 ? '100%' : 260, maxWidth: 320, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ textAlign: 'center', marginTop: 16, color: 'var(--text-faint)', fontSize: 12 }}>
+        <span>Click or drag a piece, then a destination square • ↻ to restart</span>
+      </div>
+    </div>
+
+    <div className="panel">
           {puzzle ? (
             <>
-              <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 16, border: '1px solid #333' }}>
+              <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 16, border: '1px solid var(--line)' }}>
                 <h3 style={{ margin: '0 0 8px', fontSize: 18 }}>{puzzle.theme} Puzzle</h3>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ background: '#2196f3', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
-                  <span style={{ background: '#ff9800', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
-                  <span style={{ background: '#9c27b0', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.mateIn} move{puzzle.mateIn > 1 ? 's' : ''}</span>
+                  <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
+                  <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
+                  <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.mateIn} move{puzzle.mateIn > 1 ? 's' : ''}</span>
                 </div>
-                <p style={{ margin: '8px 0 0', fontSize: 13, color: '#888' }}>
+                <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--text-faint)' }}>
                   {locked ? `${currentTurn === 'white' ? 'White' : 'Black'} (auto)` : `${userColor === 'white' ? 'White' : 'Black'} to move`}
                 </p>
-                <p style={{ margin: '4px 0 0', fontSize: 13, color: '#ccc' }}>
+                <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--text-dim)' }}>
                   {puzzle.description}
                 </p>
               </div>
 
               {solved && puzzle.solution.length > 0 && (
-                <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 16, border: '1px solid #333' }}>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 14, color: '#4caf50' }}>Solution</h4>
+                <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 16, border: '1px solid var(--line)' }}>
+                  <h4 style={{ margin: '0 0 8px', fontSize: 14, color: 'var(--ok)' }}>Solution</h4>
                   <div style={{ fontFamily: 'monospace', fontSize: 14 }}>
                     {puzzle.solution.map((m, i) => (
                       <span key={i}>
-                        {i % 2 === 0 && <span style={{ color: '#888' }}>{Math.floor(i / 2) + 1}.</span>}
-                        <span style={{ color: '#4caf50' }}>{m}</span>{' '}
+                        {i % 2 === 0 && <span style={{ color: 'var(--text-faint)' }}>{Math.floor(i / 2) + 1}.</span>}
+                        <span style={{ color: 'var(--ok)' }}>{m}</span>{' '}
                       </span>
                     ))}
                   </div>
@@ -463,18 +439,18 @@ export default function DailyPuzzleView() {
               )}
 
               {!solved && userMoveCount > 0 && (
-                <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 12, border: '1px solid #333' }}>
-                  <span style={{ fontSize: 12, color: '#888' }}>Progress: </span>
-                  <div style={{ height: 6, background: '#333', borderRadius: 3, overflow: 'hidden', marginTop: 4 }}>
-                    <div style={{ height: '100%', width: `${(userSolutions.length / userMoveCount) * 100}%`, background: '#4caf50', borderRadius: 3, transition: 'width 0.3s' }} />
+                <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 12, border: '1px solid var(--line)' }}>
+                  <span style={{ fontSize: 12, color: 'var(--text-faint)' }}>Progress: </span>
+                  <div style={{ height: 6, background: 'var(--surface-3)', borderRadius: 3, overflow: 'hidden', marginTop: 4 }}>
+                    <div style={{ height: '100%', width: `${(userSolutions.length / userMoveCount) * 100}%`, background: 'var(--ok)', borderRadius: 3, transition: 'width 0.3s' }} />
                   </div>
                 </div>
               )}
             </>
           ) : loading ? (
-            <div style={{ textAlign: 'center', padding: 40, color: '#888' }}>Loading puzzle...</div>
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-faint)' }}>Loading puzzle...</div>
           ) : (
-            <div style={{ textAlign: 'center', padding: 40, color: '#f44336' }}>{error}</div>
+            <div style={{ textAlign: 'center', padding: 40, color: 'var(--bad)' }}>{error}</div>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -501,11 +477,6 @@ export default function DailyPuzzleView() {
               </>
             )}
           </div>
-        </div>
-      </div>
-
-      <div style={{ textAlign: 'center', marginTop: 16, color: '#666', fontSize: 12 }}>
-        <span>Click piece, then destination square • ↻ to restart</span>
       </div>
     </div>
   );
