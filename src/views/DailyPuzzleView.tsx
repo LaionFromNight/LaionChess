@@ -10,6 +10,7 @@ import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puz
 import dailyMessages from '../locales/dailyPuzzle/en.json';
 import PuzzleStormView from './PuzzleStormView';
 import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
+import PuzzleRatedView from './PuzzleRatedView';
 
 export interface Puzzle {
   id: string;
@@ -80,6 +81,7 @@ export default function DailyPuzzleView() {
   const wasRestoredRef = useRef(false);
   const [stormMode, setStormMode] = useState(false);
   const [trainerMode, setTrainerMode] = useState(false);
+  const [ratedMode, setRatedMode] = useState(false);
 
   useEffect(() => {
     const onResize = () => setWinWidth(window.innerWidth);
@@ -268,6 +270,7 @@ export default function DailyPuzzleView() {
 
   if (stormMode) return <PuzzleStormView onExit={() => setStormMode(false)} />;
   if (trainerMode) return <PuzzleThemeTrainerView onExit={() => setTrainerMode(false)} />;
+  if (ratedMode) return <PuzzleRatedView onExit={() => setRatedMode(false)} />;
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
@@ -445,6 +448,9 @@ export default function DailyPuzzleView() {
             </button>
             <button className="btn btn-sm" type="button" onClick={() => setTrainerMode(true)}>
               {dailyMessages.playTrainer}
+            </button>
+            <button className="btn btn-sm" type="button" onClick={() => setRatedMode(true)}>
+              {dailyMessages.playRated}
             </button>
             {!solved && (
               <>
