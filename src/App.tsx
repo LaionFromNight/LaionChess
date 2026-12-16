@@ -995,7 +995,7 @@ export default function App() {
           />
         )}
 
-        {activeView === 'engine-game' && <EngineGameView onExit={() => setActiveView('home')} />}
+        {activeView === 'engine-game' && <EngineGameView onExit={() => setActiveView('home')} onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'learning-path' && <LearningPathView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'pgn-review' && <PgnReviewView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'quiz' && <DailyQuizView />}
