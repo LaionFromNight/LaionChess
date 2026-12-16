@@ -13,6 +13,8 @@ export interface RatingPoint {
   puzzleRating: number;
   /** Whether the puzzle was solved correctly. */
   solved: boolean;
+  /** Whether a hint was used — a hinted solve is recorded but does not move the rating. */
+  hinted?: boolean;
 }
 
 export interface PuzzleRatingState {
@@ -52,11 +54,15 @@ export function ratingDelta(playerRating: number, puzzleRating: number, solved: 
   return Math.round(k * (score - expectedScore(playerRating, puzzleRating)));
 }
 
-/** Apply one puzzle result and return the next state (the input is not mutated). */
-export function applyResult(state: PuzzleRatingState, puzzleRating: number, solved: boolean): PuzzleRatingState {
-  const delta = ratingDelta(state.rating, puzzleRating, solved);
+/**
+ * Apply one puzzle result and return the next state (the input is not mutated).
+ * A hinted solve is recorded for transparency but leaves the rating unchanged,
+ * so leaning on hints cannot inflate it.
+ */
+export function applyResult(state: PuzzleRatingState, puzzleRating: number, solved: boolean, hinted = false): PuzzleRatingState {
+  const delta = solved && hinted ? 0 : ratingDelta(state.rating, puzzleRating, solved);
   const rating = Math.max(MIN_RATING, state.rating + delta);
-  const point: RatingPoint = { t: Date.now(), rating, puzzleRating, solved };
+  const point: RatingPoint = { t: Date.now(), rating, puzzleRating, solved, hinted };
   const history = [...state.history, point].slice(-MAX_HISTORY);
   return {
     rating,

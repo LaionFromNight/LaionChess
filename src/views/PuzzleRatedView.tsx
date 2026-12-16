@@ -15,6 +15,7 @@ import { pieceSrc } from '../board/pieceSrc';
 import type { Puzzle } from './DailyPuzzleView';
 import { selectAdaptivePuzzle, applyResult, DEFAULT_RATING, type PuzzleRatingState } from '../puzzles/puzzleRating';
 import { loadPuzzleRating, savePuzzleRating } from '../puzzles/puzzleRatingState';
+import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 import ratedMessages from '../locales/puzzleRated/en.json';
 
 // The opponent's reply in a multi-move solution plays on this delay, matching
@@ -62,6 +63,8 @@ export default function PuzzleRatedView({ onExit }: Props) {
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [locked, setLocked] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const [hintStage, setHintStage] = useState<HintStage>('none');
+  const [hintUsed, setHintUsed] = useState(false);
   const restartToken = useRef(0);
   const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
 
@@ -84,6 +87,8 @@ export default function PuzzleRatedView({ onExit }: Props) {
     setFeedbackMsg('');
     setLocked(false);
     setFlipped(false);
+    setHintStage('none');
+    setHintUsed(false);
   };
 
   // Load the pool, then draw a first puzzle adapted to the stored rating.
@@ -122,6 +127,12 @@ export default function PuzzleRatedView({ onExit }: Props) {
   const userMoveCount = Math.ceil((puzzle?.solution?.length ?? 0) / 2);
   const colorName = userColor === 'white' ? ratedMessages.white : ratedMessages.black;
 
+  // Staged hint (piece → move → solution) for the current progress.
+  const hint = (hintStage === 'piece' || hintStage === 'move') && puzzle
+    ? computePuzzleHint(state, puzzle.solution, userSolutions.length)
+    : null;
+  const onHint = () => { setHintStage((s) => nextHintStage(s)); setHintUsed(true); };
+
   // Rating trend (delta from the previous point) for the panel and result.
   const hist = ratingState.history;
   const trendDelta = hist.length
@@ -133,7 +144,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
   /** Finish the puzzle: fold the result into the rating and persist it. */
   const completePuzzle = (solved: boolean) => {
     if (!puzzle || outcome) return;
-    const next = applyResult(ratingState, puzzle.rating, solved);
+    const next = applyResult(ratingState, puzzle.rating, solved, hintUsed);
     setRatingState(next);
     savePuzzleRating(next);
     setOutcome(solved ? 'solved' : 'failed');
@@ -293,6 +304,16 @@ export default function PuzzleRatedView({ onExit }: Props) {
             {feedbackMsg || '\u00A0'}
           </div>
 
+          {hintStage !== 'none' && puzzle && (
+            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+              {hintStage === 'move' && hint
+                ? ratedMessages.hintMove.replace('{san}', hint.san)
+                : hintStage === 'solution'
+                  ? ratedMessages.hintSolution.replace('{moves}', puzzle.solution.join(' '))
+                  : ratedMessages.hintPiece}
+            </div>
+          )}
+
           {/* Result panel */}
           {outcome && (
             <div style={{
@@ -308,6 +329,9 @@ export default function PuzzleRatedView({ onExit }: Props) {
                 <p style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 600, color: deltaColor }}>
                   {ratedMessages.ratingChange.replace('{delta}', deltaStr)}
                 </p>
+              )}
+              {outcome === 'solved' && hintUsed && (
+                <p style={{ margin: '0 0 10px', fontSize: 13, color: '#ff9800' }}>{ratedMessages.solvedWithHint}</p>
               )}
               <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
                 {ratedMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
@@ -331,6 +355,8 @@ export default function PuzzleRatedView({ onExit }: Props) {
                   const light = (rowIdx + colIdx) % 2 === 0;
                   const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
                   const isLegalHighlight = legalMoves.some((m) => m.row === boardRow && m.col === boardCol);
+                  const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
+                  const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
                   const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
                   return (
                     <span key={`${rowIdx}-${colIdx}`} style={{
@@ -352,6 +378,12 @@ export default function PuzzleRatedView({ onExit }: Props) {
                       )}
                       {isSelected && (
                         <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
+                      )}
+                      {isHintFrom && (
+                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
+                      )}
+                      {isHintTo && (
+                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
                       )}
                       {rowIdx === 7 && (
                         <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
@@ -378,7 +410,10 @@ export default function PuzzleRatedView({ onExit }: Props) {
               </div>
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{ratedMessages.nextPuzzle}</button>
               {!outcome && (
-                <button className="btn btn-sm" type="button" onClick={() => setFlipped((f) => !f)}>{ratedMessages.flip}</button>
+                <>
+                  <button className="btn btn-sm" type="button" onClick={onHint}>💡 {ratedMessages.hint}</button>
+                  <button className="btn btn-sm" type="button" onClick={() => setFlipped((f) => !f)}>{ratedMessages.flip}</button>
+                </>
               )}
             </div>
           </div>

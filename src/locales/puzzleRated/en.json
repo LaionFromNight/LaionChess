@@ -22,5 +22,10 @@
   "findBestMove": "Find the best move{plural}. {description}",
   "mateInBadge": "{n}-move mate",
   "clickHint": "Click piece, then destination square",
-  "loading": "Loading puzzles…"
+  "loading": "Loading puzzles…",
+  "hint": "Hint",
+  "hintPiece": "Hint: this piece moves.",
+  "hintMove": "Hint: {san}",
+  "hintSolution": "Solution: {moves}",
+  "solvedWithHint": "Solved with a hint — rating unchanged."
 }
