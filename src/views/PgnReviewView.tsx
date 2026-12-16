@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GameState } from '../chess/types';
-import { parseFen } from '../chess/fen';
 import { parsePgn } from '../chess/pgn';
 import { findKing } from '../chess/logic';
-import { getEvaluation } from '../board/evaluation';
-import { analyseGame, type EvalFn } from '../review/replayGame';
+import { analyseGame } from '../review/replayGame';
+import { evaluateBatch, type EvalProgress } from '../review/engineEvals';
+import { evaluateFen } from '../review/engineClient';
 import { loadPlayedGames } from '../review/playedGamesState';
 import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
 import Board from '../components/Board';
@@ -13,13 +13,6 @@ import { useSettings } from '../settings/useSettings';
 import msgs from '../locales/pgnReview/en.json';
 
 interface Props { onNavigate: (view: string) => void }
-
-// getEvaluation is the material balance in pawns (white positive); the blunder
-// detector speaks centipawns, so scale by 100 (1 pawn = 100 cp).
-const evalFn: EvalFn = async (fen) => {
-  const s = parseFen(fen);
-  return s ? getEvaluation(s) * 100 : null;
-};
 
 const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy };
 const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040' };
@@ -36,17 +29,35 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const [states, setStates] = useState<GameState[]>([]);
   const [viewIdx, setViewIdx] = useState<number | null>(null);
   const [error, setError] = useState<'noGame' | 'invalidMove' | null>(null);
+  const [analysing, setAnalysing] = useState(false);
+  const [progress, setProgress] = useState<EvalProgress | null>(null);
   const [saved] = useState(() => loadPlayedGames());
+  const runIdRef = useRef(0);
+
+  // Unmounting invalidates a running analysis so it cannot set state afterwards.
+  useEffect(() => () => { runIdRef.current += 1; }, []);
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
 
   const load = async (text: string) => {
     const game = parsePgn(text).games[0];
     if (!game || game.moves.length === 0) {
+      runIdRef.current += 1; // a running analysis is superseded
+      setAnalysing(false);
       setReviewed(null); setSummary(null); setStates([]); setError('noGame'); return;
     }
+    const runId = ++runIdRef.current; // any earlier analysis is now cancelled
     setError(null);
-    const a = await analyseGame(game, evalFn);
+    setAnalysing(true);
+    setProgress(null);
+    const a = await analyseGame(game, (fens) =>
+      evaluateBatch(fens, evaluateFen, {
+        onProgress: (p) => { if (runIdRef.current === runId) setProgress(p); },
+        isCancelled: () => runIdRef.current !== runId,
+      }).then((r) => r.evals));
+    if (runIdRef.current !== runId) return; // superseded or unmounted
+    setAnalysing(false);
+    setProgress(null);
     if (!a) { setReviewed(null); setSummary(null); setStates([]); setError('invalidMove'); return; }
     setReviewed(a.reviewed); setSummary(a.summary); setStates(a.states); setViewIdx(a.states.length - 1);
   };
@@ -64,8 +75,27 @@ export default function PgnReviewView({ onNavigate }: Props) {
           placeholder={msgs.paste}
           style={{ flex: 1, minWidth: 260, padding: 8, borderRadius: 8, border: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.06)', color: 'inherit', font: 'inherit' }}
         />
-        <button type="button" className="btn btn-primary" onClick={() => void load(pgnText)}>{msgs.load}</button>
+        <button type="button" className="btn btn-primary" disabled={analysing} onClick={() => void load(pgnText)}>{msgs.load}</button>
       </div>
+
+      {analysing && (
+        <div style={{ margin: '0 0 12px' }}>
+          <p style={{ margin: '0 0 6px', opacity: 0.8 }}>
+            {msgs.analysing}
+            {progress && ` ${msgs.progress.replace('{done}', String(progress.done)).replace('{total}', String(progress.total))}`}
+          </p>
+          <div style={{ height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+            <div
+              style={{
+                height: '100%',
+                width: progress && progress.total > 0 ? `${Math.round((progress.done / progress.total) * 100)}%` : '0%',
+                background: '#50a0ff',
+                transition: 'width 0.2s',
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       {saved.length > 0 ? (
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
