@@ -4,6 +4,7 @@
 // thresholds come from the existing blunder detector (src/blunder), so review
 // marks and the blunder tracker agree on what counts as a blunder.
 
+import type { Position } from '../chess/types';
 import { classifyEvalDrop, type BlunderSeverity } from '../blunder';
 
 export interface RawReviewedPly {
@@ -12,6 +13,9 @@ export interface RawReviewedPly {
   san: string;
   /** Side that played this ply. */
   color: 'w' | 'b';
+  /** Squares the move was played between (null = unresolvable); last-move highlight (LC-85). */
+  from: Position | null;
+  to: Position | null;
   /** Eval before the move, centipawns from White's perspective (null = not analysed). */
   evalBefore: number | null;
   /** Eval after the move, same perspective (null = not analysed). */

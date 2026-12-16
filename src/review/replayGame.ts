@@ -4,7 +4,7 @@
 // browser, an engine, or storage. Main line only; variation branches are not
 // replayed (the review walks the game as played).
 
-import type { GameState } from '../chess/types';
+import type { GameState, Position } from '../chess/types';
 import { createInitialState, executeMove } from '../chess/logic';
 import { parseFen, toFen } from '../chess/fen';
 import { resolveSan } from '../chess/san';
@@ -15,6 +15,9 @@ export interface ReplayPly {
   ply: number;
   san: string;
   color: 'w' | 'b';
+  /** Squares the move was played between (LC-85 last-move highlight). */
+  from: Position;
+  to: Position;
 }
 
 export interface ReplayResult {
@@ -49,7 +52,7 @@ export function replayGame(game: PgnGame): ReplayResult {
     const color: 'w' | 'b' = cur.currentTurn === 'white' ? 'w' : 'b';
     cur = executeMove(cur, resolved.from, resolved.to, resolved.promotionPiece);
     states.push(cur);
-    plies.push({ ply: plies.length, san: m.san, color });
+    plies.push({ ply: plies.length, san: m.san, color, from: resolved.from, to: resolved.to });
   }
   return { states, plies, result: game.result, startFen: game.tags.FEN ?? null, error: null };
 }
@@ -69,6 +72,7 @@ export async function analyseGame(
   const evals = await evalBatch(r.states.map((s) => toFen(s)));
   const raw: RawReviewedPly[] = r.plies.map((p, i) => ({
     ply: p.ply, san: p.san, color: p.color,
+    from: p.from, to: p.to,
     evalBefore: evals[i] ?? null, evalAfter: evals[i + 1] ?? null,
   }));
   const reviewed = classifyGame(raw);
