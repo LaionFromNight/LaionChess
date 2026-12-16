@@ -14,6 +14,7 @@ import PuzzleRatedView from './PuzzleRatedView';
 import PuzzleThemeStatsView from './PuzzleThemeStatsView';
 import PuzzleMotifsView from './PuzzleMotifsView';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
+import MotifExplanation from '../components/MotifExplanation';
 
 export interface Puzzle {
   id: string;
@@ -360,6 +361,7 @@ export default function DailyPuzzleView() {
           <p style={{ margin: '4px 0 0', color: '#888' }}>
             Solution: {puzzle?.solution.join(' ')}
           </p>
+          {puzzle && <MotifExplanation theme={puzzle.theme} />}
           <button className="btn btn-primary btn-sm" type="button" onClick={handleNextPuzzle} style={{ marginTop: 12 }}>
             {isPractice ? dailyMessages.nextPuzzle : dailyMessages.practiceAnother}
           </button>

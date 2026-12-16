@@ -17,6 +17,7 @@ import { selectAdaptivePuzzle, applyResult, DEFAULT_RATING, type PuzzleRatingSta
 import { loadPuzzleRating, savePuzzleRating } from '../puzzles/puzzleRatingState';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 import ratedMessages from '../locales/puzzleRated/en.json';
+import MotifExplanation from '../components/MotifExplanation';
 
 // The opponent's reply in a multi-move solution plays on this delay, matching
 // the daily-puzzle feel. A wrong move ends the puzzle (it counts as failed).
@@ -336,6 +337,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
               <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
                 {ratedMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
               </p>
+              <MotifExplanation theme={puzzle.theme} />
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{ratedMessages.nextPuzzle}</button>
             </div>
           )}
