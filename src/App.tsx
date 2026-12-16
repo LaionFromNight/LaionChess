@@ -461,6 +461,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [showNewGame, showExport]);
 
+  // Scroll lock while a modal is open (LC-92): the background must not move
+  // behind the overlay. The class is styled in App.css (body.lc-modal-lock).
+  useEffect(() => {
+    document.body.classList.toggle('lc-modal-lock', anyModalOpen);
+    return () => document.body.classList.remove('lc-modal-lock');
+  }, [anyModalOpen]);
+
   // ── valid moves ─────────────────────────────────────────────────────────────
   const legalFrom = useCallback((state: GameState, from: Position) => getLegalMoves(
     state.board, from,

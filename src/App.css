@@ -100,6 +100,7 @@ html[data-accent="amber"]   { --accent: #e8b64c; --accent-ink: #1f1706; --accent
   flex-direction: column;
   height: 100vh;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   border-right: 1px solid var(--line);
   background: var(--bg-2);
 }
@@ -151,6 +152,10 @@ html[data-accent="amber"]   { --accent: #e8b64c; --accent-ink: #1f1706; --accent
   min-width: 0;
   height: 100vh;
   overflow-y: auto;
+  /* LC-92: reserve the scrollbar gutter even when no scrollbar shows, so
+     content appearing/disappearing never changes the column width (~15 px)
+     and never triggers a board refit oscillation. */
+  scrollbar-gutter: stable;
   padding: 20px 28px 40px;
 }
 
@@ -1082,6 +1087,12 @@ button.section-head:hover { color: var(--text-dim); }
 html {
   scrollbar-gutter: stable;
 }
+
+/* Scroll lock while a modal is open (LC-92): desktop scrolls .page-content,
+   the phone layout scrolls the page itself — lock whichever is active so the
+   background cannot move behind the overlay. */
+body.lc-modal-lock { overflow: hidden; }
+body.lc-modal-lock .page-content { overflow-y: hidden; }
 
 .board-main,
 .board-stage {
