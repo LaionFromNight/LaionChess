@@ -1,0 +1,13 @@
+{
+  "title": "Daily quiz",
+  "subtitle": "A few chess questions every day — rules, history, etiquette and famous games.",
+  "question": "Question {i} of {n}",
+  "streak": "Day streak: {n}",
+  "best": "Best: {n}",
+  "correctMark": "Correct!",
+  "wrongMark": "Not quite.",
+  "resultTitle": "Quiz complete",
+  "score": "Score: {c} / {n}",
+  "correctAnswer": "Correct answer:",
+  "again": "Play again"
+}
