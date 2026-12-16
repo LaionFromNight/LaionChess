@@ -62,7 +62,9 @@ export async function fetchRandomPuzzle(): Promise<Puzzle | null> {
 
 export default function DailyPuzzleView() {
   const { settings } = useSettings();
-  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
+  // LC-92: the hint banner below keeps its space (visibility), so the reserve
+  // covers the banner too and the board never jumps when a hint appears.
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
 
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -362,13 +364,16 @@ export default function DailyPuzzleView() {
         {feedbackMsg || '\u00A0'}
       </div>
 
-      {hintStage !== 'none' && puzzle && (
-        <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14 }}>
+      {/* LC-92: the banner keeps its space (visibility) so showing a hint never shifts the board. */}
+      {puzzle && (
+        <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14, visibility: hintStage === 'none' ? 'hidden' : 'visible' }}>
           {hintStage === 'move' && hint
             ? dailyMessages.hintMove.replace('{san}', hint.san)
             : hintStage === 'solution'
               ? dailyMessages.hintSolution.replace('{moves}', puzzle.solution.join(' '))
-              : dailyMessages.hintPiece}
+              : hintStage === 'none'
+                ? '\u00A0'
+                : dailyMessages.hintPiece}
         </div>
       )}
 

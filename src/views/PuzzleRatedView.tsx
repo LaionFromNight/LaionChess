@@ -48,7 +48,9 @@ function Sparkline({ values, width, height }: { values: number[]; width: number;
 
 export default function PuzzleRatedView({ onExit }: Props) {
   const { settings } = useSettings();
-  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
+  // LC-92: the hint banner below keeps its space (visibility), so the reserve
+  // covers the banner too and the board never jumps when a hint appears.
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
 
   const [pool, setPool] = useState<Puzzle[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -325,13 +327,16 @@ export default function PuzzleRatedView({ onExit }: Props) {
             {feedbackMsg || '\u00A0'}
           </div>
 
-          {hintStage !== 'none' && puzzle && (
-            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14 }}>
+          {/* LC-92: the banner keeps its space (visibility) so showing a hint never shifts the board. */}
+          {puzzle && (
+            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14, visibility: hintStage === 'none' ? 'hidden' : 'visible' }}>
               {hintStage === 'move' && hint
                 ? ratedMessages.hintMove.replace('{san}', hint.san)
                 : hintStage === 'solution'
                   ? ratedMessages.hintSolution.replace('{moves}', puzzle.solution.join(' '))
-                  : ratedMessages.hintPiece}
+                  : hintStage === 'none'
+                    ? '\u00A0'
+                    : ratedMessages.hintPiece}
             </div>
           )}
 
