@@ -562,5 +562,555 @@
     "rating": 1000,
     "mateIn": 2,
     "description": "Castle to safety and support the center with d3."
+  },
+  {
+    "id": "puzzle-046",
+    "fen": "7r/r1q3bp/np2p3/p2pkPP1/3p4/B1PB1PPR/P2K4/RN4N1 w - - 1 25",
+    "solution": [
+      "f4#"
+    ],
+    "theme": "mate",
+    "rating": 600,
+    "mateIn": 1,
+    "description": "Pawn delivers checkmate on f4."
+  },
+  {
+    "id": "puzzle-047",
+    "fen": "1r2kb2/p2qp3/1pp1rp2/2Q3p1/P1P1Pn1p/B4P1b/4n1BP/R1R4K b - - 1 29",
+    "solution": [
+      "Bxg2#"
+    ],
+    "theme": "mate",
+    "rating": 700,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on g2."
+  },
+  {
+    "id": "puzzle-048",
+    "fen": "1N2kb2/3rpp1n/1p4p1/2p5/P1Pq4/3PPKPp/1Q2BP1P/RN5R b - - 4 29",
+    "solution": [
+      "Ng5#"
+    ],
+    "theme": "mate",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Knight delivers checkmate on g5."
+  },
+  {
+    "id": "puzzle-049",
+    "fen": "2rk1bnr/2p1pq2/p1Q5/nB1b2p1/1P2P3/P2P1NN1/1B1R4/3K4 w - - 4 28",
+    "solution": [
+      "Qd7#"
+    ],
+    "theme": "mate",
+    "rating": 900,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on d7."
+  },
+  {
+    "id": "puzzle-050",
+    "fen": "r4br1/1p2pbpp/3p1n1P/p1p1k3/P4N2/1PPPPP2/5K1P/RNB2BR1 w - - 1 25",
+    "solution": [
+      "Rg5#"
+    ],
+    "theme": "mate",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Rook delivers checkmate on g5."
+  },
+  {
+    "id": "puzzle-051",
+    "fen": "r1b3nr/p2p2bp/q1p2p1k/5P2/6PP/PP1PP3/R2B2Q1/1N2K2R w - - 1 28",
+    "solution": [
+      "e4#"
+    ],
+    "theme": "mate",
+    "rating": 1100,
+    "mateIn": 1,
+    "description": "Pawn delivers checkmate on e4."
+  },
+  {
+    "id": "puzzle-052",
+    "fen": "r1bqkbnr/p1ppp3/np4p1/4N1Pp/8/P3P3/BPPPQP1P/RNB1K2R w KQkq h6 0 10",
+    "solution": [
+      "Bf7#"
+    ],
+    "theme": "mate",
+    "rating": 1200,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on f7."
+  },
+  {
+    "id": "puzzle-053",
+    "fen": "1r2k1r1/1p6/1b1p2p1/2pn3p/1P2K1b1/2PB1pPP/RB1qp1R1/1N4N1 b - - 5 29",
+    "solution": [
+      "Nf6#"
+    ],
+    "theme": "mate",
+    "rating": 600,
+    "mateIn": 1,
+    "description": "Knight delivers checkmate on f6."
+  },
+  {
+    "id": "puzzle-054",
+    "fen": "1nbqkb1N/2ppp1n1/rp3pp1/3Q3p/pP1P4/P1P4P/3KPPP1/RNB2B1R w - - 1 13",
+    "solution": [
+      "Qf7#"
+    ],
+    "theme": "mate",
+    "rating": 700,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on f7."
+  },
+  {
+    "id": "puzzle-055",
+    "fen": "r1b1kbn1/ppqpp3/n4r2/3K1pp1/1p1P2Pp/B1P4P/P3PP2/RN1QNB1R b q - 3 14",
+    "solution": [
+      "e6#"
+    ],
+    "theme": "mate",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Pawn delivers checkmate on e6."
+  },
+  {
+    "id": "puzzle-056",
+    "fen": "4b2r/1p4kp/5r2/p3B1p1/2P2p2/1P1B1KnN/3P1QPb/1N5R b - - 3 29",
+    "solution": [
+      "Bh5#"
+    ],
+    "theme": "mate",
+    "rating": 900,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on h5."
+  },
+  {
+    "id": "puzzle-057",
+    "fen": "r5nr/pbn1QQ2/1p1p3p/6p1/PP1k4/1R4q1/2PP1P1P/2B1K1NR w K - 4 25",
+    "solution": [
+      "Ne2#"
+    ],
+    "theme": "mate",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Knight delivers checkmate on e2."
+  },
+  {
+    "id": "puzzle-058",
+    "fen": "4r1nr/pb2Q3/np1p3p/5Qp1/PP1k3q/1R5P/2PPKP2/2B3NR w - - 5 28",
+    "solution": [
+      "Qd3#"
+    ],
+    "theme": "mate",
+    "rating": 1100,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on d3."
+  },
+  {
+    "id": "puzzle-059",
+    "fen": "rn3b1r/1pq1pp1p/p1pk1np1/2p3P1/2P1P3/3P3B/PP1NQ2P/R1B1K2R w KQ - 0 16",
+    "solution": [
+      "e5#"
+    ],
+    "theme": "mate",
+    "rating": 1200,
+    "mateIn": 1,
+    "description": "Pawn delivers checkmate on e5."
+  },
+  {
+    "id": "puzzle-060",
+    "fen": "rn3kn1/pN1bbr2/4p2p/2pP1p1P/8/1PPq4/PQ2P1p1/2R1KBN1 b - - 2 26",
+    "solution": [
+      "Bh4#"
+    ],
+    "theme": "mate",
+    "rating": 600,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on h4."
+  },
+  {
+    "id": "puzzle-061",
+    "fen": "1r1k4/8/n1p2nqr/ppb1p3/3Pp2P/PP2KN1b/2PBBQ2/RN5R b - - 0 29",
+    "solution": [
+      "Nd5#"
+    ],
+    "theme": "mate",
+    "rating": 700,
+    "mateIn": 1,
+    "description": "Knight delivers checkmate on d5."
+  },
+  {
+    "id": "puzzle-062",
+    "fen": "1r1qkbnr/2ppp2p/bp3p2/1p3np1/PP1PP3/N6P/2P2KPR/R1BQ2N1 w k - 4 13",
+    "solution": [
+      "Qh5#"
+    ],
+    "theme": "mate",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on h5."
+  },
+  {
+    "id": "puzzle-063",
+    "fen": "rnbk4/3P1prp/2p3pn/1p3q2/1b1K2P1/P3B2P/2P1PP2/RN1Q1BNR b - - 0 17",
+    "solution": [
+      "c5#"
+    ],
+    "theme": "mate",
+    "rating": 900,
+    "mateIn": 1,
+    "description": "Pawn delivers checkmate on c5."
+  },
+  {
+    "id": "puzzle-064",
+    "fen": "rnbqk1nr/1p1pbppp/8/pNp1p3/5PP1/7P/PPPPP3/R1BQKBNR b KQkq - 1 5",
+    "solution": [
+      "Bh4#"
+    ],
+    "theme": "mate",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on h4."
+  },
+  {
+    "id": "puzzle-065",
+    "fen": "rnbk3r/2pp1p1p/4P1pn/1p3q2/1b1K2P1/4B3/P1P1PP1P/RN1Q1BNR b - - 4 14",
+    "solution": [
+      "Nc6#"
+    ],
+    "theme": "mate",
+    "rating": 1100,
+    "mateIn": 1,
+    "description": "Knight delivers checkmate on c6."
+  },
+  {
+    "id": "puzzle-066",
+    "fen": "r1bqkb1r/1pnpp3/2pQ2pp/5p2/pPPPP3/2N3P1/P4n1P/1RB1KBNR w Kkq - 0 13",
+    "solution": [
+      "Qxg6#"
+    ],
+    "theme": "mate",
+    "rating": 1200,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on g6."
+  },
+  {
+    "id": "puzzle-067",
+    "fen": "rnbqk1nr/1p1pbppp/2p5/p3pP2/6P1/1P5P/P1PPP3/RNBQKBNR b KQkq - 0 5",
+    "solution": [
+      "Bh4#"
+    ],
+    "theme": "mate",
+    "rating": 600,
+    "mateIn": 1,
+    "description": "Bishop delivers checkmate on h4."
+  },
+  {
+    "id": "puzzle-068",
+    "fen": "1r4nr/pppk1pb1/2n1p1p1/4q3/P4P1P/3K3b/2PPQ3/R1B2BNR b - - 1 17",
+    "solution": [
+      "Qd4#"
+    ],
+    "theme": "mate",
+    "rating": 700,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on d4."
+  },
+  {
+    "id": "puzzle-069",
+    "fen": "r1b3q1/4nk2/p7/PpPppn2/2P1P1P1/N2P3K/1R4PP/5BNR b - - 0 26",
+    "solution": [
+      "Qh8#"
+    ],
+    "theme": "mate",
+    "rating": 800,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on h8."
+  },
+  {
+    "id": "puzzle-070",
+    "fen": "1rbqkbn1/ppppp1pr/B4Q1p/5p2/1n2P3/7P/PPPP1PP1/RNB1K1NR w KQ - 2 7",
+    "solution": [
+      "Qg6#"
+    ],
+    "theme": "mate",
+    "rating": 900,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on g6."
+  },
+  {
+    "id": "puzzle-071",
+    "fen": "rn1qk1n1/prpbp1b1/4Np2/6pp/N3P3/8/PPPP1PPP/1RBQK2R w Kq - 0 10",
+    "solution": [
+      "Qxh5#"
+    ],
+    "theme": "mate",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on h5."
+  },
+  {
+    "id": "puzzle-072",
+    "fen": "rnb1k2r/2p1b3/1pNp1npp/p3QpP1/3PPP2/4B2P/PPP1B3/2KRR3 w - - 0 25",
+    "solution": [
+      "Qxe7#"
+    ],
+    "theme": "mate",
+    "rating": 1100,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on e7."
+  },
+  {
+    "id": "puzzle-073",
+    "fen": "6nr/5kp1/n2b4/pqp1Pp1P/1r2P3/7P/1P1P1N2/R1B1KbR1 b Q - 0 29",
+    "solution": [
+      "Qe2#"
+    ],
+    "theme": "mate",
+    "rating": 1200,
+    "mateIn": 1,
+    "description": "Queen delivers checkmate on e2."
+  },
+  {
+    "id": "puzzle-074",
+    "fen": "rnbqk3/2pp4/pp2pppr/2bBP3/7P/3P4/PPPKNPP1/RNB4R w q - 1 13",
+    "solution": [
+      "Bxa8"
+    ],
+    "theme": "tactics",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Bxa8 wins material."
+  },
+  {
+    "id": "puzzle-075",
+    "fen": "1rb1kbnr/2p1p3/8/pP2np1p/2p2PpP/1P2P1P1/3q2BR/RNBQ1KN1 w k - 0 13",
+    "solution": [
+      "Nxd2"
+    ],
+    "theme": "tactics",
+    "rating": 1600,
+    "mateIn": 1,
+    "description": "Nxd2 wins the queen."
+  },
+  {
+    "id": "puzzle-076",
+    "fen": "1rb3nr/3p1kp1/2p4p/ppP1ppq1/PP1bP1P1/2QP4/3RB2P/4K1RN b - g3 0 26",
+    "solution": [
+      "Bxc3"
+    ],
+    "theme": "tactics",
+    "rating": 1600,
+    "mateIn": 1,
+    "description": "Bxc3 wins the queen."
+  },
+  {
+    "id": "puzzle-077",
+    "fen": "1rb2bnr/2p1pk2/8/1P2np1p/p1p2PpP/1P2P1P1/4NKB1/RNBq3R w - - 2 16",
+    "solution": [
+      "Rxd1"
+    ],
+    "theme": "tactics",
+    "rating": 1600,
+    "mateIn": 1,
+    "description": "Rxd1 wins the queen."
+  },
+  {
+    "id": "puzzle-078",
+    "fen": "1rbq1rQ1/1ppk3p/p6b/n2pPp2/1PP3P1/8/R1N1PPBP/4KR2 b - - 0 23",
+    "solution": [
+      "Rxg8"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 1,
+    "description": "Rxg8 wins a major piece."
+  },
+  {
+    "id": "puzzle-079",
+    "fen": "rnb1kbnr/1pqp1ppQ/4p3/p3P3/1Pp2P2/3B3N/P1PP2PP/RNB1K2R b KQkq f3 0 8",
+    "solution": [
+      "Rxh7"
+    ],
+    "theme": "tactics",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Rxh7 wins material."
+  },
+  {
+    "id": "puzzle-080",
+    "fen": "6n1/N1p1r1k1/b1nQpp1p/pR4P1/5PP1/P3P2R/2P1N3/2B3K1 b - - 4 26",
+    "solution": [
+      "cxd6"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 1,
+    "description": "cxd6 wins a major piece."
+  },
+  {
+    "id": "puzzle-081",
+    "fen": "r1r1q1k1/p2n1pb1/bpp3p1/P3p3/2PpPQn1/1P1BNN2/3P2PP/R1B1K2R b - - 4 23",
+    "solution": [
+      "exf4"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 1,
+    "description": "exf4 wins a major piece."
+  },
+  {
+    "id": "puzzle-082",
+    "fen": "rnb4r/3pkq1p/2p4n/1p2NPp1/1p3P2/3Pb1PP/PBP5/RN1QKB1R w KQ - 1 16",
+    "solution": [
+      "Nxf7"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 1,
+    "description": "Nxf7 wins a major piece."
+  },
+  {
+    "id": "puzzle-083",
+    "fen": "r4kn1/pN1bb3/n3pr1p/2pP1p1P/4P3/1PPq4/PQ4p1/2R1KBN1 w - - 1 28",
+    "solution": [
+      "Bxd3"
+    ],
+    "theme": "tactics",
+    "rating": 1600,
+    "mateIn": 1,
+    "description": "Bxd3 wins the queen."
+  },
+  {
+    "id": "puzzle-084",
+    "fen": "1b2k1qR/8/n2p1p2/p1pPP3/PrP2p2/1QR1P1Pb/1P2B3/1NBK4 w - - 1 28",
+    "solution": [
+      "Rxg8+"
+    ],
+    "theme": "tactics",
+    "rating": 1750,
+    "mateIn": 1,
+    "description": "Rxg8+ wins the queen with check."
+  },
+  {
+    "id": "puzzle-085",
+    "fen": "2r2bQ1/2p1pp1p/1p1k1q1n/p2p1bpP/PnP1PN2/5P2/1P1P2P1/R1B1KB1R b KQ - 2 17",
+    "solution": [
+      "Nxg8"
+    ],
+    "theme": "tactics",
+    "rating": 1300,
+    "mateIn": 1,
+    "description": "Nxg8 wins a major piece."
+  },
+  {
+    "id": "puzzle-086",
+    "fen": "1rb2knr/pppn1N2/6pb/1B4P1/6qp/P1PP4/1P3P1P/1RBQ1K1R b - - 2 17",
+    "solution": [
+      "Qxd1+"
+    ],
+    "theme": "tactics",
+    "rating": 1750,
+    "mateIn": 1,
+    "description": "Qxd1+ wins the queen with check."
+  },
+  {
+    "id": "puzzle-087",
+    "fen": "rn1qkb2/pbppp2r/5p2/P6p/1p2n1QP/3RK3/1PPP2PN/1NB2B1R b q - 0 14",
+    "solution": [
+      "hxg4"
+    ],
+    "theme": "tactics",
+    "rating": 1600,
+    "mateIn": 1,
+    "description": "hxg4 wins the queen."
+  },
+  {
+    "id": "puzzle-088",
+    "fen": "rnq1k2r/Rb2b1pp/4Q2n/Ppp2p2/1P1p4/2P2PPP/3PP1B1/1NB1K1NR b Kkq - 4 17",
+    "solution": [
+      "Qxe6"
+    ],
+    "theme": "tactics",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Qxe6 wins material."
+  },
+  {
+    "id": "puzzle-089",
+    "fen": "2b2r2/prp1k1b1/2P1P1pp/1p1pPQ2/1n1P2n1/N5pR/P2B2P1/R3KN2 b Q - 3 29",
+    "solution": [
+      "Rxf5"
+    ],
+    "theme": "tactics",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Rxf5 wins material."
+  },
+  {
+    "id": "puzzle-090",
+    "fen": "rnb1k2r/2Bpq1bn/pp2ppp1/1Pp5/P1P4P/3PPQP1/6R1/RNK2B2 w - - 0 25",
+    "solution": [
+      "Qxa8"
+    ],
+    "theme": "tactics",
+    "rating": 1000,
+    "mateIn": 1,
+    "description": "Qxa8 wins material."
+  },
+  {
+    "id": "puzzle-091",
+    "fen": "1rbqk2r/p2pp2p/1p3p1b/2p3pn/1QP1P3/2N2PP1/PP1P1K1P/R1BB2NR b k - 0 11",
+    "solution": [
+      "cxb4"
+    ],
+    "theme": "tactics",
+    "rating": 1750,
+    "mateIn": 1,
+    "description": "cxb4 wins the queen."
+  },
+  {
+    "id": "puzzle-092",
+    "fen": "1nbqkbn1/2p1p1p1/3p2r1/P4PN1/p4P2/2PpP2p/P6P/R1BQKB1R w KQ - 0 16",
+    "solution": [
+      "fxg6"
+    ],
+    "theme": "tactics",
+    "rating": 1150,
+    "mateIn": 1,
+    "description": "fxg6 wins a major piece."
+  },
+  {
+    "id": "puzzle-093",
+    "fen": "rn1q1br1/1bpkp1pp/7n/3pP1p1/p6P/PPP3P1/3P1P2/qQ2KBR1 b - - 1 17",
+    "solution": [
+      "Qxb1+"
+    ],
+    "theme": "tactics",
+    "rating": 1750,
+    "mateIn": 1,
+    "description": "Qxb1+ wins the queen with check."
+  },
+  {
+    "id": "puzzle-094",
+    "fen": "r1bqkb1r/1ppppp1p/8/p3n1Pn/1Q2P2P/N2P4/PPP1K1P1/R1B2BR1 b kq - 1 11",
+    "solution": [
+      "axb4"
+    ],
+    "theme": "tactics",
+    "rating": 1750,
+    "mateIn": 1,
+    "description": "axb4 wins the queen."
+  },
+  {
+    "id": "puzzle-095",
+    "fen": "r1b1k2r/p2pb3/4PQ1n/1pp3Pp/2Pn4/N7/RP1P1KPP/2B2BNR w kq - 1 13",
+    "solution": [
+      "Qxh8+"
+    ],
+    "theme": "tactics",
+    "rating": 1150,
+    "mateIn": 1,
+    "description": "Qxh8+ wins a major piece with check."
   }
 ]
