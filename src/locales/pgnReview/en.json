@@ -20,5 +20,7 @@
   "sevMistake": "Mistake",
   "sevInaccuracy": "Inaccuracy",
   "toThemes": "Theme stats",
-  "toPath": "Learning path"
+  "toPath": "Learning path",
+  "toOpenings": "Opening training",
+  "opening": "Opening"
 }

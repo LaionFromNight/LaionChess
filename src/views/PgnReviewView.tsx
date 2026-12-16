@@ -5,6 +5,7 @@ import { findKing } from '../chess/logic';
 import { analyseGame } from '../review/replayGame';
 import { evaluateBatch, type EvalProgress } from '../review/engineEvals';
 import { evaluateFen } from '../review/engineClient';
+import { detectOpening } from '../openings/detectOpening';
 import { loadPlayedGames } from '../review/playedGamesState';
 import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
 import Board from '../components/Board';
@@ -38,6 +39,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
   useEffect(() => () => { runIdRef.current += 1; }, []);
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
+  const opening = reviewed ? detectOpening(reviewed.map((p) => p.san)) : null;
 
   const load = async (text: string) => {
     const game = parsePgn(text).games[0];
@@ -139,6 +141,12 @@ export default function PgnReviewView({ onNavigate }: Props) {
               <strong style={{ color: SEV_COLOR.mistake }}>{summary.mistakes}</strong> · {msgs.inaccuracies}:{' '}
               <strong style={{ color: SEV_COLOR.inaccuracy }}>{summary.inaccuracies}</strong>
             </p>
+            {opening && (
+              <p>
+                {msgs.opening}: <strong>{opening.name} ({opening.eco})</strong>{' · '}
+                <button type="button" className="btn btn-sm" onClick={() => onNavigate('openings')}>{msgs.toOpenings}</button>
+              </p>
+            )}
             {summary.keyMoments.length > 0 && (
               <p>
                 {msgs.keyMoments}:{' '}
