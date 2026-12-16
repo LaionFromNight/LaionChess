@@ -7,11 +7,12 @@
 // puzzles/puzzleRatingState.ts, so the UI file stays presentational.
 import { useState, useEffect, useRef } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves, getPieceLabel } from '../chess/logic';
+import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
-import type { GameState, PieceColor, PieceType } from '../chess/types';
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
-import { pieceSrc } from '../board/pieceSrc';
+import type { GameState, PieceColor, Position } from '../chess/types';
+import { useSettings } from '../settings/useSettings';
+import Board from '../components/Board';
+import { useFitBoardSize } from '../board/useBoardLayout';
 import type { Puzzle } from './DailyPuzzleView';
 import { selectAdaptivePuzzle, applyResult, DEFAULT_RATING, type PuzzleRatingState } from '../puzzles/puzzleRating';
 import { loadPuzzleRating, savePuzzleRating } from '../puzzles/puzzleRatingState';
@@ -40,14 +41,14 @@ function Sparkline({ values, width, height }: { values: number[]; width: number;
     .join(' ');
   return (
     <svg width={width} height={height} style={{ display: 'block' }} aria-hidden="true">
-      <path d={path} fill="none" stroke="#4caf50" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={path} fill="none" style={{ stroke: 'var(--ok)' }} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
 
 export default function PuzzleRatedView({ onExit }: Props) {
   const { settings } = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   const [pool, setPool] = useState<Puzzle[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -67,13 +68,6 @@ export default function PuzzleRatedView({ onExit }: Props) {
   const [hintStage, setHintStage] = useState<HintStage>('none');
   const [hintUsed, setHintUsed] = useState(false);
   const restartToken = useRef(0);
-  const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
-
-  useEffect(() => {
-    const onResize = () => setWinWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const applyPuzzle = (p: Puzzle) => {
     restartToken.current++;
@@ -118,7 +112,6 @@ export default function PuzzleRatedView({ onExit }: Props) {
   }, []);
 
   const state = parseFen(currentFen) ?? gameState;
-  const rows = flipped ? [...state.board].reverse().map((r) => [...r].reverse()) : state.board;
   const legalMoves = selectedPos
     ? getLegalMoves(state.board, selectedPos, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
@@ -140,7 +133,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
     ? hist[hist.length - 1].rating - (hist.length >= 2 ? hist[hist.length - 2].rating : DEFAULT_RATING)
     : 0;
   const deltaStr = `${trendDelta >= 0 ? '+' : ''}${trendDelta}`;
-  const deltaColor = trendDelta >= 0 ? '#4caf50' : '#f44336';
+  const deltaColor = trendDelta >= 0 ? 'var(--ok)' : 'var(--bad)';
 
   /** Finish the puzzle: fold the result into the rating and persist it. */
   const completePuzzle = (solved: boolean) => {
@@ -167,9 +160,31 @@ export default function PuzzleRatedView({ onExit }: Props) {
     setSelectedPos({ row, col });
   };
 
-  const handleDestClick = (toRow: number, toCol: number) => {
-    if (!selectedPos || locked || outcome) return;
-    const from = selectedPos;
+  // Board-level wiring: click selects a piece of the user's colour and moves it
+  // to a legal destination; drag drops a piece onto a destination and runs the
+  // same solution validation as clicks.
+  const handleBoardClick = (pos: Position) => {
+    const piece = state.board[pos.row][pos.col];
+    if (piece && piece.color === userColor) handleSquareClick(pos.row, pos.col);
+    else if (selectedPos) handleDestClick(pos.row, pos.col);
+  };
+
+  const canDragPiece = (pos: Position) =>
+    !outcome && !locked && state.board[pos.row][pos.col]?.color === userColor;
+
+  const hintOverlay = hint ? (
+    <>
+      <div className="lc-hint-from" style={{ left: `${hint.from.col * 12.5}%`, top: `${hint.from.row * 12.5}%` }} />
+      {hintStage === 'move' && (
+        <div className="lc-hint-to" style={{ left: `${hint.to.col * 12.5}%`, top: `${hint.to.row * 12.5}%` }} />
+      )}
+    </>
+  ) : null;
+
+  const handleDestClick = (toRow: number, toCol: number, fromPos?: Position) => {
+    if (locked || outcome) return;
+    const from = fromPos ?? selectedPos;
+    if (!from) return;
     const legal = getLegalMoves(state.board, from, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
       state.blackCanCastleKingside, state.blackCanCastleQueenside);
@@ -238,30 +253,31 @@ export default function PuzzleRatedView({ onExit }: Props) {
   };
 
   const panelStyle: React.CSSProperties = {
-    background: 'rgba(255, 255, 255, 0.03)', border: '1px solid #333', borderRadius: 10,
+    background: 'var(--surface-2)', border: '1px solid var(--line)', borderRadius: 10,
     padding: '12px 16px', marginBottom: 14,
   };
 
   return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
+    <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 0 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
         <span style={{
           display: 'inline-block', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600,
-          background: 'rgba(33, 150, 243, 0.15)', border: '1px solid #2196f3', color: '#64b5f6',
+          background: 'var(--accent-soft)', border: '1px solid var(--accent)', color: 'var(--accent)',
         }}>
           📈 {ratedMessages.badge}
         </span>
         <button className="btn btn-sm" type="button" onClick={onExit}>{ratedMessages.back}</button>
       </div>
 
-      {loadError && <p style={{ color: '#f44336', textAlign: 'center' }}>{loadError}</p>}
+      {loadError && <p style={{ color: 'var(--bad)', textAlign: 'center' }}>{loadError}</p>}
 
       {puzzle && (
-        <>
+        <div className="board-page">
+        <div className="board-main" ref={fitRef}>
           {/* Rating panel: current rating, last delta, solved/attempted, trend */}
           <div style={{ ...panelStyle, display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
             <div>
-              <div style={{ fontSize: 11, color: '#888' }}>{ratedMessages.yourRating}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{ratedMessages.yourRating}</div>
               <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.1 }}>
                 {ratingState.rating}
                 {hist.length > 0 && trendDelta !== 0 && (
@@ -269,24 +285,24 @@ export default function PuzzleRatedView({ onExit }: Props) {
                 )}
               </div>
             </div>
-            <div style={{ fontSize: 13, color: '#aaa', textAlign: 'center' }}>
-              <div>{ratedMessages.solvedLabel}: <b style={{ color: '#4caf50' }}>{ratingState.solvedCount}</b></div>
+            <div style={{ fontSize: 13, color: 'var(--text-dim)', textAlign: 'center' }}>
+              <div>{ratedMessages.solvedLabel}: <b style={{ color: 'var(--ok)' }}>{ratingState.solvedCount}</b></div>
               <div>{ratedMessages.attemptedLabel}: {ratingState.attemptedCount}</div>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 11, color: '#888', marginBottom: 2 }}>{ratedMessages.trendLabel}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-faint)', marginBottom: 2 }}>{ratedMessages.trendLabel}</div>
               {hist.length >= 2
                 ? <Sparkline values={hist.map((h) => h.rating)} width={120} height={34} />
-                : <span style={{ fontSize: 11, color: '#666' }}>{ratedMessages.noTrend}</span>}
+                : <span style={{ fontSize: 11, color: 'var(--text-faint)' }}>{ratedMessages.noTrend}</span>}
             </div>
           </div>
 
           {/* Puzzle header */}
           <div style={{ textAlign: 'center', marginBottom: 12 }}>
-            <h3 style={{ margin: '0 0 4px', fontSize: winWidth < 640 ? 18 : 22 }}>
+            <h3 style={{ margin: '0 0 4px', fontSize: 'clamp(18px, 3vw, 22px)' }}>
               {puzzle.theme} · {ratedMessages.mateInBadge.replace('{n}', String(puzzle.mateIn))}
             </h3>
-            <p style={{ color: '#888', margin: 0, fontSize: 14 }}>
+            <p style={{ color: 'var(--text-faint)', margin: 0, fontSize: 14 }}>
               {ratedMessages.findBestMove
                 .replace('{plural}', (puzzle.solution?.length ?? 0) > 1 ? 's' : '')
                 .replace('{description}', puzzle.description)}
@@ -298,15 +314,15 @@ export default function PuzzleRatedView({ onExit }: Props) {
             minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
             padding: '8px 20px', borderRadius: 8, marginBottom: 14,
             visibility: feedback ? 'visible' : 'hidden',
-            background: feedback === 'correct' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)',
-            border: `1px solid ${feedback === 'correct' ? '#4caf50' : '#f44336'}`,
-            color: feedback === 'correct' ? '#4caf50' : '#f44336', fontSize: 15, fontWeight: 500,
+            background: feedback === 'correct' ? 'var(--ok-soft)' : 'var(--bad-soft)',
+            border: `1px solid ${feedback === 'correct' ? 'var(--ok)' : 'var(--bad)'}`,
+            color: feedback === 'correct' ? 'var(--ok)' : 'var(--bad)', fontSize: 15, fontWeight: 500,
           }}>
             {feedbackMsg || '\u00A0'}
           </div>
 
           {hintStage !== 'none' && puzzle && (
-            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14 }}>
               {hintStage === 'move' && hint
                 ? ratedMessages.hintMove.replace('{san}', hint.san)
                 : hintStage === 'solution'
@@ -319,11 +335,11 @@ export default function PuzzleRatedView({ onExit }: Props) {
           {outcome && (
             <div style={{
               textAlign: 'center', padding: 18, borderRadius: 12, marginBottom: 16,
-              background: outcome === 'solved' ? 'rgba(76, 175, 80, 0.1)' : 'rgba(255, 152, 0, 0.1)',
-              border: `1px solid ${outcome === 'solved' ? '#4caf50' : '#ff9800'}`,
+              background: outcome === 'solved' ? 'var(--ok-soft)' : 'var(--warn-soft)',
+              border: `1px solid ${outcome === 'solved' ? 'var(--ok)' : 'var(--warn)'}`,
             }}>
               <div style={{ fontSize: 40, marginBottom: 6 }}>{outcome === 'solved' ? '🎉' : '💡'}</div>
-              <h3 style={{ margin: '0 0 6px', color: outcome === 'solved' ? '#4caf50' : '#ff9800' }}>
+              <h3 style={{ margin: '0 0 6px', color: outcome === 'solved' ? 'var(--ok)' : 'var(--warn)' }}>
                 {outcome === 'solved' ? ratedMessages.solvedTitle : ratedMessages.failedTitle}
               </h3>
               {hist.length > 0 && (
@@ -332,10 +348,10 @@ export default function PuzzleRatedView({ onExit }: Props) {
                 </p>
               )}
               {outcome === 'solved' && hintUsed && (
-                <p style={{ margin: '0 0 10px', fontSize: 13, color: '#ff9800' }}>{ratedMessages.solvedWithHint}</p>
+                <p style={{ margin: '0 0 10px', fontSize: 13, color: 'var(--warn)' }}>{ratedMessages.solvedWithHint}</p>
               )}
-              <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
-                {ratedMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
+              <p style={{ margin: '0 0 12px', color: 'var(--text-dim)', fontSize: 14 }}>
+                {ratedMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: 'var(--ok)' }}>{puzzle.solution.join(' ')}</span>
               </p>
               <MotifExplanation theme={puzzle.theme} />
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{ratedMessages.nextPuzzle}</button>
@@ -343,72 +359,34 @@ export default function PuzzleRatedView({ onExit }: Props) {
           )}
 
           {/* Board + sidebar */}
-          <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-            <div style={{
-              display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gridTemplateRows: 'repeat(8, 1fr)',
-              width: Math.max(220, Math.floor(Math.min(520, winWidth - (winWidth < 640 ? 24 : 40)) / 8) * 8),
-              aspectRatio: '1', border: '2px solid #333', borderRadius: 8, overflow: 'hidden',
-              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35)',
-            }}>
-              {rows.map((row, rowIdx) =>
-                row.map((piece, colIdx) => {
-                  const boardRow = flipped ? 7 - rowIdx : rowIdx;
-                  const boardCol = flipped ? 7 - colIdx : colIdx;
-                  const light = (rowIdx + colIdx) % 2 === 0;
-                  const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
-                  const isLegalHighlight = legalMoves.some((m) => m.row === boardRow && m.col === boardCol);
-                  const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
-                  const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
-                  const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
-                  return (
-                    <span key={`${rowIdx}-${colIdx}`} style={{
-                      background: light ? theme.light : theme.dark,
-                      cursor: (piece && piece.color === userColor && !locked && !outcome) ? 'pointer' : 'default',
-                      position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}
-                    onClick={() => {
-                      if (piece && piece.color === userColor) handleSquareClick(boardRow, boardCol);
-                      else if (selectedPos) handleDestClick(boardRow, boardCol);
-                    }}>
-                      {src ? (
-                        <img src={src} alt="" style={{ width: '86%', height: '86%', objectFit: 'contain', pointerEvents: 'none', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35))' }} />
-                      ) : piece ? (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: 'clamp(18px, 4vw, 44px)', pointerEvents: 'none', textShadow: '0 2px 3px rgba(0, 0, 0, 0.4)' }}>{getPieceLabel(piece)}</span>
-                      ) : null}
-                      {isLegalHighlight && !piece && (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '28%', height: '28%', borderRadius: '50%', background: theme.light, opacity: 0.5 }} />
-                      )}
-                      {isSelected && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
-                      )}
-                      {isHintFrom && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
-                      )}
-                      {isHintTo && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
-                      )}
-                      {rowIdx === 7 && (
-                        <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
-                      )}
-                      {colIdx === 0 && (
-                        <span style={{ position: 'absolute', top: 2, left: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{8 - boardRow}</span>
-                      )}
-                    </span>
-                  );
-                })
-              )}
-            </div>
+          <div className="board-stage">
+            <Board
+              board={state.board}
+              selectedPos={selectedPos}
+              validMoves={legalMoves}
+              lastMove={null}
+              checkSquare={null}
+              currentTurn={state.currentTurn}
+              onSquareClick={handleBoardClick}
+              onMove={(from, to) => handleDestClick(to.row, to.col, from)}
+              canDrag={canDragPiece}
+              boardSize={boardSize}
+              flipped={flipped}
+              overlay={hintOverlay}
+            />
+          </div>
+        </div>
 
-            <div style={{ width: winWidth < 720 ? '100%' : 220, maxWidth: 280, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 14, border: '1px solid #333' }}>
+        <div className="panel">
+              <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 14, border: '1px solid var(--line)' }}>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-                  <span style={{ background: '#2196f3', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
-                  <span style={{ background: '#ff9800', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
+                  <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
+                  <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
                 </div>
-                <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--text-dim)' }}>
                   {locked && !outcome ? ratedMessages.autoMove.replace('{color}', colorName) : ratedMessages.toMove.replace('{color}', colorName)}
                 </p>
-                <p style={{ margin: '6px 0 0', fontSize: 13, color: '#888' }}>{puzzle.description}</p>
+                <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--text-faint)' }}>{puzzle.description}</p>
               </div>
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{ratedMessages.nextPuzzle}</button>
               {!outcome && (
@@ -417,16 +395,15 @@ export default function PuzzleRatedView({ onExit }: Props) {
                   <button className="btn btn-sm" type="button" onClick={() => setFlipped((f) => !f)}>{ratedMessages.flip}</button>
                 </>
               )}
-            </div>
-          </div>
-        </>
+        </div>
+      </div>
       )}
 
       {!puzzle && !loadError && (
-        <div style={{ textAlign: 'center', padding: 40, color: '#888' }}>{ratedMessages.loading}</div>
+        <div style={{ textAlign: 'center', padding: 40, color: 'var(--text-faint)' }}>{ratedMessages.loading}</div>
       )}
 
-      <div style={{ textAlign: 'center', marginTop: 16, color: '#666', fontSize: 12 }}>
+      <div style={{ textAlign: 'center', marginTop: 16, color: 'var(--text-faint)', fontSize: 12 }}>
         {ratedMessages.clickHint}
       </div>
     </div>
