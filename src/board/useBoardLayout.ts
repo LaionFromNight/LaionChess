@@ -29,10 +29,15 @@ export function useFitBoardSize(
   }, []);
 
   // On phones the preferred size (set with the drag handle, easy to nudge by
-  // accident with a finger) is ignored: the board always fills the column.
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 720;
+  // accident with a finger) is ignored: the board fills the column. The
+  // threshold matches the 860px CSS breakpoint where the layout switches to
+  // the mobile top-nav arrangement (LC-93).
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 860;
   const cap = narrow ? Infinity : preferred;
-  const raw = Math.min(cap, avail.w - reserveWidth, narrow ? Infinity : avail.h - reserveHeight);
+  // Height is respected on narrow screens too (LC-93): a landscape phone must
+  // never get a board taller than the viewport — the board has touch-action:
+  // none, so a too-tall board cannot be scrolled past with a finger.
+  const raw = Math.min(cap, avail.w - reserveWidth, avail.h - reserveHeight);
   const size = Math.max(min, Math.floor(raw / 8) * 8);
   return { ref, size };
 }
