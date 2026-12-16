@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
+import { createInitialState, executeMove, findKing, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
 import type { GameState, PieceColor, Position } from '../chess/types';
 import { useSettings } from '../settings/useSettings';
@@ -41,6 +41,7 @@ export default function PuzzleStormView({ onExit }: Props) {
   const [gameState, setGameState] = useState<GameState>(() => createInitialState());
   const [userSolutions, setUserSolutions] = useState<string[]>([]);
   const [selectedPos, setSelectedPos] = useState<{ row: number; col: number } | null>(null);
+  const [lastMove, setLastMove] = useState<{ from: Position; to: Position } | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [locked, setLocked] = useState(false);
@@ -122,6 +123,7 @@ export default function PuzzleStormView({ onExit }: Props) {
     if (st) setGameState(st);
     setSelectedPos(null);
     setUserSolutions([]);
+    setLastMove(null);
     setFeedback(null);
     setFeedbackMsg('');
     setLocked(false);
@@ -209,6 +211,7 @@ export default function PuzzleStormView({ onExit }: Props) {
     }
 
     const newState = executeMove(state, from, { row: toRow, col: toCol });
+    setLastMove({ from, to: { row: toRow, col: toCol } });
     const newUserSolutions = [...userSolutions, `${moveFrom}${moveTo}`];
     setUserSolutions(newUserSolutions);
     setGameState(newState);
@@ -246,6 +249,7 @@ export default function PuzzleStormView({ onExit }: Props) {
         const resolved = resolveSan(newState, oppSan);
         if (resolved) {
           const oppState = executeMove(newState, resolved.from, resolved.to, resolved.promotionPiece);
+          setLastMove({ from: resolved.from, to: resolved.to });
           setGameState(oppState);
           setCurrentFen(toFen(oppState));
         }
@@ -358,8 +362,9 @@ export default function PuzzleStormView({ onExit }: Props) {
               board={state.board}
               selectedPos={selectedPos}
               validMoves={legalMoves}
-              lastMove={null}
-              checkSquare={null}
+              lastMove={lastMove}
+              checkSquare={state.isCheck ? findKing(state.board, state.currentTurn) : null}
+              isCheckmate={state.isCheckmate}
               currentTurn={state.currentTurn}
               onSquareClick={handleBoardClick}
               onMove={(from, to) => handleDestClick(to.row, to.col, from)}

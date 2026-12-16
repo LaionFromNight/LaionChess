@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
+import { createInitialState, executeMove, findKing, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
 import type { GameState, Position, PieceColor } from '../chess/types';
 import { useSettings } from '../settings/useSettings';
@@ -75,6 +75,7 @@ export default function DailyPuzzleView() {
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [selectedPos, setSelectedPos] = useState<{ row: number; col: number } | null>(null);
+  const [lastMove, setLastMove] = useState<{ from: Position; to: Position } | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [locked, setLocked] = useState(false);
   const restartToken = useRef(0);
@@ -99,6 +100,7 @@ export default function DailyPuzzleView() {
     if (st) setGameState(st);
     setSelectedPos(null);
     setUserSolutions([]);
+    setLastMove(null);
     setSolved(false);
     setFeedback(null);
     setFeedbackMsg('');
@@ -222,6 +224,7 @@ export default function DailyPuzzleView() {
 
     const to = { row: toRow, col: toCol };
     const newState = executeMove(state, from, to);
+    setLastMove({ from, to });
     const newUserSolutions = [...userSolutions, `${moveFrom}${moveTo}`];
     setUserSolutions(newUserSolutions);
     setGameState(newState);
@@ -254,6 +257,7 @@ export default function DailyPuzzleView() {
         const resolved = resolveSan(newState, oppSan);
         if (resolved) {
           const oppState = executeMove(newState, resolved.from, resolved.to, resolved.promotionPiece);
+          setLastMove({ from: resolved.from, to: resolved.to });
           setGameState(oppState);
           setCurrentFen(toFen(oppState));
           setCurrentTurn(oppState.currentTurn);
@@ -389,8 +393,9 @@ export default function DailyPuzzleView() {
           board={state.board}
           selectedPos={selectedPos}
           validMoves={legalMoves}
-          lastMove={null}
-          checkSquare={null}
+          lastMove={lastMove}
+          checkSquare={state.isCheck ? findKing(state.board, state.currentTurn) : null}
+          isCheckmate={state.isCheckmate}
           currentTurn={state.currentTurn}
           onSquareClick={handleBoardClick}
           onMove={(from, to) => handleDestClick(to.row, to.col, from)}
