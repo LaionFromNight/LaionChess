@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import type { GameState } from '../chess/types';
+import type { GameState, Move, PieceType } from '../chess/types';
 import { parsePgn } from '../chess/pgn';
 import { findKing } from '../chess/logic';
 import { analyseGame } from '../review/replayGame';
 import { evaluateBatch, type EvalProgress } from '../review/engineEvals';
 import { evaluateFen } from '../review/engineClient';
 import { detectOpening } from '../openings/detectOpening';
+import { toFen } from '../chess/fen';
+import { moveToSan } from '../chess/san';
+import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
 import { loadPlayedGames } from '../review/playedGamesState';
 import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
 import Board from '../components/Board';
@@ -18,6 +21,7 @@ interface Props { onNavigate: (view: string) => void }
 const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy, good: msgs.sevGood, brilliant: msgs.sevBrilliant };
 const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040', good: '#50b86c', brilliant: '#3aa6dd' };
 const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?', good: '!', brilliant: '!!' };
+const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n: 'knight' };
 
 const fmtEval = (cp: number | null) => (cp === null ? '—' : `${cp > 0 ? '+' : ''}${(cp / 100).toFixed(1)}`);
 
@@ -32,6 +36,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const [error, setError] = useState<'noGame' | 'invalidMove' | null>(null);
   const [analysing, setAnalysing] = useState(false);
   const [progress, setProgress] = useState<EvalProgress | null>(null);
+  const [suggestions, setSuggestions] = useState<Record<number, string>>({});
   const [saved] = useState(() => loadPlayedGames());
   const runIdRef = useRef(0);
 
@@ -41,17 +46,47 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
   const opening = reviewed ? detectOpening(reviewed.map((p) => p.san)) : null;
 
+  // Engine suggestions for blunders (LC-84): the best move for the position
+  // before each blunder, as SAN. Sequential — the sparring engine has a single
+  // worker and concurrent bestMove calls cancel each other.
+  const fetchSuggestions = async (reviewedPly: ReviewedPly[], gameStates: GameState[], runId: number) => {
+    const blunders = reviewedPly.filter((p) => p.severity === 'blunder');
+    if (blunders.length === 0) return;
+    const acc: Record<number, string> = {};
+    for (const p of blunders) {
+      const st = gameStates[p.ply]; // position before the blunder
+      if (!st) continue;
+      const uci = await sparringEngine.bestMove(toFen(st), SPARRING_LEVELS[3]);
+      if (runIdRef.current !== runId) return; // superseded or unmounted
+      if (!uci) continue;
+      const from = { col: uci.charCodeAt(0) - 97, row: 8 - Number(uci[1]) };
+      const piece = st.board[from.row][from.col];
+      if (!piece) continue;
+      const move: Move = {
+        from,
+        to: { col: uci.charCodeAt(2) - 97, row: 8 - Number(uci[3]) },
+        promotion: uci[4] ? PROMO[uci[4]] : undefined,
+        piece,
+      };
+      const san = moveToSan(st, move);
+      if (san) acc[p.ply] = san;
+      setSuggestions({ ...acc }); // incremental — each suggestion shows as it lands
+    }
+  };
+
   const load = async (text: string) => {
     const game = parsePgn(text).games[0];
     if (!game || game.moves.length === 0) {
       runIdRef.current += 1; // a running analysis is superseded
       setAnalysing(false);
+      setSuggestions({});
       setReviewed(null); setSummary(null); setStates([]); setError('noGame'); return;
     }
     const runId = ++runIdRef.current; // any earlier analysis is now cancelled
     setError(null);
     setAnalysing(true);
     setProgress(null);
+    setSuggestions({});
     const a = await analyseGame(game, (fens) =>
       evaluateBatch(fens, evaluateFen, {
         onProgress: (p) => { if (runIdRef.current === runId) setProgress(p); },
@@ -62,6 +97,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
     setProgress(null);
     if (!a) { setReviewed(null); setSummary(null); setStates([]); setError('invalidMove'); return; }
     setReviewed(a.reviewed); setSummary(a.summary); setStates(a.states); setViewIdx(a.states.length - 1);
+    void fetchSuggestions(a.reviewed, a.states, runId);
   };
 
   return (
@@ -155,9 +191,12 @@ export default function PgnReviewView({ onNavigate }: Props) {
               <p>
                 {msgs.keyMoments}:{' '}
                 {summary.keyMoments.map((k) => (
-                  <button key={k} type="button" className="btn btn-sm" style={{ color: SEV_COLOR.blunder }} onClick={() => setViewIdx(k + 1)}>
-                    #{k + 1}
-                  </button>
+                  <span key={k} style={{ whiteSpace: 'nowrap', marginRight: 10 }}>
+                    <button type="button" className="btn btn-sm" style={{ color: SEV_COLOR.blunder }} onClick={() => setViewIdx(k + 1)}>
+                      #{k + 1}
+                    </button>
+                    {suggestions[k] && <span style={{ opacity: 0.85 }}> {msgs.bestWas.replace('{san}', suggestions[k])}</span>}
+                  </span>
                 ))}
               </p>
             )}
