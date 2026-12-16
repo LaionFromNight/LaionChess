@@ -35,6 +35,7 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
   const [thinking, setThinking] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [archived, setArchived] = useState(false);
+  const [lastMove, setLastMove] = useState<{ from: Position; to: Position } | null>(null);
   const gen = useRef(0);
 
   const player = playerSide;
@@ -85,6 +86,7 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
     setResult(null);
     setThinking(false);
     setArchived(false);
+    setLastMove(null);
     setPhase('playing');
   };
 
@@ -114,9 +116,12 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
       if (g !== gen.current) return;
       setThinking(false);
       if (!uci) return;
-      const next = executeMove(cur, fromUci(uci.slice(0, 2)), fromUci(uci.slice(2, 4)), uci[4] ? PROMO[uci[4]] : undefined);
+      const from = fromUci(uci.slice(0, 2));
+      const to = fromUci(uci.slice(2, 4));
+      const next = executeMove(cur, from, to, uci[4] ? PROMO[uci[4]] : undefined);
       const hist = [...states, next];
       setStates(hist);
+      setLastMove({ from, to });
       setClock(c => applyIncrement(c, engine, tc));
       settle(hist);
     }, 250);
@@ -136,6 +141,7 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
     const next = executeMove(cur, from, to, promo);
     const hist = [...states, next];
     setStates(hist);
+    setLastMove({ from, to });
     setClock(c => applyIncrement(c, player, tc));
     setSelected(null);
     settle(hist);
@@ -231,7 +237,7 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
             board={cur.board}
             selectedPos={selected}
             validMoves={selected ? legalFrom(selected) : []}
-            lastMove={null}
+            lastMove={lastMove}
             checkSquare={cur.isCheck ? findKing(cur.board, cur.currentTurn) : null}
             isCheckmate={cur.isCheckmate}
             currentTurn={cur.currentTurn}

@@ -20,6 +20,7 @@ export default function LessonsView() {
   const [explain, setExplain] = useState<string | null>(null);
   const [wrong, setWrong] = useState(false);
   const [selected, setSelected] = useState<Position | null>(null);
+  const [lastMove, setLastMove] = useState<{ from: Position; to: Position } | null>(null);
   const [done, setDone] = useState<string[]>(() => loadLessonProgress().done);
   const wrongTimer = useRef(0);
 
@@ -35,6 +36,7 @@ export default function LessonsView() {
     setExplain(null);
     setWrong(false);
     setSelected(null);
+    setLastMove(null);
     setPhase('playing');
   };
 
@@ -48,6 +50,7 @@ export default function LessonsView() {
     const f = frames[fromIdx];
     setExplain(f?.explain ?? null);
     setSelected(null);
+    if (f?.from && f?.to) setLastMove({ from: f.from, to: f.to });
     const next = fromIdx + 1;
     if (next >= frames.length) {
       if (active) setDone(markLessonDone(active.id).done);
@@ -130,7 +133,7 @@ export default function LessonsView() {
               board={cur.board}
               selectedPos={selected}
               validMoves={[]}
-              lastMove={null}
+              lastMove={lastMove}
               checkSquare={cur.isCheck ? findKing(cur.board, cur.currentTurn) : null}
               isCheckmate={cur.isCheckmate}
               currentTurn={cur.currentTurn}
