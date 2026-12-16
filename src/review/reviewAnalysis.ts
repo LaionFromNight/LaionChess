@@ -47,6 +47,10 @@ export interface ReviewSummary {
   cleanPct: number;
   /** Mean per-move accuracy in % (LC-81); null when nothing was analysed. */
   accuracyPct: number | null;
+  /** White's moves accuracy in % (LC-88); null when no White move was analysed. */
+  accuracyWhitePct: number | null;
+  /** Black's moves accuracy in % (LC-88); null when no Black move was analysed. */
+  accuracyBlackPct: number | null;
   /** Ply indices of blunders — the "key moments" to jump to. */
   keyMoments: number[];
 }
@@ -148,6 +152,8 @@ export function summarize(reviewed: ReviewedPly[]): ReviewSummary {
     brilliantMoves,
     cleanPct: analysed.length === 0 ? 0 : Math.round(((analysed.length - marked) / analysed.length) * 100),
     accuracyPct: gameAccuracy(reviewed),
+    accuracyWhitePct: gameAccuracy(reviewed.filter((p) => p.color === 'w')),
+    accuracyBlackPct: gameAccuracy(reviewed.filter((p) => p.color === 'b')),
     keyMoments,
   };
 }

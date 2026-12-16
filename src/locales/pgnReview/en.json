@@ -13,6 +13,8 @@
   "summary": "Summary",
   "clean": "Clean moves",
   "accuracy": "Accuracy",
+  "accuracyWhite": "White",
+  "accuracyBlack": "Black",
   "blunders": "Blunders",
   "mistakes": "Mistakes",
   "inaccuracies": "Inaccuracies",
