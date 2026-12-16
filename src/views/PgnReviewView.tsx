@@ -45,6 +45,9 @@ export default function PgnReviewView({ onNavigate }: Props) {
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
   const opening = reviewed ? detectOpening(reviewed.map((p) => p.san)) : null;
+  // Last-move highlight (LC-85): the move that led to the viewed position.
+  const prevPly = viewIdx !== null && viewIdx > 0 && reviewed ? reviewed[viewIdx - 1] : null;
+  const lastMove = prevPly?.from && prevPly?.to ? { from: prevPly.from, to: prevPly.to } : null;
 
   // Engine suggestions for blunders (LC-84): the best move for the position
   // before each blunder, as SAN. Sequential — the sparring engine has a single
@@ -157,7 +160,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
               board={cur.board}
               selectedPos={null}
               validMoves={[]}
-              lastMove={null}
+              lastMove={lastMove}
               checkSquare={cur.isCheck ? findKing(cur.board, cur.currentTurn) : null}
               isCheckmate={cur.isCheckmate}
               currentTurn={cur.currentTurn}
