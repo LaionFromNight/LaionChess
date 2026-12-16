@@ -13,5 +13,9 @@
   "bestLine": "Personal best — {score} solved · {streak} streak",
   "playAgain": "Play again",
   "back": "← Back to puzzle",
-  "flip": "⇅ Flip Board"
+  "flip": "⇅ Flip Board",
+  "hint": "Hint",
+  "hintPiece": "Hint: this piece moves.",
+  "hintMove": "Hint: {san}",
+  "hintSolution": "Solution: {moves}"
 }
