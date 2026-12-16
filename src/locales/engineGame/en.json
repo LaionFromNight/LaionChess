@@ -22,6 +22,7 @@
   "resultDrawFifty": "Draw — 50-move rule",
   "playAgain": "Play again",
   "newGame": "New game",
+  "toReview": "Review this game",
   "you": "You",
   "engine": "Stockfish"
 }

@@ -19,9 +19,9 @@ const same = (a: Position, b: Position) => a.row === b.row && a.col === b.col;
 
 interface Result { title: string; tone: 'win' | 'lose' | 'draw' }
 
-interface Props { onExit: () => void }
+interface Props { onExit: () => void; onNavigate: (view: string) => void }
 
-export default function EngineGameView({ onExit }: Props) {
+export default function EngineGameView({ onExit, onNavigate }: Props) {
   const { settings } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 220 });
 
@@ -34,6 +34,7 @@ export default function EngineGameView({ onExit }: Props) {
   const [selected, setSelected] = useState<Position | null>(null);
   const [thinking, setThinking] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const [archived, setArchived] = useState(false);
   const gen = useRef(0);
 
   const player = playerSide;
@@ -46,13 +47,16 @@ export default function EngineGameView({ onExit }: Props) {
     gen.current++;
     sparringEngine.cancel();
     // Archive the finished game as PGN for the review view (LC-75), best-effort.
+    let didArchive = false;
     try {
       const last = states[states.length - 1];
       if (last && last.moveHistory.length > 0) {
         const g = gameStateToPgnGame(last);
         savePlayedGame({ pgn: exportPgn(g), date: new Date().toISOString(), result: g.result });
+        didArchive = true;
       }
     } catch { /* archive is best-effort */ }
+    setArchived(didArchive);
     setResult(r);
     setPhase('over');
   };
@@ -80,6 +84,7 @@ export default function EngineGameView({ onExit }: Props) {
     setSelected(null);
     setResult(null);
     setThinking(false);
+    setArchived(false);
     setPhase('playing');
   };
 
@@ -242,6 +247,9 @@ export default function EngineGameView({ onExit }: Props) {
               <div className="br-title">{result.title}</div>
               <div className="br-actions">
                 <button type="button" className="btn btn-primary" onClick={() => startGame(tc)} autoFocus>{msgs.playAgain}</button>
+                {archived && (
+                  <button type="button" className="btn" onClick={() => onNavigate('pgn-review')}>{msgs.toReview}</button>
+                )}
                 <button type="button" className="btn" onClick={() => setPhase('setup')}>{msgs.newGame}</button>
               </div>
             </div>
