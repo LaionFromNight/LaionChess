@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves, getPieceLabel } from '../chess/logic';
+import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
-import type { GameState, PieceColor, PieceType } from '../chess/types';
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
-import { pieceSrc } from '../board/pieceSrc';
+import type { GameState, PieceColor, Position } from '../chess/types';
+import { useSettings } from '../settings/useSettings';
+import Board from '../components/Board';
+import { useFitBoardSize } from '../board/useBoardLayout';
 import { loadStormBest, saveStormBest, type StormBest } from '../puzzles/stormState';
 import type { Puzzle } from './DailyPuzzleView';
 import stormMessages from '../locales/puzzleStorm/en.json';
@@ -29,7 +30,7 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(
 
 export default function PuzzleStormView({ onExit }: Props) {
   const { settings } = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   const [pool, setPool] = useState<Puzzle[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -56,13 +57,6 @@ export default function PuzzleStormView({ onExit }: Props) {
   const [best, setBest] = useState<StormBest>(() => loadStormBest());
   const [isNewRecord, setIsNewRecord] = useState(false);
 
-  const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
-  useEffect(() => {
-    const onResize = () => setWinWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
   // Load the puzzle pool once.
   useEffect(() => {
     let alive = true;
@@ -84,7 +78,6 @@ export default function PuzzleStormView({ onExit }: Props) {
   }, []);
 
   const state = parseFen(currentFen) ?? gameState;
-  const rows = flipped ? [...state.board].reverse().map(r => [...r].reverse()) : state.board;
   const legalMoves = selectedPos
     ? getLegalMoves(state.board, selectedPos, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
@@ -156,9 +149,31 @@ export default function PuzzleStormView({ onExit }: Props) {
     setSelectedPos({ row, col });
   };
 
-  const handleDestClick = (toRow: number, toCol: number) => {
-    if (!selectedPos || locked || phase !== 'playing') return;
-    const from = selectedPos;
+  // Board-level wiring: click selects a piece of the user's colour and moves it
+  // to a legal destination; drag drops a piece onto a destination and runs the
+  // same solution validation as clicks.
+  const handleBoardClick = (pos: Position) => {
+    const piece = state.board[pos.row][pos.col];
+    if (piece && piece.color === userColor) handleSquareClick(pos.row, pos.col);
+    else if (selectedPos) handleDestClick(pos.row, pos.col);
+  };
+
+  const canDragPiece = (pos: Position) =>
+    phase === 'playing' && !locked && state.board[pos.row][pos.col]?.color === userColor;
+
+  const hintOverlay = hint ? (
+    <>
+      <div className="lc-hint-from" style={{ left: `${hint.from.col * 12.5}%`, top: `${hint.from.row * 12.5}%` }} />
+      {hintStage === 'move' && (
+        <div className="lc-hint-to" style={{ left: `${hint.to.col * 12.5}%`, top: `${hint.to.row * 12.5}%` }} />
+      )}
+    </>
+  ) : null;
+
+  const handleDestClick = (toRow: number, toCol: number, fromPos?: Position) => {
+    if (locked || phase !== 'playing') return;
+    const from = fromPos ?? selectedPos;
+    if (!from) return;
     const legal = getLegalMoves(state.board, from, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
       state.blackCanCastleKingside, state.blackCanCastleQueenside);
@@ -243,21 +258,21 @@ export default function PuzzleStormView({ onExit }: Props) {
 
   const statBox = (label: string, value: string | number, urgent = false): React.CSSProperties => ({
     flex: 1, textAlign: 'center', padding: '8px 4px', borderRadius: 10,
-    background: urgent ? 'rgba(244, 67, 54, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-    border: `1px solid ${urgent ? '#f44336' : '#333'}`,
+    background: urgent ? 'var(--bad-soft)' : 'var(--surface-2)',
+    border: `1px solid ${urgent ? 'var(--bad)' : 'var(--line)'}`,
   });
 
   const cardStyle: React.CSSProperties = {
     textAlign: 'center', padding: 28, borderRadius: 12, maxWidth: 460, margin: '0 auto',
-    background: 'rgba(255, 255, 255, 0.03)', border: '1px solid #333',
+    background: 'var(--surface-2)', border: '1px solid var(--line)',
   };
 
   return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
+    <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 0 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <span style={{
           display: 'inline-block', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600,
-          background: 'rgba(33, 150, 243, 0.15)', border: '1px solid #2196f3', color: '#2196f3',
+          background: 'var(--accent-soft)', border: '1px solid var(--accent)', color: 'var(--accent)',
         }}>
           ⚡ {stormMessages.badge}
         </span>
@@ -267,14 +282,14 @@ export default function PuzzleStormView({ onExit }: Props) {
       {phase === 'ready' && (
         <div style={cardStyle}>
           <div style={{ fontSize: 44, marginBottom: 8 }}>⚡</div>
-          <p style={{ color: '#ccc', margin: '0 0 16px' }}>{stormMessages.intro}</p>
-          <p style={{ color: '#888', margin: '0 0 20px', fontSize: 14 }}>
+          <p style={{ color: 'var(--text-dim)', margin: '0 0 16px' }}>{stormMessages.intro}</p>
+          <p style={{ color: 'var(--text-faint)', margin: '0 0 20px', fontSize: 14 }}>
             {stormMessages.bestLine.replace('{score}', String(best.bestScore)).replace('{streak}', String(best.bestStreak))}
           </p>
           <button className="btn btn-primary" type="button" onClick={startStorm} disabled={!!loadError || !pool.length}>
             {stormMessages.start}
           </button>
-          {loadError && <p style={{ color: '#f44336', margin: '12px 0 0' }}>{loadError}</p>}
+          {loadError && <p style={{ color: 'var(--bad)', margin: '12px 0 0' }}>{loadError}</p>}
         </div>
       )}
 
@@ -288,8 +303,8 @@ export default function PuzzleStormView({ onExit }: Props) {
               .replace('{plural}', score === 1 ? '' : 's')
               .replace('{streak}', String(runBestStreak))}
           </p>
-          {isNewRecord && <p style={{ color: '#4caf50', margin: '0 0 4px', fontWeight: 600 }}>{stormMessages.newBest}</p>}
-          <p style={{ color: '#888', margin: '0 0 20px', fontSize: 14 }}>
+          {isNewRecord && <p style={{ color: 'var(--ok)', margin: '0 0 4px', fontWeight: 600 }}>{stormMessages.newBest}</p>}
+          <p style={{ color: 'var(--text-faint)', margin: '0 0 20px', fontSize: 14 }}>
             {stormMessages.bestLine.replace('{score}', String(best.bestScore)).replace('{streak}', String(best.bestStreak))}
           </p>
           <button className="btn btn-primary" type="button" onClick={startStorm}>{stormMessages.playAgain}</button>
@@ -297,19 +312,20 @@ export default function PuzzleStormView({ onExit }: Props) {
       )}
 
       {phase === 'playing' && puzzle && (
-        <>
+        <div className="board-page">
+        <div className="board-main" ref={fitRef}>
           <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
             <div style={statBox(stormMessages.time, fmtTime(timeLeft), timeLeft <= 10)}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: timeLeft <= 10 ? '#f44336' : '#fff' }}>{fmtTime(timeLeft)}</div>
-              <div style={{ fontSize: 11, color: '#888' }}>{stormMessages.time}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: timeLeft <= 10 ? 'var(--bad)' : '#fff' }}>{fmtTime(timeLeft)}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{stormMessages.time}</div>
             </div>
             <div style={statBox(stormMessages.solved, score)}>
               <div style={{ fontSize: 22, fontWeight: 700 }}>{score}</div>
-              <div style={{ fontSize: 11, color: '#888' }}>{stormMessages.solved}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{stormMessages.solved}</div>
             </div>
             <div style={statBox(stormMessages.streak, streak)}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: streak > 0 ? '#4caf50' : '#fff' }}>{streak}</div>
-              <div style={{ fontSize: 11, color: '#888' }}>{stormMessages.streak}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: streak > 0 ? 'var(--ok)' : '#fff' }}>{streak}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-faint)' }}>{stormMessages.streak}</div>
             </div>
           </div>
 
@@ -319,16 +335,16 @@ export default function PuzzleStormView({ onExit }: Props) {
               minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
               padding: '8px 20px', borderRadius: 8, marginBottom: 14,
               visibility: feedback ? 'visible' : 'hidden',
-              background: feedback === 'correct' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)',
-              border: `1px solid ${feedback === 'correct' ? '#4caf50' : '#f44336'}`,
-              color: feedback === 'correct' ? '#4caf50' : '#f44336', fontSize: 15, fontWeight: 500,
+              background: feedback === 'correct' ? 'var(--ok-soft)' : 'var(--bad-soft)',
+              border: `1px solid ${feedback === 'correct' ? 'var(--ok)' : 'var(--bad)'}`,
+              color: feedback === 'correct' ? 'var(--ok)' : 'var(--bad)', fontSize: 15, fontWeight: 500,
             }}
           >
             {feedbackMsg || '\u00A0'}
           </div>
 
           {hintStage !== 'none' && puzzle && (
-            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'var(--warn-soft)', border: '1px solid var(--warn)', color: 'var(--warn)', fontSize: 14 }}>
               {hintStage === 'move' && hint
                 ? stormMessages.hintMove.replace('{san}', hint.san)
                 : hintStage === 'solution'
@@ -337,75 +353,36 @@ export default function PuzzleStormView({ onExit }: Props) {
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-            <div style={{
-              display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gridTemplateRows: 'repeat(8, 1fr)',
-              width: Math.max(220, Math.floor(Math.min(520, winWidth - (winWidth < 640 ? 24 : 40)) / 8) * 8),
-              aspectRatio: '1', border: '2px solid #333', borderRadius: 8, overflow: 'hidden',
-              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35)',
-            }}>
-              {rows.map((row, rowIdx) =>
-                row.map((piece, colIdx) => {
-                  const boardRow = flipped ? 7 - rowIdx : rowIdx;
-                  const boardCol = flipped ? 7 - colIdx : colIdx;
-                  const light = (rowIdx + colIdx) % 2 === 0;
-                  const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
-                  const isLegalHighlight = legalMoves.some(m => m.row === boardRow && m.col === boardCol);
-                  const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
-                  const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
-                  const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
-                  return (
-                    <span key={`${rowIdx}-${colIdx}`} style={{
-                      background: light ? theme.light : theme.dark,
-                      cursor: (piece && piece.color === userColor && !locked) ? 'pointer' : 'default',
-                      position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}
-                    onClick={() => {
-                      if (piece && piece.color === userColor) handleSquareClick(boardRow, boardCol);
-                      else if (selectedPos) handleDestClick(boardRow, boardCol);
-                    }}>
-                      {src ? (
-                        <img src={src} alt="" style={{ width: '86%', height: '86%', objectFit: 'contain', pointerEvents: 'none', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35))' }} />
-                      ) : piece ? (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: 'clamp(18px, 4vw, 44px)', pointerEvents: 'none', textShadow: '0 2px 3px rgba(0, 0, 0, 0.4)' }}>{getPieceLabel(piece)}</span>
-                      ) : null}
-                      {isLegalHighlight && !piece && (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '28%', height: '28%', borderRadius: '50%', background: theme.light, opacity: 0.5 }} />
-                      )}
-                      {isSelected && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
-                      )}
-                      {isHintFrom && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
-                      )}
-                      {isHintTo && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
-                      )}
-                      {rowIdx === 7 && (
-                        <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
-                      )}
-                      {colIdx === 0 && (
-                        <span style={{ position: 'absolute', top: 2, left: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{8 - boardRow}</span>
-                      )}
-                    </span>
-                  );
-                })
-              )}
-            </div>
+          <div className="board-stage">
+            <Board
+              board={state.board}
+              selectedPos={selectedPos}
+              validMoves={legalMoves}
+              lastMove={null}
+              checkSquare={null}
+              currentTurn={state.currentTurn}
+              onSquareClick={handleBoardClick}
+              onMove={(from, to) => handleDestClick(to.row, to.col, from)}
+              canDrag={canDragPiece}
+              boardSize={boardSize}
+              flipped={flipped}
+              overlay={hintOverlay}
+            />
+          </div>
+        </div>
 
-            <div style={{ width: winWidth < 720 ? '100%' : 220, maxWidth: 280, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 14, border: '1px solid #333' }}>
+        <div className="panel">
+              <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 14, border: '1px solid var(--line)' }}>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-                  <span style={{ background: '#2196f3', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
-                  <span style={{ background: '#ff9800', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
+                  <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
+                  <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
                 </div>
-                <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>{puzzle.description}</p>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--text-dim)' }}>{puzzle.description}</p>
               </div>
               <button className="btn btn-sm" type="button" onClick={onHint}>💡 {stormMessages.hint}</button>
               <button className="btn btn-sm" type="button" onClick={() => setFlipped(f => !f)}>{stormMessages.flip}</button>
-            </div>
-          </div>
-        </>
+        </div>
+      </div>
       )}
     </div>
   );
