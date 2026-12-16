@@ -8,5 +8,9 @@
   "homeSolvedToday": "Solved today ✓ — a new one comes tomorrow.",
   "playStorm": "⚡ Puzzle Storm",
   "playTrainer": "🎯 Themed trainer",
-  "playRated": "📈 Rated puzzles"
+  "playRated": "📈 Rated puzzles",
+  "hint": "Hint",
+  "hintPiece": "Hint: this piece moves.",
+  "hintMove": "Hint: {san}",
+  "hintSolution": "Solution: {moves}"
 }

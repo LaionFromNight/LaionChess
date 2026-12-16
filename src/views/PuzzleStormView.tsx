@@ -8,6 +8,7 @@ import { pieceSrc } from '../board/pieceSrc';
 import { loadStormBest, saveStormBest, type StormBest } from '../puzzles/stormState';
 import type { Puzzle } from './DailyPuzzleView';
 import stormMessages from '../locales/puzzleStorm/en.json';
+import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 
 // Storm timing (seconds). A correct solve extends the clock; the cap keeps a
 // run finite even for a perfect streak.
@@ -43,6 +44,7 @@ export default function PuzzleStormView({ onExit }: Props) {
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [locked, setLocked] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const [hintStage, setHintStage] = useState<HintStage>('none');
   const restartToken = useRef(0);
 
   // Storm state.
@@ -91,6 +93,12 @@ export default function PuzzleStormView({ onExit }: Props) {
   const userColor: PieceColor = puzzle?.color ?? 'white';
   const userMoveCount = Math.ceil((puzzle?.solution?.length ?? 0) / 2);
 
+  // Staged hint (piece → move → solution) for the current puzzle progress.
+  const hint = (hintStage === 'piece' || hintStage === 'move') && puzzle
+    ? computePuzzleHint(state, puzzle.solution, userSolutions.length)
+    : null;
+  const onHint = () => setHintStage((s) => nextHintStage(s));
+
   // Countdown while playing.
   useEffect(() => {
     if (phase !== 'playing') return;
@@ -125,6 +133,7 @@ export default function PuzzleStormView({ onExit }: Props) {
     setFeedbackMsg('');
     setLocked(false);
     setFlipped(false);
+    setHintStage('none');
   }, []);
 
   const startStorm = useCallback(() => {
@@ -318,6 +327,16 @@ export default function PuzzleStormView({ onExit }: Props) {
             {feedbackMsg || '\u00A0'}
           </div>
 
+          {hintStage !== 'none' && puzzle && (
+            <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+              {hintStage === 'move' && hint
+                ? stormMessages.hintMove.replace('{san}', hint.san)
+                : hintStage === 'solution'
+                  ? stormMessages.hintSolution.replace('{moves}', puzzle.solution.join(' '))
+                  : stormMessages.hintPiece}
+            </div>
+          )}
+
           <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <div style={{
               display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gridTemplateRows: 'repeat(8, 1fr)',
@@ -332,6 +351,8 @@ export default function PuzzleStormView({ onExit }: Props) {
                   const light = (rowIdx + colIdx) % 2 === 0;
                   const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
                   const isLegalHighlight = legalMoves.some(m => m.row === boardRow && m.col === boardCol);
+                  const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
+                  const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
                   const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
                   return (
                     <span key={`${rowIdx}-${colIdx}`} style={{
@@ -354,6 +375,12 @@ export default function PuzzleStormView({ onExit }: Props) {
                       {isSelected && (
                         <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
                       )}
+                      {isHintFrom && (
+                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
+                      )}
+                      {isHintTo && (
+                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
+                      )}
                       {rowIdx === 7 && (
                         <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
                       )}
@@ -374,6 +401,7 @@ export default function PuzzleStormView({ onExit }: Props) {
                 </div>
                 <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>{puzzle.description}</p>
               </div>
+              <button className="btn btn-sm" type="button" onClick={onHint}>💡 {stormMessages.hint}</button>
               <button className="btn btn-sm" type="button" onClick={() => setFlipped(f => !f)}>{stormMessages.flip}</button>
             </div>
           </div>
