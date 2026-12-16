@@ -57,6 +57,7 @@ import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
 import SparringView, { type SparringSetup } from './views/SparringView';
 import EngineGameView from './views/EngineGameView';
+import LearningPathView from './views/LearningPathView';
 import type { EndgameDef } from './data/endgames';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -154,7 +155,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -246,7 +247,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
-    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game'].includes(view)) {
+    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path'].includes(view)) {
       setActiveView(view);
     }
   }, []);
@@ -782,6 +783,7 @@ export default function App() {
     { view: 'leaderboard', label: 'Rank', icon: '🥇' },
     { view: 'tournament', label: 'Tourney', icon: '🏟️' },
     { view: 'engine-game', label: 'Engine', icon: '⏱️' },
+    { view: 'learning-path', label: 'Path', icon: '🧭' },
     { view: 'analysis', label: 'Analysis', icon: '♟' },
     { view: 'vision', label: 'Vision', icon: '◉' },
     { view: 'endgames', label: 'Endgames', icon: '♚' },
@@ -988,6 +990,7 @@ export default function App() {
         )}
 
         {activeView === 'engine-game' && <EngineGameView onExit={() => setActiveView('home')} />}
+        {activeView === 'learning-path' && <LearningPathView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
         {activeView === 'sparring' && sparring && (
