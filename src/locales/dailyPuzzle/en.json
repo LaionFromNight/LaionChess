@@ -9,6 +9,7 @@
   "playStorm": "⚡ Puzzle Storm",
   "playTrainer": "🎯 Themed trainer",
   "playRated": "📈 Rated puzzles",
+  "playThemeStats": "📊 Theme performance",
   "hint": "Hint",
   "hintPiece": "Hint: this piece moves.",
   "hintMove": "Hint: {san}",
