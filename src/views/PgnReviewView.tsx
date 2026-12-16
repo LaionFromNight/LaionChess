@@ -15,9 +15,9 @@ import msgs from '../locales/pgnReview/en.json';
 
 interface Props { onNavigate: (view: string) => void }
 
-const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy };
-const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040' };
-const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?' };
+const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy, good: msgs.sevGood, brilliant: msgs.sevBrilliant };
+const SEV_COLOR: Record<string, string> = { blunder: '#e05555', mistake: '#e0a030', inaccuracy: '#d0c040', good: '#50b86c', brilliant: '#3aa6dd' };
+const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?', good: '!', brilliant: '!!' };
 
 const fmtEval = (cp: number | null) => (cp === null ? '—' : `${cp > 0 ? '+' : ''}${(cp / 100).toFixed(1)}`);
 
@@ -142,6 +142,8 @@ export default function PgnReviewView({ onNavigate }: Props) {
               <strong style={{ color: SEV_COLOR.blunder }}>{summary.blunders}</strong> · {msgs.mistakes}:{' '}
               <strong style={{ color: SEV_COLOR.mistake }}>{summary.mistakes}</strong> · {msgs.inaccuracies}:{' '}
               <strong style={{ color: SEV_COLOR.inaccuracy }}>{summary.inaccuracies}</strong>
+              {summary.goodMoves > 0 && <>{' · '}{msgs.goodMoves}: <strong style={{ color: SEV_COLOR.good }}>{summary.goodMoves}</strong></>}
+              {summary.brilliantMoves > 0 && <>{' · '}{msgs.brilliantMoves}: <strong style={{ color: SEV_COLOR.brilliant }}>{summary.brilliantMoves}</strong></>}
             </p>
             {opening && (
               <p>

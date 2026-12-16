@@ -18,11 +18,16 @@ export interface RawReviewedPly {
   evalAfter: number | null;
 }
 
+/** Negative severities come from the shared blunder detector; the positive ones
+ * (! and !!) are review-local (LC-82) — the blunder tracker never sees them. */
+export type ReviewSeverity = BlunderSeverity | 'good' | 'brilliant';
+
 export interface ReviewedPly extends RawReviewedPly {
   /** Eval the mover lost in centipawns (positive = they did worse); null when unanalysed. */
   evalDropCp: number | null;
-  /** Severity from the shared blunder thresholds; null for clean moves or missing evals. */
-  severity: BlunderSeverity | null;
+  /** Severity: negative from the shared blunder thresholds, positive from the
+   * review's own gain thresholds; null for neutral moves or missing evals. */
+  severity: ReviewSeverity | null;
 }
 
 export interface ReviewSummary {
@@ -30,6 +35,10 @@ export interface ReviewSummary {
   inaccuracies: number;
   mistakes: number;
   blunders: number;
+  /** Good moves (!) — LC-82. */
+  goodMoves: number;
+  /** Brilliant moves (!!) — LC-82. */
+  brilliantMoves: number;
   /** 0–100 share of analysed moves without a severity mark. */
   cleanPct: number;
   /** Mean per-move accuracy in % (LC-81); null when nothing was analysed. */
@@ -44,9 +53,25 @@ function swingCp(p: RawReviewedPly): number | null {
   return p.color === 'w' ? p.evalBefore - p.evalAfter : p.evalAfter - p.evalBefore;
 }
 
+/**
+ * Positive-move thresholds (LC-82), in centipawns of eval gain in the mover's
+ * favour: an offline proxy for chess.com's ! / !! marks — gain buckets, not a
+ * best-move comparison. Data, same style as BLUNDER_THRESHOLDS.
+ */
+export const GOOD_MOVE_THRESHOLDS = {
+  good: 50,
+  brilliant: 150,
+} as const;
+
 export function classifyPly(p: RawReviewedPly): ReviewedPly {
   const drop = swingCp(p);
-  return { ...p, evalDropCp: drop, severity: drop === null ? null : classifyEvalDrop(drop) };
+  let severity: ReviewSeverity | null = null;
+  if (drop !== null) {
+    severity = classifyEvalDrop(drop)
+      ?? (drop <= -GOOD_MOVE_THRESHOLDS.brilliant ? 'brilliant'
+        : drop <= -GOOD_MOVE_THRESHOLDS.good ? 'good' : null);
+  }
+  return { ...p, evalDropCp: drop, severity };
 }
 
 export function classifyGame(plies: RawReviewedPly[]): ReviewedPly[] {
@@ -98,9 +123,14 @@ export function gameAccuracy(reviewed: ReviewedPly[]): number | null {
 export function summarize(reviewed: ReviewedPly[]): ReviewSummary {
   const analysed = reviewed.filter((p) => p.evalDropCp !== null);
   const counts = { inaccuracy: 0, mistake: 0, blunder: 0 };
+  let goodMoves = 0;
+  let brilliantMoves = 0;
   const keyMoments: number[] = [];
   for (const p of reviewed) {
     if (!p.severity) continue;
+    // Positive marks count separately — a good move stays "clean".
+    if (p.severity === 'good') { goodMoves++; continue; }
+    if (p.severity === 'brilliant') { brilliantMoves++; continue; }
     counts[p.severity]++;
     if (p.severity === 'blunder') keyMoments.push(p.ply);
   }
@@ -110,6 +140,8 @@ export function summarize(reviewed: ReviewedPly[]): ReviewSummary {
     inaccuracies: counts.inaccuracy,
     mistakes: counts.mistake,
     blunders: counts.blunder,
+    goodMoves,
+    brilliantMoves,
     cleanPct: analysed.length === 0 ? 0 : Math.round(((analysed.length - marked) / analysed.length) * 100),
     accuracyPct: gameAccuracy(reviewed),
     keyMoments,
