@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Fits the board into its column: as large as the column width and the
@@ -10,14 +10,19 @@ export function useFitBoardSize(
   opts: { reserveWidth?: number; reserveHeight?: number; min?: number } = {},
 ) {
   const { reserveWidth = 0, reserveHeight = 150, min = 240 } = opts;
-  const ref = useRef<HTMLDivElement>(null);
+  // Callback ref: views mount their board column conditionally (setup screens,
+  // hash-routed views), so the element can appear after the hook mounts. A
+  // plain ref would measure null then and never re-measure (no ResizeObserver
+  // without an element), leaving the board wider than its column. The
+  // callback ref re-runs the measuring effect whenever it attaches (LC-93).
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const ref = useCallback((node: HTMLDivElement | null) => setEl(node), []);
   const [avail, setAvail] = useState<{ w: number; h: number }>(() => ({
     w: typeof window === 'undefined' ? 800 : window.innerWidth,
     h: typeof window === 'undefined' ? 800 : window.innerHeight,
   }));
 
   useLayoutEffect(() => {
-    const el = ref.current;
     const measure = () => {
       setAvail({ w: el ? el.clientWidth : window.innerWidth, h: window.innerHeight });
     };
@@ -26,13 +31,18 @@ export function useFitBoardSize(
     const ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     if (el && ro) ro.observe(el);
     return () => { window.removeEventListener('resize', measure); ro?.disconnect(); };
-  }, []);
+  }, [el]);
 
   // On phones the preferred size (set with the drag handle, easy to nudge by
-  // accident with a finger) is ignored: the board always fills the column.
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 720;
+  // accident with a finger) is ignored: the board fills the column. The
+  // threshold matches the 860px CSS breakpoint where the layout switches to
+  // the mobile top-nav arrangement (LC-93).
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 860;
   const cap = narrow ? Infinity : preferred;
-  const raw = Math.min(cap, avail.w - reserveWidth, narrow ? Infinity : avail.h - reserveHeight);
+  // Height is respected on narrow screens too (LC-93): a landscape phone must
+  // never get a board taller than the viewport — the board has touch-action:
+  // none, so a too-tall board cannot be scrolled past with a finger.
+  const raw = Math.min(cap, avail.w - reserveWidth, avail.h - reserveHeight);
   const size = Math.max(min, Math.floor(raw / 8) * 8);
   return { ref, size };
 }
