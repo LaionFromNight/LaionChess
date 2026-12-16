@@ -11,6 +11,7 @@ import { recordResult, performanceByTheme, weakestThemes } from '../puzzles/them
 import { loadThemeStats, saveThemeStats } from '../puzzles/themeStatsState';
 import { selectReviewPuzzle } from '../puzzles/themeReview';
 import msgs from '../locales/puzzleThemeStats/en.json';
+import MotifExplanation from '../components/MotifExplanation';
 
 // Per-theme puzzle performance + a spaced-repetition review that targets the
 // player's weakest themes. The review records each outcome (solved or skipped)
@@ -347,6 +348,7 @@ export default function PuzzleThemeStatsView({ onExit }: Props) {
                   <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
                     {msgs.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
                   </p>
+                  <MotifExplanation theme={puzzle.theme} />
                   <button className="btn btn-primary btn-sm" type="button" onClick={handleNext}>{msgs.nextPuzzle}</button>
                 </div>
               )}

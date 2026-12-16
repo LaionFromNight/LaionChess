@@ -11,6 +11,7 @@ import {
   type PuzzleFilter,
 } from '../puzzles/puzzleFilters';
 import trainerMessages from '../locales/puzzleTrainer/en.json';
+import MotifExplanation from '../components/MotifExplanation';
 
 // The opponent's reply in a multi-move solution plays on this delay, matching
 // the daily-puzzle feel. This view is pure practice: it records no daily result
@@ -298,6 +299,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
               <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
                 {trainerMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
               </p>
+              <MotifExplanation theme={puzzle.theme} />
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{trainerMessages.newPuzzle}</button>
             </div>
           )}
