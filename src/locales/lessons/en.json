@@ -1,0 +1,13 @@
+{
+  "title": "Lessons",
+  "subtitle": "Learn by playing — guided lessons with prompts and explanations.",
+  "start": "Start lesson",
+  "back": "← Back",
+  "step": "Step {i}/{n}",
+  "playHint": "Play the best move",
+  "opponent": "Opponent is playing…",
+  "wrong": "Not that move — try again",
+  "complete": "Lesson complete!",
+  "replay": "Replay lesson",
+  "toList": "All lessons"
+}
