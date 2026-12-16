@@ -32,6 +32,8 @@ export interface ReviewSummary {
   blunders: number;
   /** 0–100 share of analysed moves without a severity mark. */
   cleanPct: number;
+  /** Mean per-move accuracy in % (LC-81); null when nothing was analysed. */
+  accuracyPct: number | null;
   /** Ply indices of blunders — the "key moments" to jump to. */
   keyMoments: number[];
 }
@@ -51,6 +53,48 @@ export function classifyGame(plies: RawReviewedPly[]): ReviewedPly[] {
   return plies.map(classifyPly);
 }
 
+/**
+ * Per-move accuracy buckets (LC-81): eval drop in centipawns → accuracy %.
+ * A simplified offline approximation of the continuous accuracy metric shown
+ * on chess.com — buckets, not the win-probability formula. Monotonic: bigger
+ * drops never score higher.
+ */
+export interface AccuracyBucket {
+  maxDropCp: number;
+  accuracy: number;
+}
+
+export const ACCURACY_BUCKETS: AccuracyBucket[] = [
+  { maxDropCp: 10, accuracy: 100 },
+  { maxDropCp: 30, accuracy: 96 },
+  { maxDropCp: 60, accuracy: 90 },
+  { maxDropCp: 120, accuracy: 80 },
+  { maxDropCp: 250, accuracy: 60 },
+  { maxDropCp: 400, accuracy: 40 },
+  { maxDropCp: Infinity, accuracy: 20 },
+];
+
+/** Accuracy % for one move from its eval drop; a gain (negative drop) scores 100. */
+export function moveAccuracy(evalDropCp: number): number {
+  const drop = Math.max(0, evalDropCp);
+  for (const b of ACCURACY_BUCKETS) {
+    if (drop <= b.maxDropCp) return b.accuracy;
+  }
+  return 20;
+}
+
+/** Game accuracy: mean of per-move accuracies; null when nothing was analysed. */
+export function gameAccuracy(reviewed: ReviewedPly[]): number | null {
+  let sum = 0;
+  let n = 0;
+  for (const p of reviewed) {
+    if (p.evalDropCp === null) continue;
+    sum += moveAccuracy(p.evalDropCp);
+    n++;
+  }
+  return n === 0 ? null : Math.round(sum / n);
+}
+
 export function summarize(reviewed: ReviewedPly[]): ReviewSummary {
   const analysed = reviewed.filter((p) => p.evalDropCp !== null);
   const counts = { inaccuracy: 0, mistake: 0, blunder: 0 };
@@ -67,6 +111,7 @@ export function summarize(reviewed: ReviewedPly[]): ReviewSummary {
     mistakes: counts.mistake,
     blunders: counts.blunder,
     cleanPct: analysed.length === 0 ? 0 : Math.round(((analysed.length - marked) / analysed.length) * 100),
+    accuracyPct: gameAccuracy(reviewed),
     keyMoments,
   };
 }
