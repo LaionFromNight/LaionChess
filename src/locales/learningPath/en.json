@@ -1,0 +1,12 @@
+{
+  "title": "Learning path",
+  "subtitle": "A staged route through the app's training, driven by your real progress.",
+  "loading": "Loading your progress…",
+  "next": "Next step:",
+  "go": "Open",
+  "allDone": "Every stage is complete — keep drilling to stay sharp.",
+  "stageOpenings": "Opening basics",
+  "stageTactics": "Tactics",
+  "stageMate": "Checkmates",
+  "stageEndgames": "Endgames"
+}
