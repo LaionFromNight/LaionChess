@@ -11,6 +11,7 @@ import dailyMessages from '../locales/dailyPuzzle/en.json';
 import PuzzleStormView from './PuzzleStormView';
 import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
 import PuzzleRatedView from './PuzzleRatedView';
+import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 
 export interface Puzzle {
   id: string;
@@ -82,6 +83,7 @@ export default function DailyPuzzleView() {
   const [stormMode, setStormMode] = useState(false);
   const [trainerMode, setTrainerMode] = useState(false);
   const [ratedMode, setRatedMode] = useState(false);
+  const [hintStage, setHintStage] = useState<HintStage>('none');
 
   useEffect(() => {
     const onResize = () => setWinWidth(window.innerWidth);
@@ -103,6 +105,7 @@ export default function DailyPuzzleView() {
     setFeedbackMsg('');
     setLocked(false);
     setFlipped(false);
+    setHintStage('none');
   };
 
   // Fetch puzzle on mount; if today's puzzle was already solved, restore that state.
@@ -141,6 +144,12 @@ export default function DailyPuzzleView() {
 
   const userColor = puzzle?.color ?? 'white';
   const userMoveCount = Math.ceil((puzzle?.solution?.length ?? 0) / 2);
+
+  // Staged hint (piece → move → solution) for the current progress.
+  const hint = (hintStage === 'piece' || hintStage === 'move') && puzzle
+    ? computePuzzleHint(state, puzzle.solution, userSolutions.length)
+    : null;
+  const onHint = () => setHintStage((s) => nextHintStage(s));
 
   const handleSquareClick = (row: number, col: number) => {
     if (solved || locked) return;
@@ -326,6 +335,16 @@ export default function DailyPuzzleView() {
         {feedbackMsg || '\u00A0'}
       </div>
 
+      {hintStage !== 'none' && puzzle && (
+        <div style={{ textAlign: 'center', padding: '8px 16px', borderRadius: 8, marginBottom: 14, background: 'rgba(255, 213, 79, 0.12)', border: '1px solid #c9a227', color: '#e0c04f', fontSize: 14 }}>
+          {hintStage === 'move' && hint
+            ? dailyMessages.hintMove.replace('{san}', hint.san)
+            : hintStage === 'solution'
+              ? dailyMessages.hintSolution.replace('{moves}', puzzle.solution.join(' '))
+              : dailyMessages.hintPiece}
+        </div>
+      )}
+
       {solved && (
         <div style={{ textAlign: 'center', padding: 20, borderRadius: 12, background: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', marginBottom: 20 }}>
           <div style={{ fontSize: 48, marginBottom: 8 }}>🏆</div>
@@ -356,6 +375,8 @@ export default function DailyPuzzleView() {
               const key = `${rowIdx}-${colIdx}`;
               const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
               const isLegalHighlight = legalMoves.some(m => m.row === boardRow && m.col === boardCol);
+              const isHintFrom = hint != null && boardRow === hint.from.row && boardCol === hint.from.col;
+              const isHintTo = hint != null && hintStage === 'move' && boardRow === hint.to.row && boardCol === hint.to.col;
               const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
               return (
                 <span key={key} style={{
@@ -381,6 +402,12 @@ export default function DailyPuzzleView() {
                   )}
                   {isSelected && (
                     <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
+                  )}
+                  {isHintFrom && (
+                    <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.5, pointerEvents: 'none' }} />
+                  )}
+                  {isHintTo && (
+                    <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: '#ffd54f', opacity: 0.3, pointerEvents: 'none' }} />
                   )}
                   {rowIdx === 7 && (
                     <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: '12px', fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
@@ -454,6 +481,7 @@ export default function DailyPuzzleView() {
             </button>
             {!solved && (
               <>
+                <button className="btn btn-sm" type="button" onClick={onHint}>💡 {dailyMessages.hint}</button>
                 <button className="btn btn-sm" type="button" onClick={handleFlip}>⇅ Flip Board</button>
                 <button className="btn btn-sm" type="button" onClick={handleRestart}>↻ Restart</button>
               </>
