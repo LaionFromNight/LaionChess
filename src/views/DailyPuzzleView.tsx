@@ -11,6 +11,7 @@ import dailyMessages from '../locales/dailyPuzzle/en.json';
 import PuzzleStormView from './PuzzleStormView';
 import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
 import PuzzleRatedView from './PuzzleRatedView';
+import PuzzleThemeStatsView from './PuzzleThemeStatsView';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 
 export interface Puzzle {
@@ -83,6 +84,7 @@ export default function DailyPuzzleView() {
   const [stormMode, setStormMode] = useState(false);
   const [trainerMode, setTrainerMode] = useState(false);
   const [ratedMode, setRatedMode] = useState(false);
+  const [themeStatsMode, setThemeStatsMode] = useState(false);
   const [hintStage, setHintStage] = useState<HintStage>('none');
 
   useEffect(() => {
@@ -280,6 +282,7 @@ export default function DailyPuzzleView() {
   if (stormMode) return <PuzzleStormView onExit={() => setStormMode(false)} />;
   if (trainerMode) return <PuzzleThemeTrainerView onExit={() => setTrainerMode(false)} />;
   if (ratedMode) return <PuzzleRatedView onExit={() => setRatedMode(false)} />;
+  if (themeStatsMode) return <PuzzleThemeStatsView onExit={() => setThemeStatsMode(false)} />;
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
@@ -478,6 +481,9 @@ export default function DailyPuzzleView() {
             </button>
             <button className="btn btn-sm" type="button" onClick={() => setRatedMode(true)}>
               {dailyMessages.playRated}
+            </button>
+            <button className="btn btn-sm" type="button" onClick={() => setThemeStatsMode(true)}>
+              {dailyMessages.playThemeStats}
             </button>
             {!solved && (
               <>
