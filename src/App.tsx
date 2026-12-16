@@ -59,6 +59,7 @@ import SparringView, { type SparringSetup } from './views/SparringView';
 import EngineGameView from './views/EngineGameView';
 import LearningPathView from './views/LearningPathView';
 import PgnReviewView from './views/PgnReviewView';
+import DailyQuizView from './views/DailyQuizView';
 import type { EndgameDef } from './data/endgames';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -156,7 +157,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -248,7 +249,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
-    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review'].includes(view)) {
+    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz'].includes(view)) {
       setActiveView(view);
     }
   }, []);
@@ -786,6 +787,7 @@ export default function App() {
     { view: 'engine-game', label: 'Engine', icon: '⏱️' },
     { view: 'learning-path', label: 'Path', icon: '🧭' },
     { view: 'pgn-review', label: 'Review', icon: '📋' },
+    { view: 'quiz', label: 'Quiz', icon: '❓' },
     { view: 'analysis', label: 'Analysis', icon: '♟' },
     { view: 'vision', label: 'Vision', icon: '◉' },
     { view: 'endgames', label: 'Endgames', icon: '♚' },
@@ -994,6 +996,7 @@ export default function App() {
         {activeView === 'engine-game' && <EngineGameView onExit={() => setActiveView('home')} />}
         {activeView === 'learning-path' && <LearningPathView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'pgn-review' && <PgnReviewView onNavigate={(v) => setActiveView(v as ActiveView)} />}
+        {activeView === 'quiz' && <DailyQuizView />}
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
         {activeView === 'sparring' && sparring && (
