@@ -9,6 +9,7 @@ import { recordPuzzleSolved } from '../achievements/achievementStore';
 import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puzzles/dailyState';
 import dailyMessages from '../locales/dailyPuzzle/en.json';
 import PuzzleStormView from './PuzzleStormView';
+import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
 
 export interface Puzzle {
   id: string;
@@ -78,6 +79,7 @@ export default function DailyPuzzleView() {
   const [restoredRecord, setRestoredRecord] = useState<DailyPuzzleRecord | null>(null);
   const wasRestoredRef = useRef(false);
   const [stormMode, setStormMode] = useState(false);
+  const [trainerMode, setTrainerMode] = useState(false);
 
   useEffect(() => {
     const onResize = () => setWinWidth(window.innerWidth);
@@ -265,6 +267,7 @@ export default function DailyPuzzleView() {
     : '';
 
   if (stormMode) return <PuzzleStormView onExit={() => setStormMode(false)} />;
+  if (trainerMode) return <PuzzleThemeTrainerView onExit={() => setTrainerMode(false)} />;
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
@@ -439,6 +442,9 @@ export default function DailyPuzzleView() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <button className="btn btn-primary btn-sm" type="button" onClick={() => setStormMode(true)}>
               {dailyMessages.playStorm}
+            </button>
+            <button className="btn btn-sm" type="button" onClick={() => setTrainerMode(true)}>
+              {dailyMessages.playTrainer}
             </button>
             {!solved && (
               <>
