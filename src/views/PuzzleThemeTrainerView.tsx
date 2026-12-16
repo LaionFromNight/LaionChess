@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { parseFen, toFen } from '../chess/fen';
-import { createInitialState, executeMove, getLegalMoves, getPieceLabel } from '../chess/logic';
+import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
 import { resolveSan } from '../chess/san';
-import type { GameState, PieceColor, PieceType } from '../chess/types';
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
-import { pieceSrc } from '../board/pieceSrc';
+import type { GameState, PieceColor, Position } from '../chess/types';
+import { useSettings } from '../settings/useSettings';
+import Board from '../components/Board';
+import { useFitBoardSize } from '../board/useBoardLayout';
 import type { Puzzle } from './DailyPuzzleView';
 import {
   filterPuzzles, deriveThemes, deriveMateIns, deriveRatingBounds, drawPuzzle, NO_FILTER,
@@ -25,7 +26,7 @@ interface Props {
 
 export default function PuzzleThemeTrainerView({ onExit }: Props) {
   const { settings } = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
   const [pool, setPool] = useState<Puzzle[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -43,13 +44,6 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
   const [locked, setLocked] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const restartToken = useRef(0);
-  const [winWidth, setWinWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1280);
-
-  useEffect(() => {
-    const onResize = () => setWinWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const applyPuzzle = (p: Puzzle) => {
     restartToken.current++;
@@ -96,7 +90,6 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
   const matches = filterPuzzles(pool, filter);
 
   const state = parseFen(currentFen) ?? gameState;
-  const rows = flipped ? [...state.board].reverse().map((r) => [...r].reverse()) : state.board;
   const legalMoves = selectedPos
     ? getLegalMoves(state.board, selectedPos, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
@@ -127,9 +120,22 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
     setSelectedPos({ row, col });
   };
 
-  const handleDestClick = (toRow: number, toCol: number) => {
-    if (!selectedPos || locked || solved) return;
-    const from = selectedPos;
+  // Board-level wiring: click selects a piece of the user's colour and moves it
+  // to a legal destination; drag drops a piece onto a destination and runs the
+  // same solution validation as clicks.
+  const handleBoardClick = (pos: Position) => {
+    const piece = state.board[pos.row][pos.col];
+    if (piece && piece.color === userColor) handleSquareClick(pos.row, pos.col);
+    else if (selectedPos) handleDestClick(pos.row, pos.col);
+  };
+
+  const canDragPiece = (pos: Position) =>
+    !solved && !locked && state.board[pos.row][pos.col]?.color === userColor;
+
+  const handleDestClick = (toRow: number, toCol: number, fromPos?: Position) => {
+    if (locked || solved) return;
+    const from = fromPos ?? selectedPos;
+    if (!from) return;
     const legal = getLegalMoves(state.board, from, state.enPassantTarget,
       state.whiteCanCastleKingside, state.whiteCanCastleQueenside,
       state.blackCanCastleKingside, state.blackCanCastleQueenside);
@@ -207,7 +213,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
   const handleRestart = () => { if (puzzle) applyPuzzle(puzzle); };
 
   const inputStyle: React.CSSProperties = {
-    background: '#12122a', color: '#fff', border: '1px solid #444', borderRadius: 6,
+    background: 'var(--bg-2)', color: 'var(--text)', border: '1px solid var(--line-2)', borderRadius: 6,
     padding: '4px 6px', fontSize: 13, width: 78,
   };
   const selectStyle: React.CSSProperties = {
@@ -215,11 +221,11 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
   };
 
   return (
-    <div style={{ maxWidth: 900, margin: '0 auto', padding: winWidth < 640 ? '12px 12px 20px' : '20px' }}>
+    <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 0 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
         <span style={{
           display: 'inline-block', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600,
-          background: 'rgba(156, 39, 176, 0.15)', border: '1px solid #9c27b0', color: '#ce93d8',
+          background: 'rgba(185, 154, 245, 0.13)', border: '1px solid var(--magenta)', color: 'var(--magenta)',
         }}>
           🎯 {trainerMessages.badge}
         </span>
@@ -229,10 +235,10 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
       {/* Filter bar */}
       <div style={{
         display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'center',
-        background: 'rgba(255, 255, 255, 0.03)', border: '1px solid #333', borderRadius: 10,
+        background: 'var(--surface-2)', border: '1px solid var(--line)', borderRadius: 10,
         padding: '12px 16px', marginBottom: 14,
       }}>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#aaa' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-dim)' }}>
           {trainerMessages.themeLabel}
           <select style={selectStyle} value={filter.theme ?? ''}
             onChange={(e) => updateFilter({ theme: e.target.value || null }, true)}>
@@ -240,7 +246,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
             {themes.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#aaa' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-dim)' }}>
           {trainerMessages.mateInLabel}
           <select style={selectStyle} value={filter.mateIn ?? ''}
             onChange={(e) => updateFilter({ mateIn: e.target.value ? Number(e.target.value) : null }, true)}>
@@ -248,44 +254,45 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
             {mateIns.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#aaa' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-dim)' }}>
           {trainerMessages.ratingLabel} · {trainerMessages.minRating}
           <input style={inputStyle} type="number" placeholder={String(ratingBounds.min)}
             value={filter.minRating ?? ''} min={ratingBounds.min} max={ratingBounds.max}
             onChange={(e) => updateFilter({ minRating: e.target.value ? Number(e.target.value) : null }, false)} />
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#aaa' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--text-dim)' }}>
           {trainerMessages.ratingLabel} · {trainerMessages.maxRating}
           <input style={inputStyle} type="number" placeholder={String(ratingBounds.max)}
             value={filter.maxRating ?? ''} min={ratingBounds.min} max={ratingBounds.max}
             onChange={(e) => updateFilter({ maxRating: e.target.value ? Number(e.target.value) : null }, false)} />
         </label>
-        <span style={{ fontSize: 13, color: matches.length ? '#4caf50' : '#ff9800', paddingBottom: 6 }}>
+        <span style={{ fontSize: 13, color: matches.length ? 'var(--ok)' : 'var(--warn)', paddingBottom: 6 }}>
           {matches.length ? trainerMessages.matchCount.replace('{n}', String(matches.length)) : trainerMessages.noMatch}
         </span>
       </div>
 
-      {loadError && <p style={{ color: '#f44336', textAlign: 'center' }}>{loadError}</p>}
+      {loadError && <p style={{ color: 'var(--bad)', textAlign: 'center' }}>{loadError}</p>}
 
       {/* Feedback bar */}
       <div aria-live="polite" style={{
         minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
         padding: '8px 20px', borderRadius: 8, marginBottom: 14,
         visibility: feedback ? 'visible' : 'hidden',
-        background: feedback === 'correct' ? 'rgba(76, 175, 80, 0.15)' : 'rgba(244, 67, 54, 0.15)',
-        border: `1px solid ${feedback === 'correct' ? '#4caf50' : '#f44336'}`,
-        color: feedback === 'correct' ? '#4caf50' : '#f44336', fontSize: 15, fontWeight: 500,
+        background: feedback === 'correct' ? 'var(--ok-soft)' : 'var(--bad-soft)',
+        border: `1px solid ${feedback === 'correct' ? 'var(--ok)' : 'var(--bad)'}`,
+        color: feedback === 'correct' ? 'var(--ok)' : 'var(--bad)', fontSize: 15, fontWeight: 500,
       }}>
         {feedbackMsg || '\u00A0'}
       </div>
 
       {puzzle && (
-        <>
+        <div className="board-page">
+        <div className="board-main" ref={fitRef}>
           <div style={{ textAlign: 'center', marginBottom: 14 }}>
-            <h3 style={{ margin: '0 0 4px', fontSize: winWidth < 640 ? 18 : 22 }}>
+            <h3 style={{ margin: '0 0 4px', fontSize: 'clamp(18px, 3vw, 22px)' }}>
               {puzzle.theme} · {trainerMessages.ratingBadge.replace('{n}', String(puzzle.rating))}
             </h3>
-            <p style={{ color: '#888', margin: 0, fontSize: 14 }}>
+            <p style={{ color: 'var(--text-faint)', margin: 0, fontSize: 14 }}>
               {trainerMessages.findBestMove
                 .replace('{plural}', (puzzle.solution?.length ?? 0) > 1 ? 's' : '')
                 .replace('{description}', puzzle.description)}
@@ -293,80 +300,49 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
           </div>
 
           {solved && (
-            <div style={{ textAlign: 'center', padding: 18, borderRadius: 12, background: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', marginBottom: 16 }}>
+            <div style={{ textAlign: 'center', padding: 18, borderRadius: 12, background: 'var(--ok-soft)', border: '1px solid var(--ok)', marginBottom: 16 }}>
               <div style={{ fontSize: 40, marginBottom: 6 }}>🎉</div>
-              <h3 style={{ margin: '0 0 6px', color: '#4caf50' }}>{trainerMessages.solvedTitle}</h3>
-              <p style={{ margin: '0 0 12px', color: '#ccc', fontSize: 14 }}>
-                {trainerMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: '#4caf50' }}>{puzzle.solution.join(' ')}</span>
+              <h3 style={{ margin: '0 0 6px', color: 'var(--ok)' }}>{trainerMessages.solvedTitle}</h3>
+              <p style={{ margin: '0 0 12px', color: 'var(--text-dim)', fontSize: 14 }}>
+                {trainerMessages.solutionLabel}: <span style={{ fontFamily: 'monospace', color: 'var(--ok)' }}>{puzzle.solution.join(' ')}</span>
               </p>
               <MotifExplanation theme={puzzle.theme} />
               <button className="btn btn-primary btn-sm" type="button" onClick={handleNewPuzzle}>{trainerMessages.newPuzzle}</button>
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-            <div style={{
-              display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gridTemplateRows: 'repeat(8, 1fr)',
-              width: Math.max(220, Math.floor(Math.min(520, winWidth - (winWidth < 640 ? 24 : 40)) / 8) * 8),
-              aspectRatio: '1', border: '2px solid #333', borderRadius: 8, overflow: 'hidden',
-              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35)',
-            }}>
-              {rows.map((row, rowIdx) =>
-                row.map((piece, colIdx) => {
-                  const boardRow = flipped ? 7 - rowIdx : rowIdx;
-                  const boardCol = flipped ? 7 - colIdx : colIdx;
-                  const light = (rowIdx + colIdx) % 2 === 0;
-                  const isSelected = selectedPos?.row === boardRow && selectedPos?.col === boardCol;
-                  const isLegalHighlight = legalMoves.some((m) => m.row === boardRow && m.col === boardCol);
-                  const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type as PieceType) : null;
-                  return (
-                    <span key={`${rowIdx}-${colIdx}`} style={{
-                      background: light ? theme.light : theme.dark,
-                      cursor: (piece && piece.color === userColor && !locked && !solved) ? 'pointer' : 'default',
-                      position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}
-                    onClick={() => {
-                      if (piece && piece.color === userColor) handleSquareClick(boardRow, boardCol);
-                      else if (selectedPos) handleDestClick(boardRow, boardCol);
-                    }}>
-                      {src ? (
-                        <img src={src} alt="" style={{ width: '86%', height: '86%', objectFit: 'contain', pointerEvents: 'none', filter: 'drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35))' }} />
-                      ) : piece ? (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: 'clamp(18px, 4vw, 44px)', pointerEvents: 'none', textShadow: '0 2px 3px rgba(0, 0, 0, 0.4)' }}>{getPieceLabel(piece)}</span>
-                      ) : null}
-                      {isLegalHighlight && !piece && (
-                        <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '28%', height: '28%', borderRadius: '50%', background: theme.light, opacity: 0.5 }} />
-                      )}
-                      {isSelected && (
-                        <span style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: theme.light, opacity: 0.3 }} />
-                      )}
-                      {rowIdx === 7 && (
-                        <span style={{ position: 'absolute', bottom: 2, right: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{String.fromCharCode(97 + boardCol)}</span>
-                      )}
-                      {colIdx === 0 && (
-                        <span style={{ position: 'absolute', top: 2, left: 4, fontSize: 11, fontWeight: 600, color: light ? theme.dark : theme.light, opacity: 0.9, pointerEvents: 'none' }}>{8 - boardRow}</span>
-                      )}
-                    </span>
-                  );
-                })
-              )}
-            </div>
+          <div className="board-stage">
+            <Board
+              board={state.board}
+              selectedPos={selectedPos}
+              validMoves={legalMoves}
+              lastMove={null}
+              checkSquare={null}
+              currentTurn={state.currentTurn}
+              onSquareClick={handleBoardClick}
+              onMove={(from, to) => handleDestClick(to.row, to.col, from)}
+              canDrag={canDragPiece}
+              boardSize={boardSize}
+              flipped={flipped}
+            />
+          </div>
+        </div>
 
-            <div style={{ width: winWidth < 720 ? '100%' : 220, maxWidth: 280, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ background: '#1a1a2e', borderRadius: 10, padding: 14, border: '1px solid #333' }}>
+        <div className="panel">
+              <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: 14, border: '1px solid var(--line)' }}>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
-                  <span style={{ background: '#2196f3', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
-                  <span style={{ background: '#ff9800', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
-                  <span style={{ background: '#9c27b0', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{trainerMessages.mateInBadge.replace('{n}', String(puzzle.mateIn))}</span>
+                  <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
+                  <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
+                  <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{trainerMessages.mateInBadge.replace('{n}', String(puzzle.mateIn))}</span>
                 </div>
-                <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--text-dim)' }}>
                   {locked && !solved ? trainerMessages.autoMove.replace('{color}', colorName) : trainerMessages.toMove.replace('{color}', colorName)}
                 </p>
                 {!solved && userMoveCount > 0 && (
                   <div style={{ marginTop: 8 }}>
-                    <span style={{ fontSize: 11, color: '#888' }}>{trainerMessages.progressLabel}</span>
-                    <div style={{ height: 6, background: '#333', borderRadius: 3, overflow: 'hidden', marginTop: 4 }}>
-                      <div style={{ height: '100%', width: `${(userSolutions.length / userMoveCount) * 100}%`, background: '#4caf50', borderRadius: 3, transition: 'width 0.3s' }} />
+                    <span style={{ fontSize: 11, color: 'var(--text-faint)' }}>{trainerMessages.progressLabel}</span>
+                    <div style={{ height: 6, background: 'var(--surface-3)', borderRadius: 3, overflow: 'hidden', marginTop: 4 }}>
+                      <div style={{ height: '100%', width: `${(userSolutions.length / userMoveCount) * 100}%`, background: 'var(--ok)', borderRadius: 3, transition: 'width 0.3s' }} />
                     </div>
                   </div>
                 )}
@@ -380,10 +356,9 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
               )}
             </div>
           </div>
-        </>
       )}
 
-      <div style={{ textAlign: 'center', marginTop: 16, color: '#666', fontSize: 12 }}>
+      <div style={{ textAlign: 'center', marginTop: 16, color: 'var(--text-faint)', fontSize: 12 }}>
         {trainerMessages.clickHint}
       </div>
     </div>

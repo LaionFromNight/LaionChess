@@ -28,6 +28,9 @@
   --bad: #e86a6a;
   --bad-soft: rgba(232, 106, 106, 0.12);
 
+  --puzzle-hint-from: rgba(255, 213, 79, 0.5);
+  --puzzle-hint-to: rgba(255, 213, 79, 0.3);
+
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -476,6 +479,9 @@ code { font-family: var(--mono); color: var(--accent); font-size: 12px; }
 .lc-sq.selected::before { content: ""; position: absolute; inset: 0; background: rgba(20, 85, 30, 0.45); pointer-events: none; }
 .lc-sq.check-square { animation: checkPulse 1.4s ease-in-out infinite; }
 .lc-sq.checkmate-square { box-shadow: inset 0 0 0 100px rgba(232, 60, 60, 0.6); }
+/* puzzle hint highlight — rendered through the Board `overlay` prop (LC-90) */
+.lc-hint-from { position: absolute; width: 12.5%; height: 12.5%; background: var(--puzzle-hint-from); pointer-events: none; }
+.lc-hint-to { position: absolute; width: 12.5%; height: 12.5%; background: var(--puzzle-hint-to); pointer-events: none; }
 .lc-piece-img { position: relative; width: 92%; height: 92%; display: block; pointer-events: none; z-index: 1; }
 .lc-dot {
   position: absolute; width: 28%; height: 28%; border-radius: 50%;
