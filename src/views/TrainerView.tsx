@@ -433,11 +433,15 @@ export default function TrainerView({
     return true;
   }, [lineAt, playUserMove, wrongMove]);
 
-  /** ⌫ Undo — take the last ply back; the line re-prompts from that position. */
+  /** ⌫ Undo — take back to the user's last decision point (pops the
+   *  opponent's replies too); the line re-prompts from that position. */
   const undo = useCallback(() => {
     if (hist.length <= 1) return;
     clearTimers();
-    const next = hist.slice(0, -1);
+    let next = hist.slice(0, -1);
+    while (next.length > 1 && next[next.length - 1].state.currentTurn !== userColor) {
+      next = next.slice(0, -1);
+    }
     const last = next[next.length - 1];
     stateRef.current = last.state;
     plyRef.current = next.length - 1;
