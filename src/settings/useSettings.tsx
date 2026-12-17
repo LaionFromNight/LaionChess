@@ -3,6 +3,7 @@ import {
 } from 'react';
 import { MAX_OVERLAYS, normalizeOverlays, type SpottingMode } from '../chess/analysis';
 import { BOARD_THEMES, type BoardTheme, type BoardThemeDef } from './boardThemesData';
+import { setSoundEnabled, setSoundVolume } from '../sound/soundEngine';
 
 export { BOARD_THEMES, type BoardTheme, type BoardThemeDef };
 
@@ -39,6 +40,8 @@ export interface UiSettings {
   coords: boolean;
   /** Move sounds in games (LC-89). */
   soundEnabled: boolean;
+  /** Sound volume 0–100 (LC-116). */
+  soundVolume: number;
   /** Spotting modes chosen on any board screen, persisted across views. */
   spotModes: SpottingMode[];
   /** Lichess opening-explorer filters (Common Moves). Empty = all. */
@@ -99,6 +102,7 @@ const DEFAULTS: UiSettings = {
   arrows: true,
   coords: true,
   soundEnabled: true,
+  soundVolume: 70,
   spotModes: [],
   bookSpeeds: [...EXPLORER_SPEEDS],
   bookRatings: [...EXPLORER_RATINGS],
@@ -143,6 +147,12 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.accent = settings.accent;
     document.documentElement.dataset.pieceSet = settings.pieceSet;
   }, [settings.accent]);
+
+  // Sync the sound engine with the settings (toggle + volume), LC-116.
+  useEffect(() => {
+    setSoundEnabled(settings.soundEnabled);
+    setSoundVolume(settings.soundVolume);
+  }, [settings.soundEnabled, settings.soundVolume]);
 
   // Persist on change.
   useEffect(() => {

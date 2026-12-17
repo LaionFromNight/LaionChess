@@ -243,6 +243,19 @@ export default function SettingsMenu({
                   Sound: {settings.soundEnabled ? 'On' : 'Off'}
                 </button>
               </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+                <span className="menu-section" style={{ margin: 0 }}>Volume</span>
+                <input
+                  type="range" min={0} max={100} step={5}
+                  value={settings.soundVolume}
+                  disabled={!settings.soundEnabled}
+                  onChange={(e) => setSetting('soundVolume', Number(e.target.value))}
+                  style={{ flex: 1 }}
+                />
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 12, minWidth: 40, textAlign: 'right' }}>
+                  {settings.soundVolume}%
+                </span>
+              </div>
             </div>
           )}
         </div>

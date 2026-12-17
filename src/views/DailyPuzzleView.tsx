@@ -4,6 +4,7 @@ import { createInitialState, executeMove, findKing, getLegalMoves } from '../che
 import { resolveSan } from '../chess/san';
 import type { GameState, Position, PieceColor } from '../chess/types';
 import { useSettings } from '../settings/useSettings';
+import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { recordPuzzleSolved } from '../achievements/achievementStore';
@@ -226,6 +227,7 @@ export default function DailyPuzzleView() {
 
     const to = { row: toRow, col: toCol };
     const newState = executeMove(state, from, to);
+    playForMove(state, newState, from, to);
     setLastMove({ from, to });
     const newUserSolutions = [...userSolutions, `${moveFrom}${moveTo}`];
     setUserSolutions(newUserSolutions);
@@ -259,6 +261,7 @@ export default function DailyPuzzleView() {
         const resolved = resolveSan(newState, oppSan);
         if (resolved) {
           const oppState = executeMove(newState, resolved.from, resolved.to, resolved.promotionPiece);
+          playForMove(newState, oppState, resolved.from, resolved.to);
           setLastMove({ from: resolved.from, to: resolved.to });
           setGameState(oppState);
           setCurrentFen(toFen(oppState));

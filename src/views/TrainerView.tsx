@@ -21,6 +21,7 @@ import { toFen } from '../chess/fen';
 import { detectPlan } from '../chess/structures';
 import PlanCardView from '../components/PlanCardView';
 import LineIntro from '../components/LineIntro';
+import { playForMove } from '../sound/soundEngine';
 import { renderSanForMoveList } from '../chess/san';
 import type { Course, CoursePly } from '../courses/useCourses';
 import trainerMessages from '../locales/trainer/en.json';
@@ -203,10 +204,13 @@ export default function TrainerView({
   }, [ply, isUserPly]);
 
   const commit = useCallback((state: GameState, mv: ResolvedMove, san: string) => {
+    const before = stateRef.current;
     stateRef.current = state;
     plyRef.current += 1;
     setHist(h => [...h, { state, move: { from: mv.from, to: mv.to }, san }]);
     setViewIdx(null);
+    // Move sounds in every trainer mode (demo, learn, practice, drill).
+    playForMove(before, state, mv.from, mv.to);
   }, []);
 
   const pickDrillIdx = useCallback((exclude: number, prog: Progress) => {
