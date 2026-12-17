@@ -15,6 +15,7 @@
   "reviewBackHome": "Back to home",
   "evalBarTitle": "Evaluation bar — who holds the advantage (Stockfish)",
   "bestMoveTitle": "Engine best move (Stockfish PV line 1)",
+  "bookArrowsTitle": "Common-move arrows — top book moves (≥10% played) as numbered arrows",
   "undoTitle": "Undo the last move (U)",
   "introNowPlaying": "Now playing",
   "introLine": "Line",

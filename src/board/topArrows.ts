@@ -9,13 +9,15 @@ import { ARROW } from './arrowPalette';
 const WIDTHS = [3.6, 3.2, 2.9];
 
 /**
- * Top-3 most-played book moves for the current position, drawn as board arrows.
+ * Top book moves for the current position, drawn as numbered board arrows.
  * `rows` come from the live Lichess explorer (or the static fallback).
+ * `minPct` keeps only moves played at least that often (capped at 3) — a
+ * dominant move yields a single arrow, several close moves yield 2–3.
  */
-export function computeTopArrows(state: GameState, rows: BookRow[] | null): BoardArrow[] {
+export function computeTopArrows(state: GameState, rows: BookRow[] | null, minPct = 0): BoardArrow[] {
   if (!rows) return [];
   const arrows: BoardArrow[] = [];
-  rows.slice(0, 3).forEach((row, i) => {
+  rows.filter((row) => row[1] >= minPct).slice(0, 3).forEach((row, i) => {
     const resolved = resolveSan(state, row[0]);
     if (resolved) {
       // One see-through colour for all book moves; the number is the popularity rank.

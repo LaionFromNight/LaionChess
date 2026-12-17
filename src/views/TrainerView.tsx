@@ -11,7 +11,7 @@ import BookFilters from '../components/BookFilters';
 import AnimatedPiece, { type AnimPiece } from '../components/AnimatedPiece';
 import { useSettings } from '../settings/useSettings';
 import { buildSpottingOverlay } from '../board/spottingOverlay';
-import { resolvePly, algebraicToPos, type ResolvedMove } from '../board/topArrows';
+import { resolvePly, algebraicToPos, computeTopArrows, type ResolvedMove } from '../board/topArrows';
 import { useOpeningExplorer } from '../board/lichess';
 import { useEngine, barSearchMs } from '../board/engine';
 import { getEvaluation } from '../board/evaluation';
@@ -66,6 +66,10 @@ const AUTO_NEXT_MS = 1800;
 const RETRY_GAP = 2;
 /** Demo intro card dwell time before the next card / the demo start. */
 const INTRO_STEP_MS = 1800;
+/** Demo coaching: the piece + the move to play are shown before it animates. */
+const COACH_MS = 900;
+/** Book arrows: only moves played at least this often become arrows. */
+const BOOK_ARROW_MIN_PCT = 10;
 
 interface SessionStats { lines: number; clean: number; correct: number; wrong: number }
 const EMPTY_SESSION: SessionStats = { lines: 0, clean: 0, correct: 0, wrong: 0 };
@@ -151,6 +155,8 @@ export default function TrainerView({
   const [showEvalBar, setShowEvalBar] = useState(true);
   /** Engine best-move arrow (Stockfish PV line 1). */
   const [bestMoveOn, setBestMoveOn] = useState(false);
+  /** Numbered arrows for the top book moves (Common Moves, ≥ BOOK_ARROW_MIN_PCT%). */
+  const [bookArrowsOn, setBookArrowsOn] = useState(false);
   /** Demo intro card step: 0 = none, 1–3 = the card sequence before the demo. */
   const [introStep, setIntroStep] = useState(0);
 
@@ -321,6 +327,8 @@ export default function TrainerView({
   }, [lineAt, userColor, finishLine, commit, promptUser, later]);
 
   // Demo mode: the line plays itself — both sides, animated, for watching.
+  // Coaching: before every ply the piece glows and an arrow marks the move to
+  // play (COACH_MS), so a recording reads as "this is the move" → then it moves.
   const demoLoop = useCallback(() => {
     const ln = lineAt(lineIdxRef.current);
     const run = () => {
@@ -339,14 +347,18 @@ export default function TrainerView({
         setFeedback({ text: trainerMessages.invalidMove, sub: expected.san, tone: 'bad' });
         return;
       }
+      setPieceHint(mv.from);
+      setHintArrow({ from: mv.from, to: mv.to, color: REVEAL_COLOR, width: 2.6 });
       later(() => {
         if (doneRef.current) return;
         const piece = stateRef.current.board[mv.from.row][mv.from.col];
         if (piece) setAnimPiece({ piece, from: mv.from, to: mv.to });
         const next = executeMove(stateRef.current, mv.from, mv.to, mv.promotionPiece);
+        setPieceHint(null);
+        setHintArrow(null);
         commit(next, mv, expected.san);
         run();
-      }, OPPONENT_DELAY);
+      }, COACH_MS);
     };
     run();
   }, [lineAt, finishLine, commit, later]);
@@ -656,7 +668,7 @@ export default function TrainerView({
   // ends — but the demo has no answers to hide, so it stays available there.
   const bookHidden = mode !== 'learn' && mode !== 'play' && !done;
   const { rows: bookRows, loading: bookLoading, source: bookSource } = useOpeningExplorer(
-    bookFen, settings.bookSpeeds, settings.bookRatings, showBook && !bookHidden,
+    bookFen, settings.bookSpeeds, settings.bookRatings, (showBook && !bookHidden) || bookArrowsOn,
   );
   const validMoves = canInteract && selected ? legalTargets(gameState, selected) : [];
 
@@ -682,6 +694,12 @@ export default function TrainerView({
     const to = algebraicToPos(uci.slice(2, 4));
     return from && to ? { from, to, color: ARROW.engine, width: 2.8 } : null;
   }, [bestMoveOn, viewIdx, bestLine]);
+
+  // Common-move arrows: top book moves (≥ BOOK_ARROW_MIN_PCT%) as numbered arrows.
+  const bookArrowList = useMemo(() => {
+    if (!bookArrowsOn || viewIdx !== null) return [];
+    return computeTopArrows(shown.state, bookRows, BOOK_ARROW_MIN_PCT);
+  }, [bookArrowsOn, viewIdx, shown, bookRows]);
 
   const sqStyle = (p: Position) => ({ left: `${p.col * 12.5}%`, top: `${p.row * 12.5}%` });
   const wrongFlash = wrongSquare ? <div className="wrong-flash" style={sqStyle(wrongSquare)} /> : null;
@@ -770,7 +788,7 @@ export default function TrainerView({
             canDrag={pos => canInteract && boardState.board[pos.row][pos.col]?.color === userColor}
             onResize={n => setSetting('boardMax', n)}
             overlay={<>{spottingOverlay}{wrongFlash}{pieceGlow}{markBadge}</>}
-            arrows={[...(hintArrow && viewIdx === null ? [hintArrow] : []), ...(bestMoveArrow ? [bestMoveArrow] : [])]}
+            arrows={[...(hintArrow && viewIdx === null ? [hintArrow] : []), ...(bestMoveArrow ? [bestMoveArrow] : []), ...bookArrowList]}
             boardSize={boardSize}
             flipped={flipped}
             hidePieceAt={viewIdx === null ? (animPiece?.to ?? null) : null}
@@ -849,6 +867,7 @@ export default function TrainerView({
           <button type="button" className="tool-btn" onClick={() => setFlipOverride(f => !f)} title="Flip board (F)">⇅ Flip</button>
           <button type="button" className={`tool-btn${showEvalBar ? ' on' : ''}`} onClick={() => setShowEvalBar(v => !v)} title={trainerMessages.evalBarTitle}>⚖ Eval</button>
           <button type="button" className={`tool-btn${bestMoveOn ? ' on' : ''}`} onClick={() => setBestMoveOn(v => !v)} title={trainerMessages.bestMoveTitle}>♞ Best</button>
+          <button type="button" className={`tool-btn${bookArrowsOn ? ' on' : ''}`} onClick={() => setBookArrowsOn(v => !v)} title={trainerMessages.bookArrowsTitle}>📊 Book</button>
           <div className="tb-nav">
             <button type="button" className="tool-btn icon" title={trainerMessages.undoTitle} disabled={hist.length <= 1} onClick={undo}>⌫</button>
             <button type="button" className="tool-btn icon" title="Previous move (←)" disabled={activeIdx === 0} onClick={() => setViewIdx(v => Math.max(0, (v ?? ply) - 1))}>‹</button>
