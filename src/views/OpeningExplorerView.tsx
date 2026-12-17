@@ -16,10 +16,33 @@ interface MasterPlayer { id: string; name: string; country: string; blurb: strin
 
 interface OpeningGroup { key: string; name: string; eco: string; games: MasterGame[] }
 
+// LC-115 bridge — explorer groups link to matching opening courses.
+interface CourseEntry { id: string; name: string }
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const STOP = new Set(['defense', 'defence', 'opening', 'variation', 'game', 'system', 'attack']);
+
+// Match an explorer group name to a course: exact name, containment, then
+// distinctive-token overlap (e.g. "Najdorf Variation" → "Sicilian Najdorf").
+function findCourse(groupName: string, courses: CourseEntry[]): CourseEntry | undefined {
+  const g = norm(groupName);
+  if (!g) return undefined;
+  let hit = courses.find(c => norm(c.name) === g);
+  if (hit) return hit;
+  hit = courses.find(c => { const n = norm(c.name); return n.includes(g) || g.includes(n); });
+  if (hit) return hit;
+  const tokens = g.split(' ').filter(t => t.length > 3 && !STOP.has(t));
+  if (tokens.length) {
+    hit = courses.find(c => { const ct = norm(c.name).split(' '); return tokens.some(t => ct.includes(t)); });
+  }
+  return hit;
+}
+
 type Stage = { kind: 'openings' } | { kind: 'games'; group: OpeningGroup };
 
-export default function OpeningExplorerView() {
+export default function OpeningExplorerView({ onTrain }: { onTrain?: (courseId: string) => void }) {
   const [players, setPlayers] = useState<MasterPlayer[] | null>(null);
+  const [courses, setCourses] = useState<CourseEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [stage, setStage] = useState<Stage>({ kind: 'openings' });
 
@@ -34,6 +57,14 @@ export default function OpeningExplorerView() {
       } catch {
         if (!cancelled) setFailed(true);
       }
+      try {
+        const res = await fetch('courses/manifest.json');
+        if (res.ok) {
+          const data = await res.json();
+          const entries = (data.courses ?? []).map((c: { id: string; name: string }) => ({ id: c.id, name: c.name }));
+          if (!cancelled) setCourses(entries);
+        }
+      } catch { /* courses are optional — the bridge just stays hidden */ }
     })();
     return () => { cancelled = true; };
   }, []);
@@ -94,20 +125,32 @@ export default function OpeningExplorerView() {
           </div>
         </div>
         <div className="course-grid">
-          {groups.map(gr => (
-            <button key={gr.key} type="button" className="course-card" onClick={() => setStage({ kind: 'games', group: gr })}>
-              <div className="mini" style={{ background: 'var(--accent-soft)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30 }}>♟</div>
-              <div className="body">
-                <div className="ttl">
-                  <h3>{gr.name}</h3>
-                  {gr.eco && <span className="side-pill">{gr.eco}</span>}
+          {groups.map(gr => {
+            const course = findCourse(gr.name, courses ?? []);
+            return (
+              <button key={gr.key} type="button" className="course-card" onClick={() => setStage({ kind: 'games', group: gr })}>
+                <div className="mini" style={{ background: 'var(--accent-soft)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30 }}>♟</div>
+                <div className="body">
+                  <div className="ttl">
+                    <h3>{gr.name}</h3>
+                    {gr.eco && <span className="side-pill">{gr.eco}</span>}
+                  </div>
+                  <div className="foot">
+                    <span className="muted">{gr.games.length} {msgs.gamesWord}</span>
+                    {course && onTrain && (
+                      <button
+                        className="btn btn-sm bridge-btn"
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); onTrain(course.id); }}
+                      >
+                        {msgs.train} →
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="foot">
-                  <span className="muted">{gr.games.length} {msgs.gamesWord}</span>
-                </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </main>
     );
