@@ -386,12 +386,24 @@
           "san": "O-O",
           "from": "e1",
           "to": "g1",
-          "note": "O-O — White castles; both sides reach a symmetrical fianchetto structure."
+          "note": "O-O — White castles; the symmetrical fianchetto structure takes shape."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6",
+          "note": "...Nf6 — Black develops and clears g8 for castling."
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3"
         },
         {
           "san": "O-O",
           "from": "e8",
-          "to": "g8"
+          "to": "g8",
+          "note": "...O-O — Black castles; both sides reach the symmetrical Double Fianchetto structure."
         }
       ]
     },
