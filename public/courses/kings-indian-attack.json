@@ -1,0 +1,458 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "kings-indian-attack",
+  "name": "King's Indian Attack",
+  "author": "LaionChess",
+  "playAs": "w",
+  "description": "1.Nf3 followed by g3/Bg2/O-O/d3 — White's King's Indian Attack: one flexible system against almost any Black setup. Nine trainable lines: the Symmetrical main line, Wahls, Smyslov, Spassky, the Bf5/Yugoslav/e6 treatments, the Double Fianchetto and the Pachman System.",
+  "lines": [
+    {
+      "id": "kia-symmetrical-main",
+      "name": "Symmetrical Defense — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! The King's Indian Attack setup — White fianchettoes toward Bg2/O-O/d3, one flexible system against almost anything."
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3",
+          "note": "d3 — the KIA stamp: it supports e4 and keeps the whole setup flexible."
+        }
+      ]
+    },
+    {
+      "id": "kia-wahls",
+      "name": "Wahls Defense with d5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5",
+          "note": "...d5! The Wahls Defense — Black strikes in the centre; the classical KIA battle."
+        }
+      ]
+    },
+    {
+      "id": "kia-smyslov",
+      "name": "Smyslov Variation with b4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "b4",
+          "from": "b2",
+          "to": "b4",
+          "note": "b4! The Smyslov Variation — White grabs queenside space and keeps the KIA setup flexible."
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        }
+      ]
+    },
+    {
+      "id": "kia-spassky",
+      "name": "Spassky Variation with b5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5",
+          "note": "...b5! The Spassky Variation — Black grabs queenside space; White completes the fianchetto."
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7",
+          "note": "Bb7 — Black mirrors the hypermodern setup."
+        }
+      ]
+    },
+    {
+      "id": "kia-bf5",
+      "name": "KIA with Bf5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5",
+          "note": "...d5 — Black strikes in the centre immediately."
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Bf5",
+          "from": "c8",
+          "to": "f5",
+          "note": "...Bf5 — Black develops the bishop actively outside the pawn chain, probing White's setup."
+        }
+      ]
+    },
+    {
+      "id": "kia-yugoslav",
+      "name": "Yugoslav Variation with Bg4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Bg4",
+          "from": "c8",
+          "to": "g4",
+          "note": "...Bg4! The Yugoslav Variation — the early pin on the f3 knight; a sharp KIA resource."
+        }
+      ]
+    },
+    {
+      "id": "kia-e6-classical",
+      "name": "KIA with e6/Be7",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6",
+          "note": "...e6 — Black prepares ...Be7 and solid development."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "Be7 — Black completes development; the classical KIA battle."
+        }
+      ]
+    },
+    {
+      "id": "kia-double-fianchetto",
+      "name": "Double Fianchetto",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! White fianchettoes — the Double Fianchetto battle begins."
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1",
+          "note": "O-O — White castles; both sides reach a symmetrical fianchetto structure."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        }
+      ]
+    },
+    {
+      "id": "kia-pachman",
+      "name": "Pachman System",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! The Pachman System — Black grabs central space."
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3"
+        },
+        {
+          "san": "Ne7",
+          "from": "g8",
+          "to": "e7",
+          "note": "...Ne7 — Black reroutes the knight toward f5/g6; the Pachman setup."
+        }
+      ]
+    }
+  ]
+}
