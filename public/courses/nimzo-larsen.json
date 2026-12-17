@@ -1,0 +1,374 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "nimzo-larsen",
+  "name": "Nimzo-Larsen Attack",
+  "author": "LaionChess",
+  "playAs": "w",
+  "description": "1.b3 — White's Nimzo-Larsen Attack: the hypermodern flank centre with Bb2. Nine trainable lines across the Modern Variation (c4 break, Pachman Gambit), the Ringelbach Gambit, Spike Variation, Norfolk Gambit, Graz Attack, Indian and Symmetrical variations.",
+  "lines": [
+    {
+      "id": "nl-modern-main",
+      "name": "Modern Variation — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3! The Nimzo-Larsen Attack — White prepares Bb2 and a hypermodern flank centre."
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5 — Black grabs central space before White's fianchetto consolidates."
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3",
+          "note": "Bd3 — White completes development with the classic bishop placement; the Bb2/e3 setup controls the long diagonal."
+        }
+      ]
+    },
+    {
+      "id": "nl-modern-c4",
+      "name": "Modern Variation with c4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! White adds central pressure — the Modern Variation with an early c4 break."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        }
+      ]
+    },
+    {
+      "id": "nl-pachman-gambit",
+      "name": "Pachman Gambit with f4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! The Pachman Gambit — White offers the f-pawn for rapid development and central play."
+        },
+        {
+          "san": "exf4",
+          "from": "e5",
+          "to": "f4",
+          "note": "exf4 — Black accepts; the e-file opens."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3",
+          "note": "Nf3 — White develops with energy and pressures the centre; the gambit pawn has opened lines for the pieces."
+        }
+      ]
+    },
+    {
+      "id": "nl-ringelbach",
+      "name": "Ringelbach Gambit with e4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "f5",
+          "from": "f7",
+          "to": "f5",
+          "note": "...f5 — the Dutch Variation; Black mirrors White's flank ideas."
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4",
+          "note": "e4! The Ringelbach Gambit — White strikes the centre at once, a bold break."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6",
+          "note": "...Nf6 — Black challenges the e4 pawn."
+        }
+      ]
+    },
+    {
+      "id": "nl-spike",
+      "name": "Spike Variation with g4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "g4",
+          "from": "g2",
+          "to": "g4",
+          "note": "g4!? The Spike Variation — a wild kingside grab; White aims for a monstrous flank attack."
+        }
+      ]
+    },
+    {
+      "id": "nl-norfolk",
+      "name": "Norfolk Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3 — the Norfolk Gambit setup: White combines Nf3 with the Larsen fianchetto."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5 — Black challenges the centre."
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4",
+          "note": "e4! White strikes back in the centre — the Norfolk Gambit break."
+        }
+      ]
+    },
+    {
+      "id": "nl-graz",
+      "name": "Graz Attack with Ba3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Ba3",
+          "from": "c1",
+          "to": "a3",
+          "note": "Ba3! The Graz Attack — the bishop develops outside the pawn chain and pressures d6."
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Bb2",
+          "from": "a3",
+          "to": "b2",
+          "note": "Bb2 — White completes the fianchetto; both bishops stay active."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        }
+      ]
+    },
+    {
+      "id": "nl-indian",
+      "name": "Indian Variation with d4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4",
+          "note": "d4! White builds the classical centre behind the Bb2 battery."
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7",
+          "note": "...Bg7 — Black mirrors the hypermodern setup."
+        }
+      ]
+    },
+    {
+      "id": "nl-symmetrical",
+      "name": "Symmetrical Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6",
+          "note": "...b6 — the Symmetrical Variation; Black mirrors White's Larsen setup."
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7",
+          "note": "Bb7 — Black completes the fianchetto; a balanced hypermodern battle."
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4",
+          "note": "d4 — White claims the centre; both sides reach rich strategic positions."
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        }
+      ]
+    }
+  ]
+}
