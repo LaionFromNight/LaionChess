@@ -1010,7 +1010,7 @@ export default function App() {
         {activeView === 'learning-path' && <LearningPathView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'pgn-review' && <PgnReviewView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'masters' && <MasterGamesView />}
-        {activeView === 'explorer' && <OpeningExplorerView />}
+        {activeView === 'explorer' && <OpeningExplorerView onTrain={openTrainerCourse} />}
         {activeView === 'quiz' && <DailyQuizView />}
         {activeView === 'lessons' && <LessonsView />}
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
