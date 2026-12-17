@@ -1,0 +1,541 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "reti-opening",
+  "name": "Réti Opening",
+  "author": "LaionChess",
+  "playAs": "w",
+  "description": "1.Nf3 followed by c4/g3/b3 — White's Réti Opening: flank pressure and hypermodern centres against almost any Black setup. Nine trainable lines across the Réti Accepted/Keres, the Gurevich System, the Anglo-Slav with g3, Bled, Capablanca, London, Torre and the Stonewall.",
+  "lines": [
+    {
+      "id": "reti-gurevich-main",
+      "name": "Gurevich System — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! The Réti Opening — White combines flank pressure with flexible hypermodern ideas."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3",
+          "note": "e3 — White keeps a flexible centre and prepares quick development."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "Nc3 — White develops with energy; the Gurevich System is a rich Anglo-Slav battle."
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "Qc2",
+          "from": "d1",
+          "to": "c2",
+          "note": "Qc2! The classic Gurevich queen placement: it supports e4 and keeps every option open."
+        }
+      ]
+    },
+    {
+      "id": "reti-accepted-keres",
+      "name": "Réti Accepted — Keres Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! The Réti — White pressures d5 from the flank instead of occupying the centre."
+        },
+        {
+          "san": "dxc4",
+          "from": "d5",
+          "to": "c4",
+          "note": "dxc4 — Black accepts the flank pawn; e3 recovers it with tempo."
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Be6",
+          "from": "c8",
+          "to": "e6",
+          "note": "Be6 — the Keres Variation; Black develops the bishop actively and prepares ...c5/...Nf6."
+        }
+      ]
+    },
+    {
+      "id": "reti-gurevich-b3",
+      "name": "Gurevich System with b3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3! White fianchettoes — the Gurevich b3 setup aims the long diagonal at Black's centre."
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5 — Black grabs space and closes the centre; a sharp Anglo-Slav struggle."
+        }
+      ]
+    },
+    {
+      "id": "reti-torre",
+      "name": "Torre System",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! The Torre System — White fianchettoes inside the Réti/Anglo-Slav framework."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "Bg4",
+          "from": "c8",
+          "to": "g4",
+          "note": "...Bg4 — Black pins the knight and probes White's setup."
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2",
+          "note": "Bb2 — White completes the fianchetto; the long diagonal meets Black's ...e6 structure."
+        }
+      ]
+    },
+    {
+      "id": "reti-anglo-slav-g3",
+      "name": "Anglo-Slav with g3 and Bf5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! White fianchettoes — the Anglo-Slav with g3 is a solid Réti framework."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bf5",
+          "from": "c8",
+          "to": "f5",
+          "note": "...Bf5 — Black develops the bishop outside the pawn chain, active and early."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1",
+          "note": "O-O — White castles; the battle becomes a strategic Anglo-Slav game."
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3"
+        }
+      ]
+    },
+    {
+      "id": "reti-bled",
+      "name": "Bled Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3! The Bled Variation — White prepares Bb2 and a hypermodern centre."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2",
+          "note": "Bb2 — the fianchettoed bishop pressures the long diagonal."
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! White strikes at the centre — the Réti c4 break arrives with full support."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        }
+      ]
+    },
+    {
+      "id": "reti-capablanca",
+      "name": "Capablanca Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3 — the Capablanca Variation: White builds a flexible hypermodern centre."
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2",
+          "note": "Bb2 — the fianchettoed bishop eyes the long diagonal."
+        },
+        {
+          "san": "Bg4",
+          "from": "c8",
+          "to": "g4",
+          "note": "...Bg4 — Black pins the knight and probes White's setup."
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3",
+          "note": "e3 — White solidifies and keeps development options open."
+        }
+      ]
+    },
+    {
+      "id": "reti-london",
+      "name": "London Defensive System",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! The London Defensive System — White fianchettoes inside the Réti framework."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "Bf5",
+          "from": "c8",
+          "to": "f5",
+          "note": "...Bf5 — Black develops the bishop actively outside the pawn chain."
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2",
+          "note": "Bb2 — White completes the double pressure; a rich strategic battle."
+        }
+      ]
+    },
+    {
+      "id": "reti-stonewall",
+      "name": "Stonewall Line",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! The Réti — White pressures the centre from the flank."
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1",
+          "note": "O-O — White castles; the Stonewall-style battle begins."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2",
+          "note": "Bb2 — White completes the fianchetto; both sides reach rich strategic positions."
+        }
+      ]
+    }
+  ]
+}

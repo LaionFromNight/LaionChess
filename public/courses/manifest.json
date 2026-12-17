@@ -265,6 +265,15 @@
       "fen": "rnbqkb1r/pppppppp/5n2/8/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2",
       "tag": "New",
       "tagClass": "tag-green"
+    },
+    {
+      "id": "reti-opening",
+      "file": "reti-opening.json",
+      "name": "Réti Opening",
+      "desc": "1.Nf3 followed by c4/g3/b3 — White's flank pressure and hypermodern centres. Train the Réti Accepted/Keres, the Gurevich System, the Anglo-Slav with g3, Bled, Capablanca, London, Torre and the Stonewall.",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq c3 0 2",
+      "tag": "New",
+      "tagClass": "tag-green"
     }
   ]
 }
