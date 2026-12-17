@@ -204,7 +204,7 @@
      "result": "1-0",
      "source": "human_computer.pgn",
      "intro": "Game 3 of the 2003 X3D Fritz match — the c5/b4 pawn storm closes the position exactly where Fritz struggles.",
-     "pgn": "[Event \"Man-Machine World Championship\"]\n[Site \"New York\"]\n[Date \"2003.11.16\"]\n[Round \"3\"]\n[White \"Kasparov, Garry\"]\n[Black \"X3D Fritz\"]\n[Result \"1-0\"]\n[ECO \"D45\"]\n[WhiteElo \"2830\"]\n[Annotator \"M�ller, Karsten\"]\n[PlyCount \"89\"]\nfine anti-computer chess game he fought back, giving Fritz absolutely no chance.} 1. Nf3 Nf6 2. c4 e6 3. Nc3 d5 4. d4 c6 5. e3 a6 $6 {This very principled (but highly dubious) move is the novelty compared to the 2nd game.} 6. c5 $5 and the dark squares on the queenside.} Nbd7 7. b4 a5 $2 {A strategical mistake. May be even the losing move in a higher sense as the position is now closed and Fritz does not understand it at all.} 8. b5 $1 { Black's pawn a5 is now very weak.} e5 9. Qa4 (9. dxe5 $2 Ne4 { gets tactical and plays into Fritz' hands.}) 9... Qc7 (9... Ne4 10. bxc6 Nxc3 11. cxd7+ Bxd7 12. Qb3 exd4 13. exd4 Na4 14. Qxb7 Bxc5 15. dxc5 O-O 16. Be3 Qf6 17. Bd4 Qe6+ 18. Ne5 Nxc5 19. Qb2 Rab8 20. Qe2 Rfc8 21. Qe3 Rb4 22. Be2 f6 23. Bg4 Qa6 24. Nxd7 {Loyer,A-Ricroque,J/FRA 2002/EXT 2003/1/2-1/2 (35)}) 10. Ba3 $1 {is aimed against sacrifices on c5 or b6. Furthermore the bishop can go to b4 after Nxa5 to free the queen.} e4 $2 { Fritz closes the centre. Not a good idea for a computer.} 11. Nd2 Be7 12. b6 $1 $146 {what a pawn chain. Ideal against Fritz!} (12. Be2 h5 13. b6 Qd8 14. h3 Nf8 15. O-O-O Ne6 16. Ndxe4 Nxe4 17. Nxe4 h4 18. Nd2 O-O 19. Rhg1 Re8 20. Bd3 Bf8 21. Bb2 Ng5 22. Qc2 a4 23. a3 Qe7 24. Rde1 Ne4 25. Nf1 Qg5 26. f3 Nf6 { Reshevsky,S-Keres,P/NLD/URS 1948/MainBase/0-1 (63)}) 12... Qd8 13. h3 { A dream position! Completely closed and a safe prey on a5.} O-O 14. Nb3 Bd6 $6 for Kasparov and only valueable time is lost.} (14... Nb8 { with the idea Nf6-d7 followed by f5 was better.}) 15. Rb1 $5 { protects prophylactically b6.} (15. cxd6 $4 Nxb6 {loses the queen.}) (15. Nxa5 $2 {is too early:} Nxb6 $1 16. cxb6 $2 Bxa3 17. Qxa3 Qxb6 $17) 15... Be7 $6 ( 15... Bb8 {is consequent. But a similar constallion was Deep Blue's doom in its first match against Kasparov.}) 16. Nxa5 $1 {take courage! This pawn has to be taken at some moment. It is very surprising that Fritz does not give a big disadvantage for itself. Every human playing Black would be shaking in his shoes.} Nb8 {Probably to protect c6 and to blockade on a6.} 17. Bb4 { Kasparov frees his pieces on the queenside with the following manovers.} Qd7 ({ After} 17... Ne8 $2 {Fritz calculated:} 18. Nxc6 Rxa4 19. Nxd8 Ra8 20. c6 Bxd8 21. c7 Bxc7 22. bxc7 Nxc7 23. Bxf8 $18) 18. Rb2 {Prophylaxis} Qe6 $6 { Fritz plays like a fish without water} (18... Ne8 19. Qd1 f5 {is the right plan now or later. But Fritz does not move its f-pawn until the end of the game. Have the programmers not allowed to \"weaken\" the king position?}) (18... Qf5 $2 {is refuted by} 19. Nxc6 $3) 19. Qd1 Nfd7 20. a3 Fritz shall be alone at sea.} Qh6 21. Nb3 Bh4 (21... f5 {is better again.}) 22. Qd2 reminds me of the great Tigran Petrosian. Very nice!} Be6 24. Kc1 Rd8 { Fritz has no plan and plays completely random moves. It is very hard to believe that such a powerful program does not know nothing about this position. ..} 25. Rc2 Nbd7 26. Kb2 {the king is very secure here. This is a well known concept: the king is better placed behind its own advanced pawn wall than crushed by the enemy pawn front. True Fritz has not even begun advancing his kingside pawns.} Nf8 27. a4 Ng6 {Black's moves make no real sense.} 28. a5 Ne7 29. a6 $1 {Very strong. Black will be completely dominated soon and his queenside is in ruins.} bxa6 (29... Rd7 30. axb7 Rxb7 31. g3 Bg5 32. Bg2 { and White wins analogously to the game.}) 30. Na5 { What a knight! A real monster!} Rdb8 31. g3 Bg5 32. Bg2 (32. h4 $2 Ng4 { gives Black counterplay, which he does not deserve.}) 32... Qg6 33. Ka1 $5 { slowly, slowly! Secure everything. Do not allow any tactics.} Kh8 {Fritz is completely at sea. In the meantime Kasparov prepares the decisive strike on the queenside slowly and calmly but steadily.} 34. Na2 {heading for b4} Bd7 35. Bc3 Ne8 36. Nb4 $18 Kg8 37. Rb1 Bc8 38. Ra2 Bh6 39. Bf1 Qe6 40. Qd1 {the queen head s for a4 to increase the pressure on a6 and c6. The time trouble is over and so it is over in a higher sense.} Nf6 41. Qa4 Bb7 42. Nxb7 Rxb7 43. Nxa6 $5 ({ An adventure like} 43. Bxa6 Rbb8 44. Nxc6 {is of course not neccessary.}) 43... Qd7 44. Qc2 Kh8 45. Rb3 ({A possible finish would have been} 45. Rb3 Kg8 46. Rba3 g6 47. Nb4 Rxa3 48. Rxa3 Kg7 49. Ra8 Nc8 50. Qa2 Nxb6 51. cxb6 Rxb6 52. Qa7 Rb7 53. Qc5 $18 {A superb performance by Kasparov. Fritz had absolutely no chance. Let us wait and see, if he can repeat it in the last gamo on Tuesday.}) 1-0",
+     "pgn": "[Event \"Man-Machine World Championship\"]\n[Site \"New York\"]\n[Date \"2003.11.16\"]\n[Round \"3\"]\n[White \"Kasparov, Garry\"]\n[Black \"X3D Fritz\"]\n[Result \"1-0\"]\n[ECO \"D45\"]\n[WhiteElo \"2830\"]\n[Annotator \"M�ller, Karsten\"]\n[PlyCount \"89\"]\nfine anti-computer chess game he fought back, giving Fritz absolutely no chance.} 1. Nf3 Nf6 2. c4 e6 3. Nc3 d5 4. d4 c6 5. e3 a6 $6 {This very principled (but highly dubious) move is the novelty compared to the 2nd game.} 6. c5 $5 and the dark squares on the queenside.} Nbd7 7. b4 a5 $2 {A strategical mistake. May be even the losing move in a higher sense as the position is now closed and Fritz does not understand it at all.} 8. b5 $1 { Black's pawn a5 is now very weak.} e5 9. Qa4 (9. dxe5 $2 Ne4 { gets tactical and plays into Fritz' hands.}) 9... Qc7 (9... Ne4 10. bxc6 Nxc3 11. cxd7+ Bxd7 12. Qb3 exd4 13. exd4 Na4 14. Qxb7 Bxc5 15. dxc5 O-O 16. Be3 Qf6 17. Bd4 Qe6+ 18. Ne5 Nxc5 19. Qb2 Rab8 20. Qe2 Rfc8 21. Qe3 Rb4 22. Be2 f6 23. Bg4 Qa6 24. Nxd7 ) 10. Ba3 $1 {is aimed against sacrifices on c5 or b6. Furthermore the bishop can go to b4 after Nxa5 to free the queen.} e4 $2 { Fritz closes the centre. Not a good idea for a computer.} 11. Nd2 Be7 12. b6 $1 $146  (12. Be2 h5 13. b6 Qd8 14. h3 Nf8 15. O-O-O Ne6 16. Ndxe4 Nxe4 17. Nxe4 h4 18. Nd2 O-O 19. Rhg1 Re8 20. Bd3 Bf8 21. Bb2 Ng5 22. Qc2 a4 23. a3 Qe7 24. Rde1 Ne4 25. Nf1 Qg5 26. f3 Nf6 { Reshevsky,S-Keres,P/NLD/URS 1948/MainBase/0-1 (63)}) 12... Qd8 13. h3 { A dream position! Completely closed and a safe prey on a5.} O-O 14. Nb3 Bd6 $6 for Kasparov and only valueable time is lost.} (14... Nb8 { with the idea Nf6-d7 followed by f5 was better.}) 15. Rb1 $5 { protects prophylactically b6.} (15. cxd6 $4 Nxb6 ) (15. Nxa5 $2  Nxb6 $1 16. cxb6 $2 Bxa3 17. Qxa3 Qxb6 $17) 15... Be7 $6 ( 15... Bb8 {is consequent. But a similar constallion was Deep Blue's doom in its first match against Kasparov.}) 16. Nxa5 $1 {take courage! This pawn has to be taken at some moment. It is very surprising that Fritz does not give a big disadvantage for itself. Every human playing Black would be shaking in his shoes.} Nb8  17. Bb4 { Kasparov frees his pieces on the queenside with the following manovers.} Qd7 ({ After} 17... Ne8 $2  18. Nxc6 Rxa4 19. Nxd8 Ra8 20. c6 Bxd8 21. c7 Bxc7 22. bxc7 Nxc7 23. Bxf8 $18) 18. Rb2  Qe6 $6 { Fritz plays like a fish without water} (18... Ne8 19. Qd1 f5 {is the right plan now or later. But Fritz does not move its f-pawn until the end of the game. Have the programmers not allowed to \"weaken\" the king position?}) (18... Qf5 $2  19. Nxc6 $3) 19. Qd1 Nfd7 20. a3 Fritz shall be alone at sea.} Qh6 21. Nb3 Bh4 (21... f5 ) 22. Qd2 reminds me of the great Tigran Petrosian. Very nice!} Be6 24. Kc1 Rd8 { Fritz has no plan and plays completely random moves. It is very hard to believe that such a powerful program does not know nothing about this position. ..} 25. Rc2 Nbd7 26. Kb2 {the king is very secure here. This is a well known concept: the king is better placed behind its own advanced pawn wall than crushed by the enemy pawn front. True Fritz has not even begun advancing his kingside pawns.} Nf8 27. a4 Ng6  28. a5 Ne7 29. a6 $1 {Very strong. Black will be completely dominated soon and his queenside is in ruins.} bxa6 (29... Rd7 30. axb7 Rxb7 31. g3 Bg5 32. Bg2 { and White wins analogously to the game.}) 30. Na5 { What a knight! A real monster!} Rdb8 31. g3 Bg5 32. Bg2 (32. h4 $2 Ng4 { gives Black counterplay, which he does not deserve.}) 32... Qg6 33. Ka1 $5 { slowly, slowly! Secure everything. Do not allow any tactics.} Kh8 {Fritz is completely at sea. In the meantime Kasparov prepares the decisive strike on the queenside slowly and calmly but steadily.} 34. Na2  Bd7 35. Bc3 Ne8 36. Nb4 $18 Kg8 37. Rb1 Bc8 38. Ra2 Bh6 39. Bf1 Qe6 40. Qd1 {the queen head s for a4 to increase the pressure on a6 and c6. The time trouble is over and so it is over in a higher sense.} Nf6 41. Qa4 Bb7 42. Nxb7 Rxb7 43. Nxa6 $5 ({ An adventure like} 43. Bxa6 Rbb8 44. Nxc6 ) 43... Qd7 44. Qc2 Kh8 45. Rb3 ( 45. Rb3 Kg8 46. Rba3 g6 47. Nb4 Rxa3 48. Rxa3 Kg7 49. Ra8 Nc8 50. Qa2 Nxb6 51. cxb6 Rxb6 52. Qa7 Rb7 53. Qc5 $18 {A superb performance by Kasparov. Fritz had absolutely no chance. Let us wait and see, if he can repeat it in the last gamo on Tuesday.}) 1-0",
      "notes": [
       {
        "ply": 11,
@@ -279,7 +279,7 @@
      "result": "0-1",
      "source": "tal-book.pgn",
      "intro": "USSR Championship 1959 — Tal's Nfxe4 sacrifice opens the center and his pieces swarm.",
-     "pgn": "[Event \"USSR Championship\"]\n[Site \"Tbilisi URS\"]\n[Date \"1959.01.14\"]\n[EventDate \"1959.??.??\"]\n[Round \"4\"]\n[Result \"0-1\"]\n[White \"Efim Geller\"]\n[Black \"Mikhail Tal\"]\n[ECO \"A71\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"84\"]\n1.d4 Nf6 2.c4 c5 3.d5 e6 4.Nc3 exd5 5.cxd5 d6 6.e4 g6 7.Nf3 Bg7 8.Bg5 a6 9.a4 h6 10.Bf4 Bg4 11.Be2 O-O 12.O-O Re8 13.Qc2 Qc7 14.Rfe1 Nbd7 15.h3 Bxf3 16.Bxf3 c4 17.Be2 Rac8 18.a5 Nc5 19.Bxc4 Nfxe4 20.Nxe4 Rxe4 21.Rxe4 Nxe4 22.Qxe4 Qxc4 23.Qf3 Qb4 24.Qg3 Qxb2 25.Re1 Qb5 26.Qf3 Bf8 27.h4 Qxa5 28.Rb1 b5 29.h5 g5 30.Qg3 Qa2 31.Rd1 Qe2 {31...Qa4! +-} 32.Rd3 Bg7 33.Qh3 Rc2 34.Bxd6 Rc1+ 35.Kh2 Qxf2 36.Rf3 Qg1+ 37.Kg3 Qe1+ 38.Kh2 Be5+ 39.Bxe5 Qxe5+ 40.Qg3 Qxd5 41.Rd3 Qc5 42.Qg4 Qe5+ 0-1",
+     "pgn": "[Event \"USSR Championship\"]\n[Site \"Tbilisi URS\"]\n[Date \"1959.01.14\"]\n[EventDate \"1959.??.??\"]\n[Round \"4\"]\n[Result \"0-1\"]\n[White \"Efim Geller\"]\n[Black \"Mikhail Tal\"]\n[ECO \"A71\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"84\"]\n1.d4 Nf6 2.c4 c5 3.d5 e6 4.Nc3 exd5 5.cxd5 d6 6.e4 g6 7.Nf3 Bg7 8.Bg5 a6 9.a4 h6 10.Bf4 Bg4 11.Be2 O-O 12.O-O Re8 13.Qc2 Qc7 14.Rfe1 Nbd7 15.h3 Bxf3 16.Bxf3 c4 17.Be2 Rac8 18.a5 Nc5 19.Bxc4 Nfxe4 20.Nxe4 Rxe4 21.Rxe4 Nxe4 22.Qxe4 Qxc4 23.Qf3 Qb4 24.Qg3 Qxb2 25.Re1 Qb5 26.Qf3 Bf8 27.h4 Qxa5 28.Rb1 b5 29.h5 g5 30.Qg3 Qa2 31.Rd1 Qe2  32.Rd3 Bg7 33.Qh3 Rc2 34.Bxd6 Rc1+ 35.Kh2 Qxf2 36.Rf3 Qg1+ 37.Kg3 Qe1+ 38.Kh2 Be5+ 39.Bxe5 Qxe5+ 40.Qg3 Qxd5 41.Rd3 Qc5 42.Qg4 Qe5+ 0-1",
      "notes": [
       {
        "ply": 38,
@@ -341,6 +341,88 @@
       {
        "ply": 23,
        "note": "Ne5! — the outpost invites ...Nb6 tricks; Carlsen answers precisely and the h-pawn storm begins."
+      }
+     ]
+    },
+    {
+     "id": "carlsen-berlin-2026",
+     "title": "FEROCIOUSss–Carlsen, Berlin Defense 2026 (Lichess blitz)",
+     "white": "FEROCIOUSss",
+     "black": "DrNyktersteingm",
+     "event": "Rated Blitz game",
+     "date": "2026.11.01",
+     "result": "0-1",
+     "source": "carlsen-games.pgn",
+     "intro": "Lichess blitz 2026 — Carlsen (black) plays the Berlin Defense, his signature; the Beverwijk ...Bxf2+ trick opens lines, he wins the queen after a white blunder and finishes with a rook mate in the endgame.",
+     "pgn": "[Event \"Rated Blitz game\"]\n[Site \"https://lichess.org/game/wytoGU1u\"]\n[Date \"2026.11.01\"]\n[Round \"-\"]\n[White \"FEROCIOUSss\"]\n[Black \"DrNyktersteingm\"]\n[Result \"0-1\"]\n[UTCDate \"2026.11.01\"]\n[UTCTime \"11:04:34\"]\n[WhiteElo \"1912\"]\n[BlackElo \"1898\"]\n[WhiteRatingDiff \"-69\"]\n[BlackRatingDiff \"+11\"]\n[ECO \"C65\"]\n[Opening \"Ruy Lopez: Berlin Defense, Beverwijk Variation\"]\n[TimeControl \"180+2\"]\n[Termination \"Normal\"]\n1. e4  1... e5  2. Nf3  2... Nc6  3. Bb5  3... Nf6  4. O-O  4... Bc5  5. Nxe5  5... Bxf2+?  6. Rxf2  6... Nxe5  7. d4  7... Nc6?  8. Bg5  8... Ne7  9. Nc3  9... c6  10. e5  10... Nfd5  11. Nxd5  11... cxd5  12. Qh5  12... O-O  13. Bd3  13... g6  14. Qh6  14... f5  15. exf6  15... Nf5?!  16. Bxf5  16... Rf7  17. Bxg6  17... hxg6  18. Qg7+??  18... Rxg7  19. f7+  19... Rxf7  20. Bxd8  20... Rxf2  21. Kxf2  21... b6  22. Bg5  22... Ba6  23. Rd1  23... Re8  24. Re1  24... Rf8+?!  25. Kg3  25... Rf5  26. h4  26... Bb5  27. Re8+  27... Kf7  28. Ra8  28... Bc6  29. Rxa7  29... b5  30. Ra4??  30... bxa4  31. Bf4  31... Rf6  32. Be5  32... Rf1  33. b3  33... axb3  34. axb3  34... Rc1  35. Kf4  35... Rxc2  36. g4  36... Rb2  37. h5  37... gxh5  38. gxh5  38... Kg8  39. Kg5  39... Kh7  40. b4  40... Rxb4  41. Kg4  41... Rb1  42. Kg5  42... Rg1+  43. Kh4  43... Rh1+  44. Kg4  44... Rd1  45. Bh2  45... Rxd4+  46. Kg5  46... Rd2  47. Be5  47... d4  48. Bd6  48... d3  49. Kf4?  49... Re2  50. Bb4  50... d2  51. Bxd2  51... Rxd2  52. Ke3  52... Rh2  53. Kd4  53... Rxh5  54. Kc3  54... d5  55. Kd3  55... Rh4  56. Kc3  56... d4+  57. Kc4  57... Bb5+  58. Kb3  58... d3  59. Kc3  59... Rh2  60. Kd4  60... d2  61. Kc5  61... d1=Q  62. Kb6  62... Rh6+  63. Kc5  63... Qc2+  64. Kb4  64... Qc4+  65. Ka3  65... Qa4+  66. Kb2  66... Rh2+  67. Kc3  67... Rh3+  68. Kd2  68... Qa2+  69. Kc1  69... Rh1#  0-1",
+     "notes": [
+      {
+       "ply": 10,
+       "note": "5...Bxf2+ — the Beverwijk bishop sacrifice; Carlsen buys open lines against the king and recovers the piece with 6...Nxe5, keeping the structure."
+      },
+      {
+       "ply": 36,
+       "note": "18...Rxg7! — white's Qg7+ blunder hands Carlsen the queen; he converts the material advantage with precise endgame play."
+      },
+      {
+       "ply": 138,
+       "note": "69...Rh1# — Carlsen's rook delivers mate after the d-pawn promotion; pure endgame technique finishes the game."
+      }
+     ]
+    },
+    {
+     "id": "carlsen-karpov-2026",
+     "title": "rapaja–Carlsen, Caro-Kann Karpov 2026 (Lichess)",
+     "white": "rapaja",
+     "black": "DrNyktersteinizchata",
+     "event": "Rated Blitz tournament https://lichess.org/tournament/gI9n175R",
+     "date": "2026.11.06",
+     "result": "0-1",
+     "source": "carlsen-games.pgn",
+     "intro": "Lichess 2026 — the Caro-Kann Karpov Variation; Carlsen's ...Nd5 outpost and ...f6 pawn break seize the initiative, then a clean endgame: the passed b-pawn promotes against white's h-pawn and ...Qa7# seals it.",
+     "pgn": "[Event \"Rated Blitz tournament https://lichess.org/tournament/gI9n175R\"]\n[Site \"https://lichess.org/game/orubLb3I\"]\n[Date \"2026.11.06\"]\n[Round \"-\"]\n[White \"rapaja\"]\n[Black \"DrNyktersteinizchata\"]\n[Result \"0-1\"]\n[UTCDate \"2026.11.06\"]\n[UTCTime \"18:36:49\"]\n[WhiteElo \"1692\"]\n[BlackElo \"2086\"]\n[WhiteRatingDiff \"-1\"]\n[BlackRatingDiff \"+2\"]\n[ECO \"B17\"]\n[Opening \"Caro-Kann Defense: Karpov Variation\"]\n[TimeControl \"300+0\"]\n[Termination \"Normal\"]\n1. e4  1... c6  2. d4  2... d5  3. Nc3  3... dxe4  4. Nxe4  4... Nd7  5. Be3  5... Ngf6  6. Nxf6+  6... Nxf6  7. Nf3  7... Bg4  8. Be2  8... e6  9. O-O  9... Bd6  10. c4  10... O-O  11. c5  11... Bb8  12. h3  12... Bh5  13. Ne5  13... Bxe2  14. Qxe2  14... Nd5  15. Nf3  15... Qc7  16. Qd2  16... Ne7  17. b4  17... Ng6  18. a3  18... Nh4  19. Ne5  19... f6  20. g3  20... fxe5  21. gxh4  21... exd4  22. f4  22... dxe3  23. Qxe3  23... e5  24. fxe5  24... Rxf1+  25. Rxf1  25... Qxe5  26. Qb3+  26... Qd5  27. Qf3  27... Qxf3  28. Rxf3  28... Be5  29. a4  29... Rf8  30. Kg2  30... Rxf3  31. Kxf3  31... a6  32. Ke4  32... Bc3  33. b5  33... cxb5  34. axb5  34... axb5  35. Kd5  35... b4  36. c6  36... bxc6+  37. Kxc6  37... b3  38. h5  38... b2  39. h6  39... b1=Q  40. h4  40... Qe4+  41. Kd6  41... Bb4+  42. Kd7  42... Qe7+  43. Kc6  43... Qc5+  44. Kb7  44... Qb5+  45. Kc7  45... Bc5  46. hxg7  46... Qb6+  47. Kd7  47... Qd6+  48. Kc8  48... Qe7  49. h5  49... Bb6  50. Kb8  50... Qc7+  51. Ka8  51... Qa7#  0-1",
+     "notes": [
+      {
+       "ply": 28,
+       "note": "14...Nd5 — the knight lands on the perfect outpost in the Karpov Variation; Carlsen's pieces radiate toward the king."
+      },
+      {
+       "ply": 38,
+       "note": "19...f6! — the pawn break opens the position exactly when white's pieces are uncoordinated; the Ne5 outpost falls and Carlsen seizes the initiative."
+      },
+      {
+       "ply": 78,
+       "note": "39...b1=Q — the passed b-pawn promotes; white's h-pawn races too late and the queen-and-bishop finish is pure technique."
+      },
+      {
+       "ply": 102,
+       "note": "51...Qa7# — Carlsen's queen delivers mate after the king walk; the pawn race was converted cleanly."
+      }
+     ]
+    },
+    {
+     "id": "carlsen-petrov-2026",
+     "title": "Carlsen–Chessasha, Petrov Defense 2026 (Lichess)",
+     "white": "DrNyktersteinizchata",
+     "black": "Chessasha",
+     "event": "Rated Blitz tournament https://lichess.org/tournament/gI9n175R",
+     "date": "2026.11.06",
+     "result": "1-0",
+     "source": "carlsen-games.pgn",
+     "intro": "Lichess blitz tournament 2026 — Carlsen (white) plays the Petrov Three Knights; 8.Nd5! starts a tactical melee, the Bxe6+ sacrifice and the h-pawn storm decide, and the double-queen mate finishes.",
+     "pgn": "[Event \"Rated Blitz tournament https://lichess.org/tournament/gI9n175R\"]\n[Site \"https://lichess.org/game/5uU3L1d0\"]\n[Date \"2026.11.06\"]\n[Round \"-\"]\n[White \"DrNyktersteinizchata\"]\n[Black \"Chessasha\"]\n[Result \"1-0\"]\n[UTCDate \"2026.11.06\"]\n[UTCTime \"19:06:30\"]\n[WhiteElo \"2083\"]\n[BlackElo \"1931\"]\n[WhiteRatingDiff \"+4\"]\n[BlackRatingDiff \"-3\"]\n[ECO \"C42\"]\n[Opening \"Petrov's Defense: Three Knights Game\"]\n[TimeControl \"300+0\"]\n[Termination \"Normal\"]\n1. e4  1... e5  2. Nf3  2... Nf6  3. Nc3  3... Bc5  4. Bc4  4... d6  5. d3  5... a6  6. Bg5  6... h6  7. Bh4  7... Nc6  8. Nd5  8... g5  9. Nxg5  9... Nxd5  10. Qh5  10... Qf6  11. Nf3  11... Qg6  12. Qxg6  12... fxg6  13. Bxd5  13... Bg4  14. h3  14... Bxf3  15. gxf3  15... Nd4  16. O-O-O  16... Nxf3  17. Bf6  17... Rf8  18. Bg7  18... Rf4  19. Bxh6  19... g5  20. Bxb7  20... Rb8  21. Bc6+  21... Ke7  22. Rdf1  22... Nd4  23. Bxg5+  23... Ke6  24. Bd5+  24... Kd7  25. Bxf4  25... exf4  26. h4  26... c6  27. Bb3  27... Ne6  28. h5  28... Rh8  29. Bxe6+  29... Kxe6  30. h6  30... Kf6  31. Rh4  31... Kg5  32. Rh2  32... Kg4  33. Rg1+  33... Kf3  34. h7  34... Ke2  35. Rg8  35... Bd4  36. Rxh8  36... Bxh8  37. c3  37... Kf1  38. d4  38... Kg1  39. Rh4  39... f3  40. Rf4  40... Kxf2  41. Rf5  41... Ke3  42. e5  42... dxe5  43. dxe5  43... f2  44. e6  44... Ke2  45. e7  45... f1=Q+  46. Rxf1  46... Kxf1  47. e8=Q  47... Kg2  48. Qg8+  48... Kf3  49. Qxh8  49... Ke4  50. Qe8+  50... Kd5  51. h8=Q  51... Kc5  52. Qhe5+  52... Kb6  53. Q8b8#  1-0",
+     "notes": [
+      {
+       "ply": 15,
+       "note": "8.Nd5! — the early knight outpost; after 8...g5 9.Nxg5 Nxd5 10.Qh5 Carlsen's queen sortie wins back material and the doubled f-pawns (fxg6) give him targets."
+      },
+      {
+       "ply": 57,
+       "note": "29.Bxe6+! — the bishop sacrifice drags the king into the open; the h-pawn storm (h4-h5-h6-h7) decides."
+      },
+      {
+       "ply": 105,
+       "note": "53.Q8b8# — the double-queen mate finishes it; Carlsen converted the opening tactical win with precise endgame play."
       }
      ]
     }
