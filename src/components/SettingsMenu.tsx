@@ -142,18 +142,44 @@ export default function SettingsMenu({
 
           {sections.includes('pieces') && (
             <div style={{ marginBottom: 14 }}>
-              <div className="menu-section" style={{ marginBottom: 6 }}>Piece Set</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              <div className="menu-section" style={{ marginBottom: 6 }}>Piece Set ({Object.keys(PIECE_SETS).length})</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 6 }}>
                 {(Object.keys(PIECE_SETS) as PieceSet[]).map((key) => {
+                  const def = PIECE_SETS[key];
                   const active = settings.pieceSet === key;
                   return (
                     <button
                       key={key}
                       type="button"
-                      className={`btn btn-sm ${active ? 'btn-primary' : ''}`}
                       onClick={() => setSetting('pieceSet', key)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        padding: '6px 8px',
+                        borderRadius: 8,
+                        border: active ? '1px solid #4caf50' : '1px solid rgba(255,255,255,0.1)',
+                        background: active ? 'rgba(76, 175, 80, 0.16)' : 'rgba(255,255,255,0.03)',
+                        color: 'inherit',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        fontSize: 12,
+                      }}
                     >
-                      {PIECE_SETS[key].label}
+                      {def.kind === 'img' ? (
+                        <img
+                          src={`${def.dir}wN.svg`}
+                          alt={def.label}
+                          style={{ width: 22, height: 22, flexShrink: 0 }}
+                        />
+                      ) : (
+                        <span style={{ width: 22, height: 22, display: 'grid', placeItems: 'center', fontSize: 17, flexShrink: 0 }}>
+                          ♘
+                        </span>
+                      )}
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {def.label}
+                      </span>
                     </button>
                   );
                 })}
