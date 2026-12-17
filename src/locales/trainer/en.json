@@ -12,5 +12,8 @@
   "reviewEnd": "End session",
   "reviewDoneTitle": "Session complete",
   "reviewDoneSummary": "{clean} of {total} lines recalled cleanly. They come back on the SRS schedule.",
-  "reviewBackHome": "Back to home"
+  "reviewBackHome": "Back to home",
+  "evalBarTitle": "Evaluation bar — who holds the advantage (Stockfish)",
+  "bestMoveTitle": "Engine best move (Stockfish PV line 1)",
+  "undoTitle": "Undo the last move (U)"
 }

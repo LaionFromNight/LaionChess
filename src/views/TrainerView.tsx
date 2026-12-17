@@ -3,6 +3,7 @@ import type { GameState, Position } from '../chess/types';
 import { createInitialState, executeMove, findKing, getLegalMoves } from '../chess/logic';
 import type { SpottingMode } from '../chess/analysis';
 import Board, { type BoardArrow } from '../components/Board';
+import EvalBar from '../components/EvalBar';
 import SpottingPanel from '../components/SpottingPanel';
 import SettingsMenu from '../components/SettingsMenu';
 import CommonMoves from '../components/CommonMoves';
@@ -10,8 +11,10 @@ import BookFilters from '../components/BookFilters';
 import AnimatedPiece, { type AnimPiece } from '../components/AnimatedPiece';
 import { useSettings } from '../settings/useSettings';
 import { buildSpottingOverlay } from '../board/spottingOverlay';
-import { resolvePly, type ResolvedMove } from '../board/topArrows';
+import { resolvePly, algebraicToPos, type ResolvedMove } from '../board/topArrows';
 import { useOpeningExplorer } from '../board/lichess';
+import { useEngine, barSearchMs } from '../board/engine';
+import { getEvaluation } from '../board/evaluation';
 import { ARROW } from '../board/arrowPalette';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { toFen } from '../chess/fen';
@@ -140,6 +143,10 @@ export default function TrainerView({
   const [resultHidden, setResultHidden] = useState(false);
   /** Auto-advance after a clean drill run (user can pause it). */
   const [autoNext, setAutoNext] = useState(true);
+  /** Evaluation bar left of the board — who holds the advantage (Stockfish). */
+  const [showEvalBar, setShowEvalBar] = useState(true);
+  /** Engine best-move arrow (Stockfish PV line 1). */
+  const [bestMoveOn, setBestMoveOn] = useState(false);
 
   const ply = hist.length - 1;
   const gameState = hist[ply].state;
@@ -426,6 +433,39 @@ export default function TrainerView({
     return true;
   }, [lineAt, playUserMove, wrongMove]);
 
+  /** ⌫ Undo — take back to the user's last decision point (pops the
+   *  opponent's replies too); the line re-prompts from that position. */
+  const undo = useCallback(() => {
+    if (hist.length <= 1) return;
+    clearTimers();
+    let next = hist.slice(0, -1);
+    while (next.length > 1 && next[next.length - 1].state.currentTurn !== userColor) {
+      next = next.slice(0, -1);
+    }
+    const last = next[next.length - 1];
+    stateRef.current = last.state;
+    plyRef.current = next.length - 1;
+    doneRef.current = false;
+    setHist(next);
+    setViewIdx(null);
+    setSelected(null);
+    setHintArrow(null);
+    setPieceHint(null);
+    setAnimPiece(null);
+    setMoveMark(null);
+    setResultHidden(false);
+    setDone(false);
+    setLineFailed(false);
+    setAutoNext(false);
+    if (last.state.currentTurn === userColor) {
+      const expected = lineAt(lineIdxRef.current).plies[next.length - 1];
+      const mv = expected ? resolvePly(last.state, expected) : null;
+      if (expected && mv) promptUser(expected, mv);
+    } else {
+      replyLoop();
+    }
+  }, [hist, clearTimers, lineAt, promptUser, replyLoop, userColor]);
+
   const canInteract = !done && !lineFailed && viewIdx === null && gameState.currentTurn === userColor;
 
   const onSquareClick = useCallback((pos: Position) => {
@@ -504,6 +544,18 @@ export default function TrainerView({
     return () => window.removeEventListener('keydown', onKey);
   }, [done, active, mode, lineIdx, nextIdx, startLine]);
 
+  // U → undo the last ply, anytime during a line.
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.isContentEditable)) return;
+      if (e.key === 'u' || e.key === 'U') { e.preventDefault(); undo(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active, undo]);
+
   const switchMode = (m: TrainerMode) => {
     if (m === 'drill') startLine(pickDrillIdx(-1, progress), 'drill');
     else startLine(lineIdx, m);
@@ -540,6 +592,29 @@ export default function TrainerView({
   );
   const validMoves = canInteract && selected ? legalTargets(gameState, selected) : [];
 
+  // ── Stockfish: eval bar (who holds the advantage) + best-move arrow ────────
+  // Quick budget; follows the reviewed position so ←/→ show the eval too.
+  const shownFen = useMemo(() => toFen(shown.state), [shown]);
+  const engineSnap = useEngine(shownFen, {
+    enabled: active && (showEvalBar || bestMoveOn),
+    multiPv: 1,
+    searchMs: barSearchMs(),
+    hashMb: settings.engineHashMb,
+  });
+  const bestLine = engineSnap.lines[0] ?? null;
+  const barPawns = bestLine ? bestLine.pawns : getEvaluation(shown.state);
+  const barMate = bestLine ? bestLine.mate : null;
+  const evalTerminal: 'white' | 'black' | 'draw' | null =
+    shown.state.isCheckmate ? (shown.state.currentTurn === 'white' ? 'black' : 'white')
+      : shown.state.isStalemate ? 'draw' : null;
+  const bestMoveArrow = useMemo((): BoardArrow | null => {
+    if (!bestMoveOn || viewIdx !== null || !bestLine || bestLine.pv.length === 0) return null;
+    const uci = bestLine.pv[0];
+    const from = algebraicToPos(uci.slice(0, 2));
+    const to = algebraicToPos(uci.slice(2, 4));
+    return from && to ? { from, to, color: ARROW.engine, width: 2.8 } : null;
+  }, [bestMoveOn, viewIdx, bestLine]);
+
   const sqStyle = (p: Position) => ({ left: `${p.col * 12.5}%`, top: `${p.row * 12.5}%` });
   const wrongFlash = wrongSquare ? <div className="wrong-flash" style={sqStyle(wrongSquare)} /> : null;
   const pieceGlow = pieceHint && viewIdx === null ? <div className="piece-hint" style={sqStyle(pieceHint)} /> : null;
@@ -549,7 +624,7 @@ export default function TrainerView({
     </div>
   ) : null;
 
-  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 150 });
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 150, reserveWidth: showEvalBar ? 40 : 0 });
 
   const learnDone = countDone(progress, 'learn', course.lines);
   const practiceDone = countDone(progress, 'practice', course.lines);
@@ -587,7 +662,7 @@ export default function TrainerView({
   return (
     <div className="board-page">
       <div className="board-main" ref={fitRef}>
-        <div className="board-head" style={{ width: boardSize }}>
+        <div className="board-head" style={{ width: boardSize + (showEvalBar ? 40 : 0) }}>
           <button type="button" className="link-btn" onClick={onBack}>← Courses</button>
           <div className="bh-title">
             <strong>{course.name}</strong>
@@ -596,7 +671,11 @@ export default function TrainerView({
           <span className={`side-pill ${userColor}`}>{userColor === 'white' ? 'You play White' : 'You play Black'}</span>
         </div>
 
-        <div className="board-stage">
+        <div className="board-row">
+          {showEvalBar && (
+            <EvalBar pawns={barPawns} mate={barMate} terminal={evalTerminal} height={boardSize} flipped={flipped} />
+          )}
+          <div className="board-stage">
           <Board
             board={boardState.board}
             selectedPos={viewIdx === null ? selected : null}
@@ -610,7 +689,7 @@ export default function TrainerView({
             canDrag={pos => canInteract && boardState.board[pos.row][pos.col]?.color === userColor}
             onResize={n => setSetting('boardMax', n)}
             overlay={<>{spottingOverlay}{wrongFlash}{pieceGlow}{markBadge}</>}
-            arrows={hintArrow && viewIdx === null ? [hintArrow] : []}
+            arrows={[...(hintArrow && viewIdx === null ? [hintArrow] : []), ...(bestMoveArrow ? [bestMoveArrow] : [])]}
             boardSize={boardSize}
             flipped={flipped}
             hidePieceAt={viewIdx === null ? (animPiece?.to ?? null) : null}
@@ -664,15 +743,19 @@ export default function TrainerView({
               Reviewing move {viewIdx}/{ply} · back to live →
             </button>
           )}
+          </div>
         </div>
 
-        <div className="board-toolbar" style={{ width: boardSize }}>
+        <div className="board-toolbar" style={{ width: boardSize + (showEvalBar ? 40 : 0) }}>
           <div className="progress-track slim"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
           <span className="tb-count">{userMovesDone}/{userMovesTotal}</span>
           {mode === 'drill' && <span className="streak-chip" title={`Best streak: ${bestStreak}`}>🔥 {streak}</span>}
           <SpottingPanel modes={spottingModes} onChange={setSpottingModes} />
           <button type="button" className="tool-btn" onClick={() => setFlipOverride(f => !f)} title="Flip board (F)">⇅ Flip</button>
+          <button type="button" className={`tool-btn${showEvalBar ? ' on' : ''}`} onClick={() => setShowEvalBar(v => !v)} title={trainerMessages.evalBarTitle}>⚖ Eval</button>
+          <button type="button" className={`tool-btn${bestMoveOn ? ' on' : ''}`} onClick={() => setBestMoveOn(v => !v)} title={trainerMessages.bestMoveTitle}>♞ Best</button>
           <div className="tb-nav">
+            <button type="button" className="tool-btn icon" title={trainerMessages.undoTitle} disabled={hist.length <= 1} onClick={undo}>⌫</button>
             <button type="button" className="tool-btn icon" title="Previous move (←)" disabled={activeIdx === 0} onClick={() => setViewIdx(v => Math.max(0, (v ?? ply) - 1))}>‹</button>
             <button type="button" className="tool-btn icon" title="Next move (→)" disabled={viewIdx === null} onClick={() => setViewIdx(v => (v === null || v + 1 >= ply ? null : v + 1))}>›</button>
           </div>
