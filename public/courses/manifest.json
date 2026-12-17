@@ -220,6 +220,15 @@
       "fen": "rnbqkbnr/ppp2ppp/3p4/4P3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
       "tag": "New",
       "tagClass": "tag-green"
+    },
+    {
+      "id": "sicilian-systems",
+      "file": "sicilian-systems.json",
+      "name": "Sicilian Defense: Systems",
+      "desc": "1.e4 c5 and Black's three sharp systems: the Rossolimo (3.Bb5), the Kan (...e6/...a6) and the Sveshnikov (...e5/...d6). Nine trainable lines.",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
+      "tag": "New",
+      "tagClass": "tag-green"
     }
   ]
 }

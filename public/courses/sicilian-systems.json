@@ -1,0 +1,702 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "sicilian-systems",
+  "name": "Sicilian Defense: Systems",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.e4 c5 and Black's three sharp systems: the Rossolimo (3.Bb5), the Kan (...e6/...a6) and the Sveshnikov (...e5/...d6). Nine trainable lines across the systems.",
+  "lines": [
+    {
+      "id": "rossi-fianchetto",
+      "name": "Rossolimo — Fianchetto Variation",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Bb5",
+          "from": "f1",
+          "to": "b5",
+          "note": "The Rossolimo! 3.Bb5 sidesteps the mainline Sicilian theory — White pressures c6 and steers into a flexible positional game."
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "c3",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5 shuts the centre and grabs space — the Fianchetto Sicilian; d5 becomes a white square to watch."
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4",
+          "note": "d4! White opens the centre at once, hitting e5 before Black consolidates — cxd4 follows and the position loosens."
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c3",
+          "to": "d4"
+        }
+      ]
+    },
+    {
+      "id": "rossi-gurgenidze",
+      "name": "Rossolimo — Gurgenidze Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Bb5",
+          "from": "f1",
+          "to": "b5"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Re1",
+          "from": "f1",
+          "to": "e1",
+          "note": "Re1 prepares d4 — White keeps the Fianchetto tension and aims to open the centre before Black finishes."
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "b4",
+          "from": "b2",
+          "to": "b4",
+          "note": "b4! Gurgenidze's queenside snap grabs space and probes c5 — an active plan against the Fianchetto."
+        }
+      ]
+    },
+    {
+      "id": "rossi-e5",
+      "name": "Rossolimo — 3.Bb5 e5, centre closed",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Bb5",
+          "from": "f1",
+          "to": "b5"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! Black shuts the centre and cramps White — the Rossolimo with a locked centre; White needs a clear plan."
+        },
+        {
+          "san": "Bxc6",
+          "from": "b5",
+          "to": "c6",
+          "note": "Bxc6 doubles Black's pawns — White trades in the centre to exploit the weak c6 structure."
+        },
+        {
+          "san": "dxc6",
+          "from": "d7",
+          "to": "c6",
+          "note": "dxc6 — Black recaptures toward the centre; the doubled c-pawns are the price of the e5 space."
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        }
+      ]
+    },
+    {
+      "id": "kan-main",
+      "name": "Kan Variation — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6",
+          "note": "The Kan Variation! ...a6 stops Bb5, prepares ...Qc7 and ...b5, and keeps Black's structure flexible."
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "Nc3 develops with energy — White eyes d5 and builds Be3/Bd3 setups."
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6",
+          "note": "Nc6 develops with tempo on the d4 knight — Black matches White's activity."
+        },
+        {
+          "san": "Be3",
+          "from": "c1",
+          "to": "e3"
+        }
+      ]
+    },
+    {
+      "id": "kan-wing-attack",
+      "name": "Kan — Wing Attack with g3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "Nc3 begins the Wing Attack — White skips the open centre and prepares a g3 fianchetto."
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! The Wing Attack fianchetto — White builds a solid hypermodern setup against Kan's ...a6/...b5."
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5",
+          "note": "b5 grabs queenside space — Black expands before White's fianchetto consolidates."
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        }
+      ]
+    },
+    {
+      "id": "kan-marozy",
+      "name": "Kan — Maróczy Bind, Bronstein",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "The Maróczy Bind! c4 cramps Black and controls d5 — White's classic anti-Sicilian space grab."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Bb4",
+          "from": "f8",
+          "to": "b4",
+          "note": "Bb4 pins and probes — Black challenges the Bind and prepares ...Nc6."
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Bc2",
+          "from": "d3",
+          "to": "c2",
+          "note": "Bc2 — the bishop retreats but stays useful; White keeps the Maróczy grip intact."
+        }
+      ]
+    },
+    {
+      "id": "sveshnikov-main",
+      "name": "Sveshnikov (Lasker-Pelikan) — main",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! The Sveshnikov break — it hits the d4 knight, gains space and defines Black's play."
+        },
+        {
+          "san": "Ndb5",
+          "from": "d4",
+          "to": "b5",
+          "note": "Ndb5! The knight reroutes to d6/c7 — White exploits the ...e5 weakening of d6."
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Bg5",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "Na3",
+          "from": "b5",
+          "to": "a3"
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5",
+          "note": "b5! Black storms the queenside and hits the a3 knight — sharp Sveshnikov maneuvering."
+        }
+      ]
+    },
+    {
+      "id": "sveshnikov-chelyabinsk",
+      "name": "Sveshnikov — Chelyabinsk",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Ndb5",
+          "from": "d4",
+          "to": "b5",
+          "note": "Ndb5 reroutes the knight toward d6/c7 — the Sveshnikov's key resource."
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Bg5",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "Na3",
+          "from": "b5",
+          "to": "a3"
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5"
+        },
+        {
+          "san": "Nd5",
+          "from": "c3",
+          "to": "d5",
+          "note": "Nd5! The knight lands on a strong outpost — the Chelyabinsk plan, eyeing c7/e7 and ready to support f4."
+        }
+      ]
+    },
+    {
+      "id": "sveshnikov-bird",
+      "name": "Sveshnikov — Bird Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! The Sveshnikov break hits the d4 knight and grabs space."
+        },
+        {
+          "san": "Ndb5",
+          "from": "d4",
+          "to": "b5"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Bg5",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "Na3",
+          "from": "b5",
+          "to": "a3"
+        },
+        {
+          "san": "Be6",
+          "from": "c8",
+          "to": "e6",
+          "note": "Be6 — the Bird Variation; Black develops the bishop actively and prepares ...d5 breaks."
+        }
+      ]
+    }
+  ]
+}
