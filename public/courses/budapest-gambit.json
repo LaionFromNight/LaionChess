@@ -1,0 +1,398 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "budapest-gambit",
+  "name": "Budapest Gambit",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.d4 Nf6 2.c4 e5 3.dxe5 — Black's Budapest Gambit: the ...e5 pawn sacrifice for active piece play. Nine trainable lines across the Main Line (Adler, Alekhine/Abonyi/Tartakower, Rubinstein) and the Fajarowicz Defense (Ne4, Steiner, Bonsdorf).",
+  "lines": [
+    {
+      "id": "budapest-main-line",
+      "name": "Main Line — Ng4",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! The Budapest Gambit — Black sacrifices the e-pawn for rapid development and active piece play."
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4",
+          "note": "...Ng4! The point of the gambit — the knight attacks e5 and pressures f2/d3."
+        }
+      ]
+    },
+    {
+      "id": "budapest-adler",
+      "name": "Main Line — Adler Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3",
+          "note": "Nf3 — White develops with energy and attacks the g4 knight; the Adler Variation keeps White's extra pawn in play."
+        }
+      ]
+    },
+    {
+      "id": "budapest-alekhine",
+      "name": "Main Line — Alekhine Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4",
+          "note": "e4! The Alekhine Variation — White grabs space and shuts the g4 knight out; a sharp, classical break."
+        }
+      ]
+    },
+    {
+      "id": "budapest-abonyi",
+      "name": "Alekhine — Abonyi Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Nxe5",
+          "from": "g4",
+          "to": "e5",
+          "note": "Nxe5 — Black grabs the pawn back; the Abonyi line keeps Black's pieces active and the game sharp."
+        }
+      ]
+    },
+    {
+      "id": "budapest-tartakower",
+      "name": "Alekhine — Tartakower Defense",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6! The Tartakower Defense — Black challenges e5 at once and opens lines for the pieces."
+        }
+      ]
+    },
+    {
+      "id": "budapest-rubinstein",
+      "name": "Main Line — Rubinstein Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ng4",
+          "from": "f6",
+          "to": "g4"
+        },
+        {
+          "san": "Bf4",
+          "from": "c1",
+          "to": "f4",
+          "note": "Bf4! The Rubinstein Variation — White develops the bishop outside the pawn chain and keeps flexible options against the gambit."
+        }
+      ]
+    },
+    {
+      "id": "budapest-fajarowicz",
+      "name": "Fajarowicz Defense — Ne4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ne4",
+          "from": "f6",
+          "to": "e4",
+          "note": "...Ne4! The Fajarowicz Defense — the knight jumps to e4 instead of g4; a sharp, less theoretical alternative."
+        }
+      ]
+    },
+    {
+      "id": "budapest-fajarowicz-steiner",
+      "name": "Fajarowicz — Steiner Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ne4",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "Qc2",
+          "from": "d1",
+          "to": "c2",
+          "note": "Qc2! The Steiner Variation — the queen pressures e4 and supports the centre; a clean anti-Fajarowicz plan."
+        }
+      ]
+    },
+    {
+      "id": "budapest-fajarowicz-bonsdorf",
+      "name": "Fajarowicz — Bonsdorf Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Ne4",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "a3",
+          "from": "a2",
+          "to": "a3",
+          "note": "a3! The Bonsdorf Variation — quiet prophylaxis that probes the e4 knight and prepares smooth development."
+        }
+      ]
+    }
+  ]
+}
