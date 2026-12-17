@@ -5,7 +5,6 @@ import {
   executeMove,
   getLegalMoves,
   findKing,
-  getPieceLabel,
 } from './chess/logic';
 import { parseFen, toFen } from './chess/fen';
 import { exportPgn, parsePgn } from './chess/pgn';
@@ -25,8 +24,7 @@ import EvalBar from './components/EvalBar';
 import CommonMoves from './components/CommonMoves';
 import BookFilters from './components/BookFilters';
 import AnimatedPiece, { type AnimPiece } from './components/AnimatedPiece';
-import { useSettings, BOARD_THEMES } from './settings/useSettings';
-import { pieceSrc, pieceCode } from './board/pieceSrc';
+import { useSettings } from './settings/useSettings';
 import { buildSpottingOverlay } from './board/spottingOverlay';
 import { getEvaluation } from './board/evaluation';
 import { computeTopArrows } from './board/topArrows';
@@ -52,7 +50,6 @@ import { dueSummary } from './courses/srs';
 import { buildReviewSession, type ReviewItem } from './courses/reviewSession';
 import trainerMessages from './locales/trainer/en.json';
 import { loadDailyRecord } from './puzzles/dailyState';
-import dailyMessages from './locales/dailyPuzzle/en.json';
 import VisionView from './views/VisionView';
 import EndgamesView, { markEndgameDone } from './views/EndgamesView';
 import SparringView, { type SparringSetup } from './views/SparringView';
@@ -64,6 +61,9 @@ import OpeningExplorerView from './views/OpeningExplorerView';
 import DailyQuizView from './views/DailyQuizView';
 import LessonsView from './views/LessonsView';
 import VideosView from './views/VideosView';
+import HomeView from './views/HomeView';
+import OpeningsView from './views/OpeningsView';
+import { type DisplayCard } from './components/CourseCard';
 import type { EndgameDef } from './data/endgames';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -162,51 +162,6 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
 }
 
 type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'videos' | 'masters' | 'explorer';
-
-function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
-  const { settings } = useSettings();
-  const theme = BOARD_THEMES[settings.boardTheme] ?? BOARD_THEMES.classic;
-  const state = parseFen(fen) ?? createInitialState();
-  const rows = flipped ? [...state.board].reverse().map(r => [...r].reverse()) : state.board;
-  return (
-    <div className="mini-board" aria-hidden="true">
-      {rows.map((row, rowIdx) => row.map((piece, colIdx) => {
-        const light = (rowIdx + colIdx) % 2 === 0;
-        const src = piece ? pieceSrc(settings.pieceSet, piece.color, piece.type) : null;
-        return (
-          <span key={`${rowIdx}-${colIdx}`} style={{ background: light ? theme.light : theme.dark }}>
-            {piece && (src
-              ? <img src={src} alt={pieceCode(piece.color, piece.type)} draggable={false} />
-              : <span className={`glyph ${piece.color}`}>{getPieceLabel(piece)}</span>
-            )}
-          </span>
-        );
-      }))}
-    </div>
-  );
-}
-
-type DisplayCard = CourseCardMeta & { playAs: 'w' | 'b'; lines: number; learned: number; practiced: number };
-
-function CourseCard({ card, onOpen }: { card: DisplayCard; onOpen: () => void }) {
-  const pct = card.lines ? Math.round((card.learned / card.lines) * 100) : 0;
-  return (
-    <button type="button" className="course-card" onClick={onOpen}>
-      <div className="mini"><MiniBoard fen={card.fen} flipped={card.playAs === 'b'} /></div>
-      <div className="body">
-        <div className="ttl">
-          <h3>{card.name}</h3>
-          <span className={`side-pill ${card.playAs === 'w' ? 'white' : 'black'}`}>{card.playAs === 'w' ? 'White' : 'Black'}</span>
-        </div>
-        <p className="desc">{card.desc}</p>
-        <div className="foot">
-          <div className="progress-track"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
-          <span className="muted">{card.learned}/{card.lines} learned</span>
-        </div>
-      </div>
-    </button>
-  );
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -841,140 +796,32 @@ export default function App() {
         <div className="page-content">
 
         {activeView === 'home' && (
-          <main className="home-view">
-            <section className="hero">
-              <span className="eyebrow">Opening repertoire trainer</span>
-              <h1>Learn your openings.<br /><span className="accent">Then play them from memory.</span></h1>
-              <p className="lead">
-                {catalog.length} courses · {totalLines} lines with coach notes. Learn each line with guided arrows,
-                recall it in Practice, and prove it in Drill against random variations.
-              </p>
-              <div className="cta-row">
-                <button className="btn btn-primary btn-lg" type="button" onClick={() => setActiveView('openings')}>Browse openings →</button>
-                <button className="btn btn-lg" type="button" onClick={() => setActiveView('analysis')}>Analysis board</button>
-              </div>
-            </section>
-
-            {due.total > 0 && (
-              <section className="due-card">
-                <div className="due-ic">↻</div>
-                <div className="due-body">
-                  <h3>{due.total} line{due.total > 1 ? 's' : ''} due for review</h3>
-                  <p className="muted">Spaced repetition: review them now and they come back after longer and longer breaks.</p>
-                  <div className="btn-row">
-                    <button className="btn btn-sm btn-primary" type="button" onClick={startReviewSession}>
-                      {trainerMessages.reviewStart}
-                    </button>
-                    {due.top.slice(0, 4).map(d => (
-                      <button key={d.course.id} className="btn btn-sm" type="button" onClick={() => openTrainerCourse(d.course.id, 'drill')}>
-                        {d.course.name} <span className="badge">{d.due}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {lastCard && (
-              <section className="continue-card">
-                <div className="mini"><MiniBoard fen={lastCard.fen} flipped={lastCard.playAs === 'b'} /></div>
-                <div className="body">
-                  <span className="eyebrow">Continue training</span>
-                  <h3>{lastCard.name}</h3>
-                  <div className="progress-track"><div className="progress-fill" style={{ width: `${lastCard.lines ? Math.round((lastCard.learned / lastCard.lines) * 100) : 0}%` }} /></div>
-                  <span className="muted">{lastCard.learned}/{lastCard.lines} lines learned · {lastCard.practiced}/{lastCard.lines} recalled</span>
-                </div>
-                <button className="btn btn-primary" type="button" onClick={() => openTrainerCourse(lastCard.id)}>Resume →</button>
-              </section>
-            )}
-
-            {/* Daily Puzzle card on Home — shows today's status after a refresh */}
-            <section className="continue-card" style={{ cursor: 'pointer' }} onClick={() => setActiveView('daily-puzzle')}>
-              <div className="mini" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>🧩</div>
-              <div className="body">
-                <span className="eyebrow">Daily Puzzle</span>
-                <h3>{dailyRecord ? dailyMessages.homeSolvedToday : "Solve today's tactical puzzle"}</h3>
-                <span className="muted">{dailyRecord ? dailyMessages.todayBadge : 'Find the best move — new puzzle every 24 hours. Rating updates automatically from Lichess.'}</span>
-              </div>
-              <button className="btn btn-primary" type="button">{dailyRecord ? 'Review →' : 'Solve →'}</button>
-            </section>
-
-            <section className="home-section">
-              <div className="section-row">
-                <h2>Openings</h2>
-                <button type="button" className="link-btn" onClick={() => setActiveView('openings')}>All {catalog.length} courses →</button>
-              </div>
-              <div className="course-grid compact">
-                {allCards.slice(0, 4).map(card => (
-                  <CourseCard key={card.id} card={card} onOpen={() => openTrainerCourse(card.id)} />
-                ))}
-              </div>
-            </section>
-
-            <section className="feature-grid">
-              <button className="feature" type="button" onClick={() => setActiveView('openings')}>
-                <div className="ic">♘</div>
-                <h3>Opening trainer</h3>
-                <p>Learn · Practice · Drill. The coach explains each move; mistakes flash, hints are one click away.</p>
-              </button>
-              <button className="feature" type="button" onClick={() => setActiveView('analysis')}>
-                <div className="ic">♟</div>
-                <h3>Analysis board</h3>
-                <p>Stockfish, opening explorer, variations, PGN/FEN import and export, and the Laion spotting overlays.</p>
-              </button>
-              <button className="feature" type="button" onClick={() => setActiveView('create')}>
-                <div className="ic">✎</div>
-                <h3>Course creator</h3>
-                <p>Build a repertoire tree on the board and export it as a trainable course JSON.</p>
-              </button>
-            </section>
-
-            <section className="shortcuts">
-              <span><kbd>←</kbd><kbd>→</kbd> step through moves</span>
-              <span><kbd>↑</kbd><kbd>↓</kbd> start / end</span>
-              <span><kbd>F</kbd> flip board</span>
-              <span><kbd>Right-click</kbd> drag to draw arrows</span>
-            </section>
-          </main>
+          <HomeView
+            catalog={catalog}
+            totalLines={totalLines}
+            due={due}
+            lastCard={lastCard}
+            dailyRecord={dailyRecord}
+            allCards={allCards}
+            onNavigate={(v) => setActiveView(v as ActiveView)}
+            openTrainerCourse={openTrainerCourse}
+            startReviewSession={startReviewSession}
+          />
         )}
 
         {activeView === 'openings' && (
-          <main className="catalog-view">
-            <div className="page-head">
-              <div>
-                <span className="eyebrow">Repertoire training</span>
-                <h1>Opening courses</h1>
-                <p className="lead">Pick a course, learn the lines move by move, then drill them until they're automatic.</p>
-              </div>
-              <div className="stat-box">
-                <strong>{learnedLines}<span>/{totalLines}</span></strong>
-                <span>lines learned</span>
-              </div>
-            </div>
-
-            <div className="catalog-bar">
-              <div className="search-wrap">
-                <span className="icon">⌕</span>
-                <input className="input" value={courseSearch} onChange={e => setCourseSearch(e.target.value)} placeholder="Search openings…" />
-              </div>
-              <div className="segmented small">
-                {([['all', 'All'], ['w', 'As White'], ['b', 'As Black']] as const).map(([key, label]) => (
-                  <button key={key} type="button" className={sideFilter === key ? 'on' : ''} onClick={() => setSideFilter(key)}>
-                    <span className="t">{label}</span>
-                  </button>
-                ))}
-              </div>
-              <button className="btn" type="button" onClick={() => setActiveView('create')}>✎ Create a course</button>
-            </div>
-
-            {coursesLoading && <div className="empty-state">Loading courses…</div>}
-            {!coursesLoading && filteredCourses.length === 0 && <div className="empty-state">No courses match your search.</div>}
-            <div className="course-grid">
-              {filteredCourses.map(card => (
-                <CourseCard key={card.id} card={card} onOpen={() => openTrainerCourse(card.id)} />
-              ))}
-            </div>
-          </main>
+          <OpeningsView
+            learnedLines={learnedLines}
+            totalLines={totalLines}
+            courseSearch={courseSearch}
+            setCourseSearch={setCourseSearch}
+            sideFilter={sideFilter}
+            setSideFilter={setSideFilter}
+            coursesLoading={coursesLoading}
+            filteredCourses={filteredCourses}
+            onNavigate={(v) => setActiveView(v as ActiveView)}
+            openTrainerCourse={openTrainerCourse}
+          />
         )}
 
         {activeView === 'vision' && (
