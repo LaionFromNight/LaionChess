@@ -1,0 +1,12 @@
+{
+  "eyebrow": "Opening explorer",
+  "heading": "Openings of the masters",
+  "lead": "Pick an opening to see the master games played with it — drawn from the LaionChess master library, with ECO codes and results.",
+  "gamesWord": "games",
+  "loading": "Loading the library…",
+  "loadFailed": "The master-game library failed to load.",
+  "noGames": "No games for this opening yet.",
+  "backToOpenings": "← Openings",
+  "other": "Other openings",
+  "gameCount": "games in this opening"
+}
