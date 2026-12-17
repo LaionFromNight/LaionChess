@@ -15,5 +15,14 @@
   "reviewBackHome": "Back to home",
   "evalBarTitle": "Evaluation bar — who holds the advantage (Stockfish)",
   "bestMoveTitle": "Engine best move (Stockfish PV line 1)",
-  "undoTitle": "Undo the last move (U)"
+  "undoTitle": "Undo the last move (U)",
+  "introNowPlaying": "Now playing",
+  "introLine": "Line",
+  "introVariant": "Variant",
+  "introWhite": "You play White",
+  "introBlack": "You play Black",
+  "introSkip": "Click or press Space to start now",
+  "demoDone": "Line watched — play it out vs Stockfish to make it stick.",
+  "demoTitle": "Line watched",
+  "watched": "watched"
 }
