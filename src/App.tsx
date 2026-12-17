@@ -204,14 +204,27 @@ export default function App() {
     fen: e.fen, you: e.you, title: e.name, goal: e.goal, lesson: e.lesson, level: 4, surviveMoves: 25,
   }, 'endgames', 'Endgames', e.id);
 
-  // Restore view from hash on initial load (one-time)
+  // Restore view from hash on initial load (one-time), and finish the Lichess
+  // OAuth round-trip (?code=…) when we come back from lichess.org. e9831ab
+  // dropped this call during the hash-routing refactor, so the login never
+  // completed — "nothing happens after logging in" (LC-124).
   useEffect(() => {
+    const viewNames = ['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz', 'lessons', 'videos', 'masters', 'explorer'];
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
-    if (['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz', 'lessons', 'masters', 'explorer'].includes(view)) {
+    if (viewNames.includes(view)) {
       setActiveView(view);
     }
+    completeLichessLogin().then(back => {
+      if (back && viewNames.includes(back)) setActiveView(back as ActiveView);
+    });
   }, []);
+
+  // Remember the current view so the Lichess OAuth round-trip lands back on it
+  // (startLichessLogin reads VIEW_KEY for its `returnTo`).
+  useEffect(() => {
+    try { sessionStorage.setItem(VIEW_KEY, activeView); } catch { /* ignore */ }
+  }, [activeView]);
 
   // ── analysis / create panel toggles ──────────────────────────────────────────
   const [showEval, setShowEval] = useState(true);
