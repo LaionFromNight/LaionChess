@@ -1,0 +1,449 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "lion-defense",
+  "name": "Lion Defense",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.e4 d6 2.d4 Nf6 3.Nc3 Nbd7 — Black's Lion Defense: the soft ...d6 centre and the ...Nbd7 support for ...e5. Nine trainable lines across Lion's Jaw, Lion's Cave (Lion Claw Gambit), Anti-Philidor, the Bayonet Attack and the main setup vs the Bd3 placement.",
+  "lines": [
+    {
+      "id": "lion-main",
+      "name": "Lion Defense — main setup",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6! The Lion Defense — Black holds the centre softly and prepares ...Nf6/...Nbd7."
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7",
+          "note": "...Nbd7 — the Lion setup: the knight supports ...e5 without blocking the c8 bishop."
+        }
+      ]
+    },
+    {
+      "id": "lion-jaw",
+      "name": "Lion's Jaw with f3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "f3",
+          "from": "f2",
+          "to": "f3",
+          "note": "f3! Lion's Jaw — a solid setup supporting e4 and preparing quick development."
+        }
+      ]
+    },
+    {
+      "id": "lion-jaw-e5",
+      "name": "Lion's Jaw — Black hits e5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "f3",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5 — Black challenges e4 at once."
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5",
+          "note": "dxe5 — White accepts the challenge and opens the position."
+        }
+      ]
+    },
+    {
+      "id": "lion-anti-philidor",
+      "name": "Anti-Philidor with f4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! Anti-Philidor — White builds the big centre and prepares a kingside storm."
+        }
+      ]
+    },
+    {
+      "id": "lion-cave",
+      "name": "Lion's Cave — ...e5 strike",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! Lion's Cave — Black strikes the centre before White consolidates."
+        }
+      ]
+    },
+    {
+      "id": "lion-claw-gambit",
+      "name": "Lion's Cave — Lion Claw Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! Lion's Cave — Black strikes the centre."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "exd4",
+          "from": "e5",
+          "to": "d4",
+          "note": "exd4 — Black trades in the centre."
+        },
+        {
+          "san": "Qxd4",
+          "from": "d1",
+          "to": "d4"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6 — Black attacks the d4 queen and opens lines."
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "d5",
+          "from": "d6",
+          "to": "d5",
+          "note": "...d5! The Lion Claw Gambit break — sharp play on both wings."
+        }
+      ]
+    },
+    {
+      "id": "lion-cave-nf3",
+      "name": "Lion's Cave — Nf3/Qxd4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "...e5! Lion's Cave — the central strike."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "exd4",
+          "from": "e5",
+          "to": "d4",
+          "note": "exd4 — Black trades in the centre."
+        },
+        {
+          "san": "Qxd4",
+          "from": "d1",
+          "to": "d4",
+          "note": "Qxd4 — White recaptures with the queen; active but exposed."
+        }
+      ]
+    },
+    {
+      "id": "lion-bayonet",
+      "name": "Bayonet Attack with g4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "g4",
+          "from": "g2",
+          "to": "g4",
+          "note": "g4!? The Bayonet Attack — a wild kingside grab; White aims for a monstrous attack."
+        }
+      ]
+    },
+    {
+      "id": "lion-main-bd3",
+      "name": "Main setup vs Bd3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3",
+          "note": "Bd3 — White develops the bishop actively; the Lion faces the classical bishop placement."
+        }
+      ]
+    }
+  ]
+}
