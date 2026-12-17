@@ -211,6 +211,15 @@
       "fen": "r2q1rk1/ppp1bppp/8/3p1b2/1nPPn3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 5 11",
       "tag": "New",
       "tagClass": "tag-green"
+    },
+    {
+      "id": "philidor-defense",
+      "file": "philidor-defense.json",
+      "name": "Philidor Defense",
+      "desc": "1.e4 e5 2.Nf3 d6: hold e5 and prepare ...Nf6 and ...Be7. Train the Exchange, Classical, Hanham, Lion, Berger, Countergambit, Morphy, Paulsen and Nimzowitsch lines.",
+      "fen": "rnbqkbnr/ppp2ppp/3p4/4P3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "tag": "New",
+      "tagClass": "tag-green"
     }
   ]
 }
