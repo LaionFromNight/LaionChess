@@ -16,6 +16,7 @@ import { buildSpottingOverlay } from '../board/spottingOverlay';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { ARROW } from '../board/arrowPalette';
 import { SPARRING_LEVELS, sparringEngine, tablebase, type TbCategory } from '../board/sparringEngine';
+import { playForMove } from '../sound/soundEngine';
 
 export type SparringGoal = 'play' | 'win' | 'promote' | 'draw';
 
@@ -154,6 +155,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
       const piece = cur.board[from.row][from.col];
       if (piece) setAnim({ piece, from, to });
       const next = executeMove(cur, from, to, uci[4] ? PROMO[uci[4]] : undefined);
+      playForMove(cur, next, from, to);
       setHist(h => [...h, { state: next, move: { from, to }, san: next.moveHistory[next.moveHistory.length - 1]?.san ?? '' }]);
     }, 250);
     return () => clearTimeout(t);
@@ -194,6 +196,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
     const promo = piece.type === 'pawn' && (to.row === 0 || to.row === 7) ? 'queen' : undefined;
     setAnim({ piece, from, to });
     const next = executeMove(cur, from, to, promo);
+    playForMove(cur, next, from, to);
     setHist(h => [...h, { state: next, move: { from, to }, san: next.moveHistory[next.moveHistory.length - 1]?.san ?? '' }]);
     setSelected(null);
     setHint(null);

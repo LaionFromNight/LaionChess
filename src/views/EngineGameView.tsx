@@ -4,7 +4,7 @@ import { createInitialState, executeMove, findKing, getLegalMoves } from '../che
 import { toFen } from '../chess/fen';
 import { detectTerminal } from '../chess/terminal';
 import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
-import { playMove, playCapture, playCheck, setSoundEnabled } from '../sound/soundEngine';
+import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
@@ -45,9 +45,6 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
 
   const cur = states[states.length - 1];
   const playing = phase === 'playing' && !result;
-
-  // Keep the sound module in sync with the settings toggle (LC-89).
-  useEffect(() => { setSoundEnabled(settings.soundEnabled); }, [settings.soundEnabled]);
 
   const finish = (r: Result) => {
     gen.current++;
@@ -123,14 +120,11 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
       if (!uci) return;
       const from = fromUci(uci.slice(0, 2));
       const to = fromUci(uci.slice(2, 4));
-      const wasCapture = !!cur.board[to.row][to.col];
       const next = executeMove(cur, from, to, uci[4] ? PROMO[uci[4]] : undefined);
       const hist = [...states, next];
       setStates(hist);
       setLastMove({ from, to });
-      if (next.isCheck) playCheck();
-      else if (wasCapture) playCapture();
-      else playMove();
+      playForMove(cur, next, from, to);
       setClock(c => applyIncrement(c, engine, tc));
       settle(hist);
     }, 250);
@@ -146,7 +140,6 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
     if (!legalFrom(from).some(t => same(t, to))) return false;
     const piece = cur.board[from.row][from.col];
     if (!piece) return false;
-    const wasCapture = !!cur.board[to.row][to.col];
     const promo = piece.type === 'pawn' && to.row === 0 ? 'queen' : undefined;
     const next = executeMove(cur, from, to, promo);
     const hist = [...states, next];
@@ -154,9 +147,7 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
     setLastMove({ from, to });
     setClock(c => applyIncrement(c, player, tc));
     setSelected(null);
-    if (next.isCheck) playCheck();
-    else if (wasCapture) playCapture();
-    else playMove();
+    playForMove(cur, next, from, to);
     settle(hist);
     return true;
   };
