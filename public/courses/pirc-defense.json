@@ -1,0 +1,532 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "pirc-defense",
+  "name": "Pirc Defense",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 — Black's hypermodern Pirc: the ...d6/...g6/Bg7 setup. Nine trainable lines across the Austrian Attack (Unzicker, Dragon Formation), the Classical Quiet System (Czech, Parma), the Byrne Variation, the 150 Attack and the Sveshnikov System.",
+  "lines": [
+    {
+      "id": "pirc-austrian-main",
+      "name": "Austrian Attack — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! The Austrian Attack — White storms the kingside and builds a huge pawn centre; the sharpest test of the Pirc."
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3",
+          "note": "...Bg7 — Black's fianchetto bishop meets the storm; ...O-O and the ...c5/...Nc6 counterplay follow."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "...O-O — Black castles before White's storm peaks; the fight is clear: White attacks, Black counterattacks."
+        }
+      ]
+    },
+    {
+      "id": "pirc-austrian-unzicker",
+      "name": "Austrian Attack — Unzicker Attack",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "e5",
+          "from": "e4",
+          "to": "e5",
+          "note": "e5! The Unzicker Attack — White gains space and closes the centre, aiming at the d6 weakness and a kingside storm."
+        }
+      ]
+    },
+    {
+      "id": "pirc-austrian-dragon",
+      "name": "Austrian Attack — Dragon Formation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5! Dragon Formation — Black challenges the centre at once instead of castling; the game turns into a Sicilian-like battle."
+        }
+      ]
+    },
+    {
+      "id": "pirc-classical-main",
+      "name": "Classical Variation — quiet system",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2",
+          "note": "Be2 — the quiet Classical system: White completes development and prepares castling."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "...O-O — Black castles; the Classical Pirc is a flexible positional battle."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1",
+          "note": "O-O — White castles too; both sides finish development and the play becomes one of plans (the ...c6, ...Nc6 and ...a5 breaks define it)."
+        }
+      ]
+    },
+    {
+      "id": "pirc-classical-czech",
+      "name": "Classical — Czech Defense",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6! The Czech Defense — Black strengthens d5 and prepares ...Nbd7/...Qc7 setups; a solid alternative to the ...Bg7 lines."
+        }
+      ]
+    },
+    {
+      "id": "pirc-classical-parma",
+      "name": "Classical — Parma Defense",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Bg4",
+          "from": "c8",
+          "to": "g4"
+        }
+      ]
+    },
+    {
+      "id": "pirc-byrne",
+      "name": "Byrne Variation with Bg5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg5",
+          "from": "c1",
+          "to": "g5",
+          "note": "Bg5! The Byrne Variation — the early pin on the f6 knight; White aims to undermine Black's kingside setup."
+        }
+      ]
+    },
+    {
+      "id": "pirc-150-attack",
+      "name": "150 Attack with Be3/Qd2",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Be3",
+          "from": "c1",
+          "to": "e3",
+          "note": "Be3 — White develops the bishop actively and prepares Qd2 with a queenside storm."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6 — Black challenges the centre and frees the ...Qc7 development."
+        },
+        {
+          "san": "Qd2",
+          "from": "d1",
+          "to": "d2",
+          "note": "Qd2! The 150 Attack — White prepares long castling and a central/kingside storm; the classic anti-Pirc plan."
+        }
+      ]
+    },
+    {
+      "id": "pirc-sveshnikov-system",
+      "name": "Sveshnikov System with g3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "g3! The Sveshnikov System — White fianchettoes slowly and keeps full flexibility; a quiet alternative to the Austrian Attack."
+        }
+      ]
+    }
+  ]
+}

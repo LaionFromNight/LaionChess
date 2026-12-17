@@ -238,6 +238,15 @@
       "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
       "tag": "New",
       "tagClass": "tag-green"
+    },
+    {
+      "id": "pirc-defense",
+      "file": "pirc-defense.json",
+      "name": "Pirc Defense",
+      "desc": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 — Black's hypermodern ...d6/...g6/Bg7 setup. Train the Austrian Attack (Unzicker, Dragon Formation), the Classical Quiet System (Czech, Parma), the Byrne Variation, the 150 Attack and the Sveshnikov System.",
+      "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+      "tag": "New",
+      "tagClass": "tag-green"
     }
   ]
 }
