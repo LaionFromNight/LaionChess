@@ -229,6 +229,15 @@
       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
       "tag": "New",
       "tagClass": "tag-green"
+    },
+    {
+      "id": "queens-indian",
+      "file": "queens-indian.json",
+      "name": "Queen's Indian Defense",
+      "desc": "1.d4 Nf6 2.c4 e6 3.Nf3 b6 — Black's hypermodern ...b6/Bb7 setup. Train the Classical Fianchetto main line, the Spassky and Averbakh systems, Kasparov/Petrosian, Miles, the Nimzowitsch Check Variation, Buerger and Capablanca.",
+      "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+      "tag": "New",
+      "tagClass": "tag-green"
     }
   ]
 }

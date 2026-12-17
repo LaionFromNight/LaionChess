@@ -1,0 +1,723 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "queens-indian",
+  "name": "Queen's Indian Defense",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.d4 Nf6 2.c4 e6 3.Nf3 b6 — Black's hypermodern Queen's Indian: the ...b6/Bb7 setup. Nine trainable lines from the Classical Fianchetto main line through the Spassky and Averbakh systems, Kasparov/Petrosian, Miles, the Nimzowitsch Check Variation, Buerger and Capablanca.",
+  "lines": [
+    {
+      "id": "qi-classical-main",
+      "name": "Classical Fianchetto — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6",
+          "note": "g3! White fianchettoes — the classical Queen's Indian setup; the c4/d4 centre is solid but Black gets a free hand on the queenside."
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "...Bb7 — Black's hallmark: the hypermodern ...b6/Bb7 setup pressures e4 and the long diagonal instead of occupying the centre with pawns."
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "...d5 — Black strikes at the centre at once, the classical break; play becomes symmetrical and flexible."
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        }
+      ]
+    },
+    {
+      "id": "qi-e3-spassky",
+      "name": "Spassky System with e3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3",
+          "note": "e3! The Spassky System — White builds a solid pawn centre and develops slowly, aiming to press Black's queenside setup."
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3",
+          "note": "Bd3 — White's classic Queen's Indian bishop placement; the c4/d4/e3 trio dominates the centre."
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5! Black challenges the centre at once — the standard counter to Spassky's solid setup."
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "exd4",
+          "from": "e3",
+          "to": "d4"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "...d5! Black opens the centre and frees the position; after cxd5 Nxd5 the game is level and dynamic."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "Nxd5",
+          "from": "f6",
+          "to": "d5"
+        }
+      ]
+    },
+    {
+      "id": "qi-e3-averbakh",
+      "name": "Averbakh System with b3/Bb2",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5 again — Black hits the centre before White consolidates."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3 + Bb2 — White's own fianchetto; the Averbakh setup aims the long diagonal at Black's b7 bishop."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "cxd4! Black trades in the centre, neutralising White's pawn centre; the recaptured knight stays active."
+        },
+        {
+          "san": "Bb2",
+          "from": "c1",
+          "to": "b2"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4"
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4"
+        }
+      ]
+    },
+    {
+      "id": "qi-kasparov",
+      "name": "Kasparov Variation with Nc3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "Nc3! The Kasparov Variation — White develops energetically and claims d5/e4; Black must answer precisely."
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7",
+          "note": "...Bb7 — Black mirrors the hypermodern setup and keeps the pressure on the long diagonal."
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "...Be7 readies castling — the f8 bishop must move first; the ...d5 or ...c5 breaks remain Black's main plans."
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        }
+      ]
+    },
+    {
+      "id": "qi-kasparov-petrosian",
+      "name": "Kasparov-Petrosian with a3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "a3",
+          "from": "a2",
+          "to": "a3",
+          "note": "a3! Petrosian's prophylaxis — it stops ...Bb4 and prepares Nc3 without allowing the pin."
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3",
+          "note": "Nc3 — White develops with energy; ...d5 is Black's immediate central break."
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5",
+          "note": "...d5! Black strikes in the centre before White consolidates; cxd5 exd5 opens the position."
+        },
+        {
+          "san": "exd5",
+          "from": "e6",
+          "to": "d5"
+        }
+      ]
+    },
+    {
+      "id": "qi-miles",
+      "name": "Miles Variation with Bf4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "Bf4",
+          "from": "c1",
+          "to": "f4",
+          "note": "Bf4! The Miles Variation — White spots Black's ...Be7 plan and develops the bishop outside the pawn chain first."
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7",
+          "note": "...Bb7 — Black matches the hypermodern setup and eyes the long diagonal."
+        },
+        {
+          "san": "e3",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "...Be7 readies castling — the f8 bishop must move before the king can castle."
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "...O-O completes Black's development; White mirrors with Be2/O-O — a flexible Queen's Indian battle where White's early Bf4 keeps Bd3 and c3 options open."
+        }
+      ]
+    },
+    {
+      "id": "qi-nimzowitsch-check",
+      "name": "Nimzowitsch — Check Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3",
+          "note": "Ba6! The Nimzowitsch Treatment — Black pressures the diagonal and prepares ...Bb4+ to disturb White's fianchetto."
+        },
+        {
+          "san": "Ba6",
+          "from": "c8",
+          "to": "a6"
+        },
+        {
+          "san": "b3",
+          "from": "b2",
+          "to": "b3",
+          "note": "b3 props up the diagonal but allows the check."
+        },
+        {
+          "san": "Bb4+",
+          "from": "f8",
+          "to": "b4",
+          "note": "...Bb4+! The Check Variation intermezzo — Black forces Bd2 and then ...Be7 restores the classical setup; White's g3/Bb2 plan loses tempo."
+        },
+        {
+          "san": "Bd2",
+          "from": "c1",
+          "to": "d2"
+        },
+        {
+          "san": "Be7",
+          "from": "b4",
+          "to": "e7"
+        }
+      ]
+    },
+    {
+      "id": "qi-buerger",
+      "name": "Buerger Variation with Ng5",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2",
+          "note": "...c5! Black challenges the fianchetto centre at once."
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5",
+          "note": "d5! White takes space and shuts the long diagonal — the Buerger plan."
+        },
+        {
+          "san": "exd5",
+          "from": "e6",
+          "to": "d5",
+          "note": "exd5 — Black recaptures toward the centre and opens the e-file."
+        },
+        {
+          "san": "Ng5",
+          "from": "f3",
+          "to": "g5",
+          "note": "Ng5! The Buerger point — the knight jumps toward f7/h7 with attacking intent."
+        }
+      ]
+    },
+    {
+      "id": "qi-capablanca",
+      "name": "Capablanca Variation with Bb4+",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "b6",
+          "from": "b7",
+          "to": "b6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "Bb7",
+          "from": "c8",
+          "to": "b7"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bb4+",
+          "from": "f8",
+          "to": "b4",
+          "note": "...Bb4+! The Capablanca Variation — Black checks and forces Nbd2, keeping the trade-or-retreat options."
+        },
+        {
+          "san": "Nbd2",
+          "from": "b1",
+          "to": "d2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "Nbd2 blocks the check and develops; ...O-O completes Black's castling."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5",
+          "note": "...d5 — Black breaks in the centre; the position opens symmetrically."
+        }
+      ]
+    }
+  ]
+}
