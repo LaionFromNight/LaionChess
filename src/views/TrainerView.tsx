@@ -20,6 +20,7 @@ import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { toFen } from '../chess/fen';
 import { detectPlan } from '../chess/structures';
 import PlanCardView from '../components/PlanCardView';
+import LineIntro from '../components/LineIntro';
 import { renderSanForMoveList } from '../chess/san';
 import type { Course, CoursePly } from '../courses/useCourses';
 import trainerMessages from '../locales/trainer/en.json';
@@ -63,6 +64,8 @@ const OPPONENT_DELAY = 480;
 const AUTO_NEXT_MS = 1800;
 /** A failed drill line comes back after this many other lines (spaced retry). */
 const RETRY_GAP = 2;
+/** Demo intro card dwell time before the next card / the demo start. */
+const INTRO_STEP_MS = 1800;
 
 interface SessionStats { lines: number; clean: number; correct: number; wrong: number }
 const EMPTY_SESSION: SessionStats = { lines: 0, clean: 0, correct: 0, wrong: 0 };
@@ -79,6 +82,7 @@ const MODES: Array<{ key: TrainerMode; label: string; icon: string; blurb: strin
   { key: 'learn', label: 'Learn', icon: '📖', blurb: 'Guided — the coach shows every move.' },
   { key: 'practice', label: 'Practice', icon: '🎯', blurb: 'Recall the chosen line without hints.' },
   { key: 'drill', label: 'Drill', icon: '🔥', blurb: 'Random lines, no hints — play it like a game.' },
+  { key: 'play', label: 'Play', icon: '▶', blurb: 'Watch the line play out — intro card, then the moves.' },
 ];
 
 function checkSquareOf(state: GameState): Position | null {
@@ -147,6 +151,8 @@ export default function TrainerView({
   const [showEvalBar, setShowEvalBar] = useState(true);
   /** Engine best-move arrow (Stockfish PV line 1). */
   const [bestMoveOn, setBestMoveOn] = useState(false);
+  /** Demo intro card step: 0 = none, 1–3 = the card sequence before the demo. */
+  const [introStep, setIntroStep] = useState(0);
 
   const ply = hist.length - 1;
   const gameState = hist[ply].state;
@@ -232,13 +238,14 @@ export default function TrainerView({
     const mk = mistakesRef.current;
     const flawless = mk === 0 && !hintUsedRef.current;
     setProgress(prev => {
-      const next: Progress = { learn: { ...prev.learn }, practice: { ...prev.practice }, drill: { ...prev.drill } };
+      const next: Progress = { learn: { ...prev.learn }, practice: { ...prev.practice }, drill: { ...prev.drill }, play: { ...prev.play } };
       // Drill only counts a line once it is played cleanly.
       if (m !== 'drill' || flawless) next[m][ln.id] = true;
       saveProgress(course.id, next);
       return next;
     });
-    setSrs(m === 'learn' ? seedLine(course.id, ln.id) : reviewLine(course.id, ln.id, flawless));
+    // Watching a demo doesn't touch the spaced-repetition schedule.
+    if (m !== 'play') setSrs(m === 'learn' ? seedLine(course.id, ln.id) : reviewLine(course.id, ln.id, flawless));
     if (onLineFinishedRef.current && !lineNotifiedRef.current) {
       lineNotifiedRef.current = true;
       onLineFinishedRef.current(flawless);
@@ -259,8 +266,8 @@ export default function TrainerView({
       }
     }
     setFeedback({
-      text: flawless
-        ? 'Flawless — the line is yours.'
+      text: m === 'play' ? trainerMessages.demoDone
+        : flawless ? 'Flawless — the line is yours.'
         : m === 'drill' ? 'Line complete. It will come back in a couple of lines for another try.' : 'Line complete. Run it again to make it stick.',
       sub: mk ? `${mk} mistake${mk > 1 ? 's' : ''}${hintUsedRef.current ? ' · hint used' : ''}` : (hintUsedRef.current ? 'Hint used' : 'No mistakes'),
       tone: flawless ? 'ok' : 'info',
@@ -313,6 +320,45 @@ export default function TrainerView({
     run();
   }, [lineAt, userColor, finishLine, commit, promptUser, later]);
 
+  // Demo mode: the line plays itself — both sides, animated, for watching.
+  const demoLoop = useCallback(() => {
+    const ln = lineAt(lineIdxRef.current);
+    const run = () => {
+      if (doneRef.current) return;
+      const i = plyRef.current;
+      const expected = ln.plies[i];
+      if (!expected) { finishLine(); return; }
+      const state = stateRef.current;
+      const mv = resolvePly(state, expected);
+      if (!mv || state.board[mv.from.row][mv.from.col]?.color !== state.currentTurn
+        || !legalTargets(state, mv.from).some(to => same(to, mv.to))) {
+        doneRef.current = true;
+        setLineFailed(true);
+        setSelected(null);
+        setHintArrow(null);
+        setFeedback({ text: trainerMessages.invalidMove, sub: expected.san, tone: 'bad' });
+        return;
+      }
+      later(() => {
+        if (doneRef.current) return;
+        const piece = stateRef.current.board[mv.from.row][mv.from.col];
+        if (piece) setAnimPiece({ piece, from: mv.from, to: mv.to });
+        const next = executeMove(stateRef.current, mv.from, mv.to, mv.promotionPiece);
+        commit(next, mv, expected.san);
+        run();
+      }, OPPONENT_DELAY);
+    };
+    run();
+  }, [lineAt, finishLine, commit, later]);
+
+  /** Intro card sequence for demo mode, then the line plays itself. */
+  const startIntroDemo = useCallback(() => {
+    setIntroStep(1);
+    later(() => setIntroStep(2), INTRO_STEP_MS);
+    later(() => setIntroStep(3), INTRO_STEP_MS * 2);
+    later(() => { setIntroStep(0); demoLoop(); }, INTRO_STEP_MS * 3);
+  }, [demoLoop, later]);
+
   const startLine = useCallback((idx: number, m: TrainerMode) => {
     clearTimers();
     doneRef.current = false;
@@ -340,9 +386,11 @@ export default function TrainerView({
     setMoveMark(null);
     setResultHidden(false);
     setAutoNext(true);
+    setIntroStep(0);
     setFeedback({ text: m === 'drill' ? 'A random line from the course — play your repertoire.' : 'Get ready…', tone: 'info' });
-    later(() => replyLoop(), 0);
-  }, [clearTimers, replyLoop, later]);
+    if (m === 'play') startIntroDemo();
+    else later(() => replyLoop(), 0);
+  }, [clearTimers, replyLoop, later, startIntroDemo]);
 
   // (re)start whenever the course changes
   useEffect(() => {
@@ -434,13 +482,16 @@ export default function TrainerView({
   }, [lineAt, playUserMove, wrongMove]);
 
   /** ⌫ Undo — take back to the user's last decision point (pops the
-   *  opponent's replies too); the line re-prompts from that position. */
+   *  opponent's replies too); the line re-prompts from that position.
+   *  In demo mode it pops one ply and the demo resumes from there. */
   const undo = useCallback(() => {
     if (hist.length <= 1) return;
     clearTimers();
     let next = hist.slice(0, -1);
-    while (next.length > 1 && next[next.length - 1].state.currentTurn !== userColor) {
-      next = next.slice(0, -1);
+    if (modeRef.current !== 'play') {
+      while (next.length > 1 && next[next.length - 1].state.currentTurn !== userColor) {
+        next = next.slice(0, -1);
+      }
     }
     const last = next[next.length - 1];
     stateRef.current = last.state;
@@ -457,18 +508,22 @@ export default function TrainerView({
     setDone(false);
     setLineFailed(false);
     setAutoNext(false);
-    if (last.state.currentTurn === userColor) {
+    if (modeRef.current === 'play') {
+      later(() => demoLoop(), 0); // the demo resumes from the rewound position
+    } else if (last.state.currentTurn === userColor) {
       const expected = lineAt(lineIdxRef.current).plies[next.length - 1];
       const mv = expected ? resolvePly(last.state, expected) : null;
       if (expected && mv) promptUser(expected, mv);
     } else {
       replyLoop();
     }
-  }, [hist, clearTimers, lineAt, promptUser, replyLoop, userColor]);
+  }, [hist, clearTimers, lineAt, promptUser, replyLoop, userColor, demoLoop, later]);
 
-  const canInteract = !done && !lineFailed && viewIdx === null && gameState.currentTurn === userColor;
+  // Demo mode is watching — no user moves on the board.
+  const canInteract = !done && !lineFailed && viewIdx === null && mode !== 'play' && gameState.currentTurn === userColor;
 
   const onSquareClick = useCallback((pos: Position) => {
+    if (introStep > 0) { clearTimers(); setIntroStep(0); demoLoop(); return; } // skip the intro cards
     if (viewIdx !== null) { setViewIdx(null); return; } // reviewing → back to live
     if (doneRef.current || stateRef.current.currentTurn !== userColor) return;
     const piece = stateRef.current.board[pos.row][pos.col];
@@ -479,7 +534,7 @@ export default function TrainerView({
       return;
     }
     if (piece && piece.color === userColor) setSelected(pos);
-  }, [viewIdx, userColor, selected, attemptMove]);
+  }, [viewIdx, userColor, selected, attemptMove, introStep, clearTimers, demoLoop]);
 
   const onDragMove = useCallback((from: Position, to: Position) => {
     if (!canInteract) return;
@@ -556,6 +611,18 @@ export default function TrainerView({
     return () => window.removeEventListener('keydown', onKey);
   }, [active, undo]);
 
+  // Space / Enter skips the demo intro cards and starts the line right away.
+  useEffect(() => {
+    if (introStep === 0 || !active) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); clearTimers(); setIntroStep(0); demoLoop(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [introStep, active, clearTimers, demoLoop]);
+
   const switchMode = (m: TrainerMode) => {
     if (m === 'drill') startLine(pickDrillIdx(-1, progress), 'drill');
     else startLine(lineIdx, m);
@@ -585,8 +652,9 @@ export default function TrainerView({
   const boardState = shown.state;
   const spottingOverlay = useMemo(() => buildSpottingOverlay(spottingModes, boardState, flipped), [spottingModes, boardState, flipped]);
   const bookFen = useMemo(() => toFen(gameState), [gameState]);
-  // Common Moves would give the drill answers away, so it's off until the line ends.
-  const bookHidden = mode !== 'learn' && !done;
+  // Common Moves would give the drill answers away, so it's off until the line
+  // ends — but the demo has no answers to hide, so it stays available there.
+  const bookHidden = mode !== 'learn' && mode !== 'play' && !done;
   const { rows: bookRows, loading: bookLoading, source: bookSource } = useOpeningExplorer(
     bookFen, settings.bookSpeeds, settings.bookRatings, showBook && !bookHidden,
   );
@@ -636,7 +704,8 @@ export default function TrainerView({
     () => dueIds(course, srs).filter(id => poolIds.has(id)).length,
     [course, srs, poolIds],
   );
-  const counts: Record<TrainerMode, number> = { learn: learnDone, practice: practiceDone, drill: drillDone };
+  const playDone = countDone(progress, 'play', course.lines);
+  const counts: Record<TrainerMode, number> = { learn: learnDone, practice: practiceDone, drill: drillDone, play: playDone };
   const modeTotal = mode === 'drill' ? poolLines.length : total;
   const perfect = mistakes === 0 && !hintUsed;
   const plan = useMemo(() => (done ? detectPlan(gameState.board, userColor) : null), [done, gameState, userColor]);
@@ -658,6 +727,18 @@ export default function TrainerView({
     return out;
   }, [hist]);
   const activeIdx = viewIdx ?? ply;
+
+  // Seed moves for the demo intro card: the line's opening moves, move-numbered.
+  const seedText = useMemo(() => {
+    const out: string[] = [];
+    const n = Math.min(6, line.plies.length);
+    for (let i = 0; i < n; i += 2) {
+      const w = line.plies[i];
+      const b = line.plies[i + 1];
+      out.push(`${Math.floor(i / 2) + 1}.${w.san}${b ? ' ' + b.san : ''}`);
+    }
+    return out.join(' ');
+  }, [line]);
 
   return (
     <div className="board-page">
@@ -697,11 +778,25 @@ export default function TrainerView({
               <AnimatedPiece anim={animPiece} boardSize={boardSize} flipped={flipped} onDone={() => setAnimPiece(null)} />
             ) : undefined}
           />
+          {introStep > 0 && viewIdx === null && (
+            <LineIntro
+              step={introStep as 1 | 2 | 3}
+              courseName={course.name}
+              sideLabel={userColor === 'white' ? trainerMessages.introWhite : trainerMessages.introBlack}
+              lineName={line.name}
+              variant={line.tag}
+              seedText={seedText}
+              nowPlaying={trainerMessages.introNowPlaying}
+              lineLabel={trainerMessages.introLine}
+              variantLabel={trainerMessages.introVariant}
+              skipHint={trainerMessages.introSkip}
+            />
+          )}
           {done && viewIdx === null && !resultHidden && (
-            <div className={`board-result fade-in-up${perfect ? ' perfect' : ''}`} role="dialog" aria-label="Line complete">
+            <div className={`board-result fade-in-up${perfect && mode !== 'play' ? ' perfect' : ''}`} role="dialog" aria-label="Line complete">
               <button type="button" className="br-close" title="Hide — look at the final position" onClick={() => setResultHidden(true)}>×</button>
-              <div className="br-icon">{perfect ? '✓' : '↻'}</div>
-              <div className="br-title">{perfect ? 'Perfect run' : 'Line complete'}</div>
+              <div className="br-icon">{mode === 'play' ? '▶' : perfect ? '✓' : '↻'}</div>
+              <div className="br-title">{mode === 'play' ? trainerMessages.demoTitle : perfect ? 'Perfect run' : 'Line complete'}</div>
               <div className="br-sub">
                 {line.name}
                 {mistakes ? ` · ${mistakes} mistake${mistakes > 1 ? 's' : ''}` : ''}
@@ -735,7 +830,7 @@ export default function TrainerView({
           )}
           {done && viewIdx === null && resultHidden && (
             <button type="button" className="review-chip" onClick={() => setResultHidden(false)}>
-              {perfect ? '✓' : '↻'} Line complete · Next / Again
+              {mode === 'play' ? '▶' : perfect ? '✓' : '↻'} {mode === 'play' ? trainerMessages.demoTitle : 'Line complete'} · Next / Again
             </button>
           )}
           {viewIdx !== null && (
@@ -819,8 +914,8 @@ export default function TrainerView({
         )}
 
         {done && (
-          <div className={`complete-banner fade-in-up${perfect ? ' perfect' : ''}`}>
-            <div className="big">{perfect ? '✓ Perfect run' : '✓ Line complete'}</div>
+          <div className={`complete-banner fade-in-up${perfect && mode !== 'play' ? ' perfect' : ''}`}>
+            <div className="big">{mode === 'play' ? `▶ ${trainerMessages.demoTitle}` : perfect ? '✓ Perfect run' : '✓ Line complete'}</div>
             <div className="small">{line.name} · {userMovesTotal} moves</div>
             <div className="row">
               <button className="btn btn-primary" type="button" onClick={() => startLine(nextIdx(), mode)}>
@@ -864,7 +959,7 @@ export default function TrainerView({
         <div className="section">
           <div className="section-head">
             <span>Lines</span>
-            <span className="muted">{counts[mode]}/{modeTotal} {mode === 'learn' ? 'learned' : mode === 'practice' ? 'recalled' : 'clean'}</span>
+            <span className="muted">{counts[mode]}/{modeTotal} {mode === 'learn' ? 'learned' : mode === 'practice' ? 'recalled' : mode === 'play' ? trainerMessages.watched : 'clean'}</span>
           </div>
           <div className="lines-list">
             {course.lines.map((l, i) => {

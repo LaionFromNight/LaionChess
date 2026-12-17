@@ -1,9 +1,11 @@
-export type TrainerMode = 'learn' | 'practice' | 'drill';
+export type TrainerMode = 'learn' | 'practice' | 'drill' | 'play';
 
 export interface Progress {
   learn: Record<string, boolean>;
   practice: Record<string, boolean>;
   drill: Record<string, boolean>;
+  /** Demo mode: lines watched to the end (the line played itself out). */
+  play: Record<string, boolean>;
 }
 
 /**
@@ -21,10 +23,10 @@ export function loadProgress(courseId: string): Progress {
     const raw = localStorage.getItem(progressKey(courseId));
     if (raw) {
       const parsed = JSON.parse(raw);
-      return { learn: parsed.learn ?? {}, practice: parsed.practice ?? {}, drill: parsed.drill ?? {} };
+      return { learn: parsed.learn ?? {}, practice: parsed.practice ?? {}, drill: parsed.drill ?? {}, play: parsed.play ?? {} };
     }
   } catch { /* ignore */ }
-  return { learn: {}, practice: {}, drill: {} };
+  return { learn: {}, practice: {}, drill: {}, play: {} };
 }
 
 export function saveProgress(courseId: string, progress: Progress): void {
