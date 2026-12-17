@@ -12,15 +12,17 @@ export type PieceSet =
   | 'classic'
   | 'merida'
   | 'alpha'
-  | 'glyph'
-  | 'neon'
-  | 'gold'
-  | 'retro'
-  | 'glass'
-  | 'obsidian'
-  | 'pastel'
-  | 'sepia'
-  | 'emerald';
+  | 'california'
+  | 'cardinal'
+  | 'maestro'
+  | 'staunty'
+  | 'tatiana'
+  | 'pixel'
+  | 'chessnut'
+  | 'celtic'
+  | 'shapes'
+  | 'xkcd'
+  | 'glyph';
 
 export type ExplorerSpeed = 'ultraBullet' | 'bullet' | 'blitz' | 'rapid' | 'classical' | 'correspondence';
 export const EXPLORER_SPEEDS: ExplorerSpeed[] = ['ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence'];
@@ -64,18 +66,20 @@ export type PieceSetDef =
 // public/pieces/LICENSES.md). Served from the app base so they work offline.
 const PIECES_DIR = `${import.meta.env.BASE_URL}pieces/`;
 export const PIECE_SETS: Record<PieceSet, PieceSetDef> = {
-  classic:  { label: 'Classic (Cburnett)', kind: 'img', dir: PIECES_DIR + 'cburnett/' },
-  merida:   { label: 'Merida',             kind: 'img', dir: PIECES_DIR + 'merida/' },
-  alpha:    { label: 'Alpha',              kind: 'img', dir: PIECES_DIR + 'alpha/' },
-  glyph:    { label: 'Glyph (Unicode)',    kind: 'glyph' },
-  neon:     { label: 'Neon Glow',          kind: 'img', dir: PIECES_DIR + 'alpha/' },
-  gold:     { label: 'Royal Gold',         kind: 'img', dir: PIECES_DIR + 'merida/' },
-  retro:    { label: '8-Bit Retro',        kind: 'img', dir: PIECES_DIR + 'alpha/' },
-  glass:    { label: 'Frosted Glass',      kind: 'img', dir: PIECES_DIR + 'cburnett/' },
-  obsidian: { label: 'Obsidian',           kind: 'img', dir: PIECES_DIR + 'merida/' },
-  pastel:   { label: 'Soft Pastel',        kind: 'img', dir: PIECES_DIR + 'cburnett/' },
-  sepia:    { label: 'Vintage Sepia',      kind: 'img', dir: PIECES_DIR + 'merida/' },
-  emerald:  { label: 'Emerald Tint',       kind: 'img', dir: PIECES_DIR + 'alpha/' },
+  classic:    { label: 'Classic (Cburnett)', kind: 'img', dir: PIECES_DIR + 'cburnett/' },
+  merida:     { label: 'Merida',             kind: 'img', dir: PIECES_DIR + 'merida/' },
+  alpha:      { label: 'Alpha',              kind: 'img', dir: PIECES_DIR + 'alpha/' },
+  california: { label: 'California',         kind: 'img', dir: PIECES_DIR + 'california/' },
+  cardinal:   { label: 'Cardinal',           kind: 'img', dir: PIECES_DIR + 'cardinal/' },
+  maestro:    { label: 'Maestro',            kind: 'img', dir: PIECES_DIR + 'maestro/' },
+  staunty:    { label: 'Staunty',            kind: 'img', dir: PIECES_DIR + 'staunty/' },
+  tatiana:    { label: 'Tatiana',            kind: 'img', dir: PIECES_DIR + 'tatiana/' },
+  pixel:      { label: 'Pixel 8-Bit',        kind: 'img', dir: PIECES_DIR + 'pixel/' },
+  chessnut:   { label: 'Chessnut',           kind: 'img', dir: PIECES_DIR + 'chessnut/' },
+  celtic:     { label: 'Celtic',             kind: 'img', dir: PIECES_DIR + 'celtic/' },
+  shapes:     { label: 'Shapes (geometric)', kind: 'img', dir: PIECES_DIR + 'shapes/' },
+  xkcd:       { label: 'Xkcd (hand-drawn)',  kind: 'img', dir: PIECES_DIR + 'xkcd/' },
+  glyph:      { label: 'Glyph (Unicode)',    kind: 'glyph' },
 };
 
 export const ACCENT_SWATCHES: Array<{ value: Accent; color: string; label: string }> = [
@@ -113,6 +117,9 @@ function load(): UiSettings {
     if (!raw) return { ...DEFAULTS };
     const parsed = { ...DEFAULTS, ...JSON.parse(raw) } as UiSettings;
     parsed.spotModes = normalizeOverlays(parsed.spotModes).slice(-MAX_OVERLAYS);
+    // A stored set removed in a later release (e.g. the old CSS-filter fakes)
+    // snaps back to the default instead of rendering an unknown key.
+    if (!PIECE_SETS[parsed.pieceSet]) parsed.pieceSet = DEFAULTS.pieceSet;
     return parsed;
   } catch {
     return { ...DEFAULTS };
