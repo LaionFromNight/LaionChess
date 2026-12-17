@@ -1,0 +1,32 @@
+{
+  "videos": [
+    {
+      "id": "basic-openings",
+      "title": "Basic Chess Openings Explained",
+      "desc": "Opening basics — how openings start and what to aim for.",
+      "youtubeId": "8IlJ3v8I4Z8",
+      "author": "GothamChess"
+    },
+    {
+      "id": "beginner-lesson",
+      "title": "EVERY Chess Beginner Should Watch This Lesson",
+      "desc": "A lesson every beginner should watch — the fundamentals of chess.",
+      "youtubeId": "00Nfr_FfHwA",
+      "author": "GothamChess"
+    },
+    {
+      "id": "carlsen-opening",
+      "title": "Magnus Carlsen EXPLAINS the BEST CHESS OPENING",
+      "desc": "Magnus Carlsen explains the best chess opening.",
+      "youtubeId": "1zw7V1o9K98",
+      "author": "Chess.com"
+    },
+    {
+      "id": "best-beginner-opening",
+      "title": "The BEST Beginner Chess Opening",
+      "desc": "The best beginner chess opening, explained step by step.",
+      "youtubeId": "TemLSMDKSMw",
+      "author": "GothamChess"
+    }
+  ]
+}
