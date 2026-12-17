@@ -97,4 +97,40 @@ export const MOTIFS: Record<string, MotifInfo> = {
     recognize: 'When under attack or a piece down, look for the move that changes the story: a zwischenzug, a deflection sacrifice, a blockade, or a forcing repetition.',
     example: 'Meeting Scholar\'s Mate with ...Qe7 (or ...Bc5) blocks the battery on f7 and defuses the trap — an active resource instead of a passive pass.',
   },
+  'smothered-mate': {
+    name: 'Smothered mate',
+    what: 'A knight mates a king boxed in by its own pieces — usually after a sacrifice drags the king to the corner.',
+    recognize: 'The enemy king sits on h8 or a8 with its own pieces covering every escape square, and an enemy knight sits one hop from the mating square.',
+    example: '…Qxg1+! Kxg1 Nf2# — the classic smothered mate: the king is smothered by its own rook and knight, and the knight delivers mate.',
+  },
+  'discovered-attack': {
+    name: 'Discovered attack',
+    what: 'A piece moves aside and unleashes the attack of the piece behind it — often with check, so the opponent cannot answer both.',
+    recognize: 'Two pieces lined up on one line, the front one free to move with tempo; the piece behind suddenly strikes a target that was masked.',
+    example: 'A knight steps aside with check and the rook behind it captures the queen — the opponent must answer the check, not the new threat.',
+  },
+  skewer: {
+    name: 'Skewer',
+    what: 'The attack runs through a valuable piece to win another behind it — the reverse pin: the front piece must move, exposing the bigger prize.',
+    recognize: 'Two valuable pieces on the same line with the front one king or equal in value; when it steps aside, the piece behind falls.',
+    example: 'A check drives the king off the file, and the attacker standing behind captures the queen — the classic royal skewer.',
+  },
+  deflection: {
+    name: 'Deflection',
+    what: 'Forcing an enemy piece — or the king — away from a duty, onto a bad square, so that another target falls.',
+    recognize: 'A piece guarding something important; a check, capture or threat drags it off that guard, and the defended target is taken right after.',
+    example: 'A forcing check pulls the defending piece off its post — the pawn or square it guarded promotes or mates unmolested.',
+  },
+  promotion: {
+    name: 'Promotion',
+    what: 'A pawn reaches the last rank and is crowned — usually a queen, sometimes a rook or knight when that is stronger.',
+    recognize: 'A passed pawn a few steps from the last rank, enemy pieces tied to stopping it, and the promotion square covered or forced.',
+    example: 'b7-b8=Q+ crowns the pawn with check; an underpromotion to a rook or knight can dodge stalemate or fork — always calculate the piece you crown.',
+  },
+  'double-check': {
+    name: 'Double check',
+    what: 'Two pieces give check at the same time — the king cannot capture either of them, so only a king move answers.',
+    recognize: 'A discovered check combined with a direct check: the piece that moves checks, and the piece behind it checks too.',
+    example: 'A bishop moves aside with check while the queen behind also checks — the king must step aside and the moving piece stays free to capture.',
+  },
 };
