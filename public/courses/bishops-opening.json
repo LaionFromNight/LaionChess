@@ -1,0 +1,570 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "bishops-opening",
+  "name": "Bishop's Opening",
+  "author": "LaionChess",
+  "playAs": "w",
+  "description": "1.e4 e5 2.Bc4 — White's Bishop's Opening: the classical bishop-first game. Nine trainable lines across the Four Pawns Gambit, Lisitsyn, Pratt, Lopez Gambit, McDonnell Double Gambit, Kitchener Folly, Krejcik, Pachman and the Lewis/Walker countergambit.",
+  "lines": [
+    {
+      "id": "bishops-four-pawns",
+      "name": "Four Pawns Gambit — main line",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "b4",
+          "from": "b2",
+          "to": "b4",
+          "note": "b4! White grabs queenside space and offers the b-pawn — the Four Pawns style storm."
+        },
+        {
+          "san": "Bxb4",
+          "from": "c5",
+          "to": "b4"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! The pawn storm continues; White opens the f-file and aims at Black's king."
+        },
+        {
+          "san": "exf4",
+          "from": "e5",
+          "to": "f4"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3",
+          "note": "Nf3 — White develops with energy and pressures the f4 pawn."
+        },
+        {
+          "san": "Be7",
+          "from": "b4",
+          "to": "e7"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bh4+",
+          "from": "e7",
+          "to": "h4"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "fxg3",
+          "from": "f4",
+          "to": "g3"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1",
+          "note": "O-O — White castles straight into the storm; the h2 pawn falls after gxh2+."
+        },
+        {
+          "san": "gxh2+",
+          "from": "g3",
+          "to": "h2"
+        },
+        {
+          "san": "Kh1",
+          "from": "g1",
+          "to": "h1"
+        }
+      ]
+    },
+    {
+      "id": "bishops-lisitsyn",
+      "name": "Lisitsyn Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "exd5",
+          "from": "e4",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c6",
+          "to": "d5"
+        },
+        {
+          "san": "Bb5+",
+          "from": "c4",
+          "to": "b5",
+          "note": "Bb5+! The Lisitsyn check — White trades bishops and probes Black's structure."
+        },
+        {
+          "san": "Bd7",
+          "from": "c8",
+          "to": "d7"
+        },
+        {
+          "san": "Bxd7+",
+          "from": "b5",
+          "to": "d7"
+        },
+        {
+          "san": "Nxd7",
+          "from": "b8",
+          "to": "d7",
+          "note": "Nxd7 — Black recaptures with the knight; the d7 square weakens."
+        },
+        {
+          "san": "dxe5",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Nxe5",
+          "from": "d7",
+          "to": "e5"
+        },
+        {
+          "san": "Ne2",
+          "from": "g1",
+          "to": "e2",
+          "note": "Ne2 — White reroutes the knight to f4/g3; a flexible post-gambit plan."
+        }
+      ]
+    },
+    {
+      "id": "bishops-pratt",
+      "name": "Pratt Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "c3",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "exd4",
+          "from": "e5",
+          "to": "d4"
+        },
+        {
+          "san": "e5",
+          "from": "e4",
+          "to": "e5",
+          "note": "e5! White gains space and attacks the f6 knight — the sharp Pratt break."
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "exf6",
+          "from": "e5",
+          "to": "f6",
+          "note": "exf6 — White removes the defender and opens the f-file."
+        },
+        {
+          "san": "dxc4",
+          "from": "d5",
+          "to": "c4"
+        },
+        {
+          "san": "Qh5",
+          "from": "d1",
+          "to": "h5",
+          "note": "Qh5! — the queen eyes f7 and the weakened kingside."
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "...O-O — Black castles; after dxc4 the game is double-edged."
+        }
+      ]
+    },
+    {
+      "id": "bishops-lopez-gambit",
+      "name": "Lopez Gambit with f4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "Qe2",
+          "from": "d1",
+          "to": "e2",
+          "note": "Qe2 — the Lopez setup: White supports the d4 break and keeps the bishop battery alive."
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "c3",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! The Lopez Gambit storm — White opens the position before Black consolidates."
+        }
+      ]
+    },
+    {
+      "id": "bishops-mcdonnell-double",
+      "name": "McDonnell Double Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "b4",
+          "from": "b2",
+          "to": "b4",
+          "note": "b4! The McDonnell Gambit — White offers the b-pawn for rapid development."
+        },
+        {
+          "san": "Bxb4",
+          "from": "c5",
+          "to": "b4"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4 — the double-gambit storm: two pawns offered, open lines for the pieces."
+        }
+      ]
+    },
+    {
+      "id": "bishops-berlin-kitchener",
+      "name": "Berlin Defense — Kitchener Folly",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "d3",
+          "from": "d2",
+          "to": "d3",
+          "note": "d3 — the Kitchener Folly: a quiet setup that keeps every option open."
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "...O-O — Black castles against the Berlin Defense; a solid classical setup."
+        }
+      ]
+    },
+    {
+      "id": "bishops-krejcik",
+      "name": "Krejcik Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "f3",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "Ne2",
+          "from": "g1",
+          "to": "e2"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "b4",
+          "from": "b2",
+          "to": "b4",
+          "note": "b4! The Krejcik gambit idea — White grabs queenside space after the unusual f3/Ne2 setup."
+        }
+      ]
+    },
+    {
+      "id": "bishops-pachman-gambit",
+      "name": "Pachman Gambit with Ne2",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Ne2",
+          "from": "g1",
+          "to": "e2"
+        },
+        {
+          "san": "Nxe4",
+          "from": "f6",
+          "to": "e4",
+          "note": "Nxe4 — Black grabs the pawn; the Pachman Gambit goes sharp."
+        },
+        {
+          "san": "Nec3",
+          "from": "e2",
+          "to": "c3",
+          "note": "Nec3! — the knight attacks e4 with tempo; White wins the pawn back or gains activity."
+        }
+      ]
+    },
+    {
+      "id": "bishops-lewis-walker",
+      "name": "Lewis Countergambit — Walker",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Bc5",
+          "from": "f8",
+          "to": "c5"
+        },
+        {
+          "san": "c3",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Bxd5",
+          "from": "c4",
+          "to": "d5",
+          "note": "Bxd5! — the Lewis Countergambit pawn falls; White keeps the extra pawn with active pieces."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4",
+          "note": "d4 — White consolidates the centre and completes development; the Walker line."
+        }
+      ]
+    }
+  ]
+}
