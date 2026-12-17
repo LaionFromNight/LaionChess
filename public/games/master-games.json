@@ -100,6 +100,28 @@
        "note": "Bxf7+! — the fifteen-year-old Fischer blows open the king position; ...Kxf7 loses castling rights."
       }
      ]
+    },
+    {
+     "id": "fischer-geller-palma-1970",
+     "title": "Geller–Fischer, Palma de Mallorca 1970",
+     "white": "Geller",
+     "black": "Fischer",
+     "event": "Palma de Mallorca",
+     "date": "1970.??.??",
+     "result": "0-1",
+     "source": "famous_games.pgn",
+     "intro": "Palma de Mallorca 1970 — Fischer's dominant tournament; against Geller he meets a Réti English and wins with precise endgame technique.",
+     "pgn": "[Event \"Palma de Mallorca\"]\n[Site \"?\"]\n[Date \"1970.??.??\"]\n[Round \"?\"]\n[White \"Geller\"]\n[Black \"Fischer\"]\n[Result \"0-1\"]\n[PlyCount \"144\"]\n1.Nf3 Nf6 2.c4 g6 3.g3 Bg7 4.Bg2 O-O 5.O-O c6 6.d4 d5 7.cxd5 cxd5 8.Ne5 Bf5 9.Nc3 Ne4 10.Be3 Nxc3 11.bxc3 Nc6 12.Nxc6 bxc6 13.Qa4 Qb6 14.Rac1 Rab8 15.c4 Bxd4 16.Bxd4 Qxd4 17.e3 Qe5 18.cxd5 cxd5 19.Rfd1 e6 20.Qxa7 Ra8 21.Qd4 Qxd4 22.Rxd4 Rxa2 23.e4 dxe4 24.Bxe4 Bxe4 25.Rxe4 Rb8 26.Re3 g5 27.h3 Kg7 28.Rc7 Kg6 29.Rf3 f6 30.Re7 Re2 31.g4 Rb1+ 32.Kg2 R2e1 33.Ra3 h5 34.R3a7 Rg1+ 35.Kf3 hxg4+ 36.hxg4 Rb3+ 37.Ke2 Rxg4 38.Rxe6 Rb1 39.R7a6 Rf4 40.Ra2 Rh1 41.Rea6 Rb4 42.R6a4 R4b1 43.Ra8 Rhg1 44.Kf3 Rb5 45.R8a5 Rb3+ 46.Ke2 R3b1 47.Ra8 Kf5 48.R2a5+ Kg4 49.Ra4+ Kh5 50.Rh8+ Kg6 51.Rg8+ Kf7 52.Rd8 Rbe1+ 53.Kf3 Re5 54.Rd2 Rf5+ 55.Ke2 Re5+ 56.Kf3 Kg6 57.Re4 Rf5+ 58.Ke2 Ra5 59.Re3 Kh5 60.Red3 R5a1 61.Rd8 f5 62.Kf3 Ra3+ 63.R2d3 g4+ 64.Kf4 Rxd3 65.Rxd3 Rf1 66.Rd2 Kh4 67.Kxf5 g3 68.f4 Kh3 69.Rd3 Kh4 70.Rd2 Ra1 71.Ke5 Kg4 72.f5 Ra5+ 0-1",
+     "notes": [
+      {
+       "ply": 30,
+       "note": "15...Bxd4! Fischer strikes the centre at once — the ...Qxd4 trade blunts White's bishop and frees his own light square."
+      },
+      {
+       "ply": 40,
+       "note": "20...Ra8 — Fischer hits the queen on a7 and keeps the pieces active; ...Qxd4 follows to simplify."
+      }
+     ]
     }
    ]
   },
@@ -211,6 +233,32 @@
        "note": "c5! — the pawn storm closes the queenside; the closed position is exactly where Fritz struggles."
       }
      ]
+    },
+    {
+     "id": "kasparov-karpov-1985",
+     "title": "Kasparov–Karpov, World Championship 1985 (game 1)",
+     "white": "Kasparov",
+     "black": "Karpov",
+     "event": "World Championship",
+     "date": "1985.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "World Championship 1985, game 1 — the start of Kasparov's title run; 5.g3 sidesteps the Nimzo mainline and 7.Qxe4 shows the tactical confidence of the young challenger.",
+     "pgn": "[Event \"World Championship\"]\n[Site \"?\"]\n[Date \"1985.??.??\"]\n[Round \"1\"]\n[White \"Kasparov\"]\n[Black \"Karpov\"]\n[Result \"1-0\"]\n[PlyCount \"83\"]\n1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Nf3 c5 5.g3 Ne4 6.Qd3 Qa5 7.Qxe4 Bxc3+ 8.Bd2 Bxd2+ 9.Nxd2 Qb6 10.dxc5 Qxb2 11.Rb1 Qc3 12.Qd3 Qxd3 13.exd3 Na6 14.d4 Rb8 15.Bg2 Ke7 16.Ke2 Rd8 17.Ne4 b6 18.Nd6 Nc7 19.Rb4 Ne8 20.Nxe8 Kxe8 21.Rhb1 Ba6 22.Ke3 d5 23.cxd6 Rbc8 24.Kd3 Rxd6 25.Ra4 b5 26.cxb5 Rb8 27.Rab4 Bb7 28.Bxb7 Rxb7 29.a4 Ke7 30.h4 h6 31.f3 Rd5 32.Rc1 Rbd7 33.a5 g5 34.hxg5 Rxg5 35.g4 h5 36.b6 axb6 37.axb6 Rb7 38.Rc5 f5 39.gxh5 Rxh5 40.Kc4 Rh8 41.Kb5 Ra8 42.Rbc4 1-0",
+     "notes": [
+      {
+       "ply": 9,
+       "note": "5.g3! Young Kasparov sidesteps the Nimzo mainline with a quiet hypermodern setup — theory is left behind early."
+      },
+      {
+       "ply": 13,
+       "note": "7.Qxe4 — Kasparov grabs the e4 pawn; the early queen sortie shows the tactical confidence that defined his rise."
+      },
+      {
+       "ply": 35,
+       "note": "18.Nd6 — the knight nests on a strong outpost, cramping Karpov and ready to jump into the endgame."
+      }
+     ]
     }
    ]
   },
@@ -299,6 +347,32 @@
      "intro": "World Championship Rematch 1961 — Tal's King's Indian setup outplays the old champion in a long maneuvering battle.",
      "pgn": "[Event \"Tal - Botvinnik World Championship Rematch\"]\n[Site \"Moscow URS\"]\n[Date \"1961.05.05\"]\n[EventDate \"?\"]\n[Round \"19\"]\n[Result \"0-1\"]\n[White \"Mikhail Botvinnik\"]\n[Black \"Mikhail Tal\"]\n[ECO \"E81\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"150\"]\n1.d4 Nf6 2.c4 d6 3.Nc3 g6 4.e4 Bg7 5.f3 O-O 6.Be3 a6 7.Qd2 c6 8.Bd3 e5 9.dxe5 dxe5 10.Na4 b5 11.Nb6 Ra7 12.Bc2 Be6 13.Qxd8 Rxd8 14.Ne2 Rb7 15.c5 a5 16.Kf2 Bf8 17.Rad1 Rxd1 18.Rxd1 Nfd7 19.Nxd7 Nxd7 20.Bb1 Bxc5 21.Bxc5 Nxc5 22.Rc1 Na6 23.f4 exf4 24.Nxf4 c5 25.Ke3 Kf8 26.e5 Ke7 27.Be4 Rc7 28.a4 bxa4 29.Ra1 Bb3 30.Nd5+ Bxd5 31.Bxd5 Rd7 32.Bc4 Nb4 33.Rxa4 Rd4 34.Bb5 Ke6 35.Rxa5 Nd5+ 36.Kf2 Kxe5 37.Be2 Kd6 38.Ra6+ Kd7 39.Ra7+ Nc7 40.b3 Rd2 41.Kf3 f5 42.h4 Kc6 43.Bc4 h6 44.g3 Rd4 45.Kf2 g5 46.hxg5 hxg5 47.Ra2 g4 48.Ra1 Kb6 49.Re1 Nb5 50.Re6+ Nd6 51.Ke3 Kc7 52.Bd3 Kc6 53.Bc2 Rb4 54.Rf6 Kd5 55.Rf8 Ke5 56.Ra8 Ne4 57.Re8+ Kd5 58.Rd8+ Ke6 59.Kf4 Nd2 60.Ke3 Nxb3 61.Re8+ Kd7+ 62.Re5 Kd6 63.Rxf5 Nd4 64.Rf2 Nxc2+ 65.Rxc2 Kd5 66.Rh2 Re4+ 67.Kd2 c4 68.Rh8 Rd4+ 69.Ke3 Rd3+ 70.Kf4 c3 71.Rd8+ Kc4 72.Rc8+ Kb3 73.Rb8+ Ka2 74.Rc8 Kb2 75.Rb8+ Kc1 0-1",
      "notes": []
+    },
+    {
+     "id": "tal-fischer-1959",
+     "title": "Tal–Fischer, Bled-Zagreb Belgrade Candidates 1959",
+     "white": "Mikhail Tal",
+     "black": "Robert James Fischer",
+     "event": "Bled-Zagreb-Belgrade Candidates",
+     "date": "1959.09.15",
+     "result": "1-0",
+     "source": "tal-book.pgn",
+     "intro": "Bled-Zagreb Belgrade Candidates 1959 — a young Tal meets Fischer; Tal shuts the centre with 7.d5 and storms the queenside, a classic Tal strategic battle.",
+     "pgn": "[Event \"Bled-Zagreb-Belgrade Candidates\"]\n[Site \"Bled, Zagreb & Belgrade YUG\"]\n[Date \"1959.09.15\"]\n[EventDate \"1959.09.07\"]\n[Round \"6\"]\n[Result \"1-0\"]\n[White \"Mikhail Tal\"]\n[Black \"Robert James Fischer\"]\n[ECO \"E93\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"81\"]\n1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Nf3 e5 7. d5 Nbd7 8. Bg5 h6 9. Bh4 a6 10. Nd2 Qe8 11. O-O Nh7 12. b4 Ng5 13. f3 f5 14. Bf2 Qe7 15. Rc1 Nf6 16. c5 Bd7 17. Qc2 Nh5 18. b5 fxe4 19. Ndxe4 Nxe4 20. fxe4 Nf4 21. c6 Qg5 22. Bf3 bxc6 23. dxc6 Bg4 24. Bxg4 Qxg4 25. Be3 axb5 26. Bxf4 exf4 27. Nxb5 Rf7 28. Qc4 Rc8 29. Rf3 Be5 30. Rcf1 Kg7 31. a4 Ra8 32. Kh1 Qg5 33. g3 Raf8 34. gxf4 Bxf4 35. Nd4 Qh4 36. Rxf4 Rxf4 37. Ne6+ Kh8 38. Qd4+ R8f6 39. Nxf4 Kh7 40. e5 dxe5 41. Qd7+ 1-0",
+     "notes": [
+      {
+       "ply": 13,
+       "note": "7.d5! Tal shuts the centre and grabs space — the King's Indian turns into a strategic battle on both flanks."
+      },
+      {
+       "ply": 23,
+       "note": "12.b4! Tal's queenside pawn storm — space and initiative on the flank while Fischer counterplays centrally."
+      },
+      {
+       "ply": 73,
+       "note": "37.Ne6+! — Tal's knight sacrifice tears open the king; the attack crashes through before Fischer consolidates."
+      }
+     ]
     }
    ]
   },
@@ -425,6 +499,32 @@
        "note": "53.Q8b8# — the double-queen mate finishes it; Carlsen converted the opening tactical win with precise endgame play."
       }
      ]
+    },
+    {
+     "id": "carlsen-victor-ka-2026",
+     "title": "Carlsen–Viktor_Ka, Scandinavian Defense 2026 (Lichess)",
+     "white": "DrNyktersteinizchata",
+     "black": "Viktor_Ka",
+     "event": "Rated Blitz tournament https://lichess.org/tournament/gI9n175R",
+     "date": "2026.11.06",
+     "result": "0-1",
+     "source": "carlsen-games.pgn",
+     "intro": "Lichess 2026 — the Scandinavian Defense; Carlsen (white) gains tempo with 5.c4 and presses with 15.Ne5, but Viktor_Ka's solid setup holds and the endgame slips away.",
+     "pgn": "[Event \"Rated Blitz tournament https://lichess.org/tournament/gI9n175R\"]\n[Site \"https://lichess.org/game/I325xWvI\"]\n[Date \"2026.11.06\"]\n[Round \"-\"]\n[White \"DrNyktersteinizchata\"]\n[Black \"Viktor_Ka\"]\n[Result \"0-1\"]\n[UTCDate \"2026.11.06\"]\n[UTCTime \"19:35:53\"]\n[WhiteElo \"2079\"]\n[BlackElo \"2225\"]\n[WhiteRatingDiff \"-4\"]\n[BlackRatingDiff \"+3\"]\n[ECO \"B01\"]\n[Opening \"Scandinavian Defense: Mieses-Kotroc Variation\"]\n[TimeControl \"300+0\"]\n[Termination \"Normal\"]\n1. e4  1... d5  2. exd5  2... Qxd5  3. d4  3... Nf6  4. Nf3  4... Bg4  5. c4  5... Qd8  6. Be2  6... g6  7. Bf4  7... Bg7  8. Nc3  8... O-O  9. O-O  9... c6  10. h3  10... Bc8  11. Qd2  11... Nbd7  12. Bh6  12... Nb6  13. Bxg7  13... Kxg7  14. Rad1  14... Re8  15. Ne5  15... Bf5  16. g4  16... Be6  17. g5  17... Nfd7  18. Qe3  18... Bf5  19. Bg4  19... Nxe5  20. Qxe5+  20... f6  21. Qc5  21... Qc8  22. Bxf5  22... Qxf5  23. Qxf5  23... gxf5  24. gxf6+  24... Kxf6  25. c5  25... Nd7  26. Rde1  26... e6  27. Re2  27... Rg8+  28. Kh2  28... Rg6  29. Rfe1  29... Nf8  30. b4  30... Rd8  31. Rd2  31... h6  32. b5  32... Nh7  33. bxc6  33... bxc6  34. Rb1  34... Ng5  35. Rd3  35... Rxd4  36. Rxd4  36... Nf3+  37. Kh1  37... Nxd4  38. Rb7  38... Nf3  39. Rb1  39... e5  40. Ne2  40... f4  41. Nc3  41... Kf5  42. a4  42... a5  43. Rd1  43... e4  44. Ne2  44... e3  45. fxe3  45... fxe3  46. Rf1  46... Ke4  47. Nc3+  47... Kd3  48. Rxf3  48... Kxc3  49. Rxe3+  49... Kb4  50. Re4+  50... Kxc5  51. Kh2  51... Kd5  52. Rh4  52... c5  53. Rh5+  53... Kc4  54. Re5  54... Kb4  55. Re4+  55... c4  56. h4  56... Kb3  57. Re5  57... Kxa4  58. h5  58... Rc6  59. Re4  59... Kb3  60. Rg4  60... c3  61. Rg6  61... Rc5  62. Rb6+  62... Ka2  63. Rxh6  63... c2  64. Ra6  64... c1=Q  0-1",
+     "notes": [
+      {
+       "ply": 9,
+       "note": "5.c4! Carlsen hits the Scandinavian queen immediately, gaining tempo before Black settles."
+      },
+      {
+       "ply": 29,
+       "note": "15.Ne5 — Carlsen plants the knight and launches the g4-g5 storm; the kingside heats up."
+      },
+      {
+       "ply": 38,
+       "note": "19...Nxe5 — Viktor_Ka trades and ...f6 hits the queen; Carlsen's initiative slips away."
+      }
+     ]
     }
    ]
   },
@@ -485,6 +585,28 @@
       {
        "ply": 14,
        "note": "Ne4! — the early knight outpost fights for the center against Kramnik's ...c6/...d5."
+      }
+     ]
+    },
+    {
+     "id": "nakamura-lepan-1997",
+     "title": "Lepan–Nakamura, World Championship Under-10 1997",
+     "white": "Lepan, Marvin",
+     "black": "Nakamura, Hikaru",
+     "event": "Wch U10",
+     "date": "1997.??.??",
+     "result": "0-1",
+     "source": "nakamura_short.pgn",
+     "intro": "Hikaru at nine years old — World Championship Under-10 1997; Nakamura (black) sparks a tactical melee with 9...e4 and converts with active pieces.",
+     "pgn": "[Event \"Wch U10\"]\n[Site \"Cannes\"]\n[Date \"1997.??.??\"]\n[Round \"7\"]\n[White \"Lepan, Marvin\"]\n[Black \"Nakamura, Hikaru\"]\n[Result \"0-1\"]\n[WhiteElo \"\"]\n[BlackElo \"\"]\n[ECO \"E60\"]\n1.d4 Nf6 2.c4 g6 3.b3 Bg7 4.Bb2 O-O 5.g3 d6 6.Bg2 e5 7.dxe5 Nfd7 8.Nf3 dxe5 9.O-O e4 10.Bxg7 exf3 11.Bxf8 fxg2 12.Kxg2 Qxf8 13.Nc3 Nf6 14.f3 Nc6 15.e4 Qh6 16.Rf2 Bh3+ 17.Kg1 Qe3 18.Qe1 Qxe1+ 19.Rxe1 Ne5 20.Rd1 Bd7 21.Nd5 Nxd5 22.Rxd5 f6 23.Kg2 Bc6 24.Rd4 Re8 25.h3 Kg7 26.h4 f5 27.Kh3 Re7 28.b4 a6 29.c5 h5 30.a3 fxe4 31.fxe4 Ng4 32.Re2 Bxe4 33.a4 Ne3 34.Kh2 Bf3 35.Rb2 Ng4+  0-1",
+     "notes": [
+      {
+       "ply": 18,
+       "note": "9...e4! Nine-year-old Nakamura kicks the bishop and opens the centre — the tactical melee begins."
+      },
+      {
+       "ply": 62,
+       "note": "31...Ng4! — Nakamura's knight lands on a strong outpost; active pieces and the pawn storms decide."
       }
      ]
     },
