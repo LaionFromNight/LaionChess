@@ -70,7 +70,7 @@
         { "san": "d5", "from": "d4", "to": "d5", "note": "The Delmar point: the d5 push opens Black's c6 pawn and gains space." },
         { "san": "cxd5", "from": "c6", "to": "d5" },
         { "san": "exd5", "from": "e4", "to": "d5", "note": "Recapture with the e4 pawn — the c3 pawn only supports the push; d5 is now a white outpost." },
-        { "san": "O-O", "from": "e8", "to": "g8", "note": "Castle — Hanham play is about patient regrouping." }
+        { "san": "Ngf6", "from": "g8", "to": "f6", "note": "Develop with an eye on d5 — Hanham play is about patient regrouping." }
       ]
     },
     {
