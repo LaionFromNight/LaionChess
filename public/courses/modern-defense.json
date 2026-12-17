@@ -1,0 +1,487 @@
+{
+  "schema": "laionchess.course.v1",
+  "id": "modern-defense",
+  "name": "Modern Defense",
+  "author": "LaionChess",
+  "playAs": "b",
+  "description": "1.e4 g6 2.d4 Bg7 — Black's hypermodern Modern: the ...g6/Bg7 setup lets White build the centre before Black strikes back. Nine trainable lines: the Standard Line, Three Pawns Attack, Gurgenidze, Anti-Modern, Norwegian Gambit, Modern Pterodactyl, Mittenberger Gambit, Monkey's Bum and the Semi-Averbakh.",
+  "lines": [
+    {
+      "id": "modern-standard-line",
+      "name": "Standard Line — Two Knights",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6",
+          "note": "...g6! The Modern Defense — Black lets White build the centre and plans ...Bg7 pressure from afar."
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7",
+          "note": "...Bg7 — the hypermodern bishop meets the centre; Black strikes later with ...d6 or ...c5."
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6 — the Standard break hits d4; the game becomes a flexible King's Indian-style battle."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        }
+      ]
+    },
+    {
+      "id": "modern-three-pawns",
+      "name": "Three Pawns Attack",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4",
+          "note": "f4! The Three Pawns Attack — White grabs space and prepares a huge pawn centre."
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6",
+          "note": "...Nf6 — Black develops with pressure on e4 instead of the ...Bg7 setup."
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6 — Black challenges the centre before White consolidates."
+        }
+      ]
+    },
+    {
+      "id": "modern-gurgenidze",
+      "name": "Gurgenidze Defense",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6 — Gurgenidze: Black strengthens d5 and prepares a flexible queenside storm."
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5",
+          "note": "d5! Black strikes in the centre at once."
+        },
+        {
+          "san": "e5",
+          "from": "e4",
+          "to": "e5",
+          "note": "e5 — White gains space and closes the centre."
+        },
+        {
+          "san": "h5",
+          "from": "h7",
+          "to": "h5",
+          "note": "...h5! The Gurgenidze storm — Black pushes the h-pawn for kingside play."
+        }
+      ]
+    },
+    {
+      "id": "modern-anti-modern",
+      "name": "Anti-Modern with Bc4",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6 — Anti-Modern: Black strengthens d5 and prepares ...d6."
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6 — the Standard break; Black challenges the centre."
+        },
+        {
+          "san": "Qe2",
+          "from": "d1",
+          "to": "e2",
+          "note": "Qe2! White prepares the f4 storm and keeps flexible development."
+        }
+      ]
+    },
+    {
+      "id": "modern-norwegian-gambit",
+      "name": "Norwegian Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6",
+          "note": "...Nf6! The Norwegian Defense — Black develops the knight early instead of ...Bg7."
+        },
+        {
+          "san": "e5",
+          "from": "e4",
+          "to": "e5",
+          "note": "e5 — White gains space and attacks the f6 knight."
+        },
+        {
+          "san": "Nh5",
+          "from": "f6",
+          "to": "h5",
+          "note": "...Nh5! The Norwegian Gambit knight reroutes toward f4."
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6",
+          "note": "...d6 — Black challenges the centre and opens lines."
+        }
+      ]
+    },
+    {
+      "id": "modern-pterodactyl",
+      "name": "Modern Pterodactyl",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5! Modern Pterodactyl — Black hits d4 Sicilian-style."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "cxd4",
+          "from": "c5",
+          "to": "d4",
+          "note": "cxd4 — Black trades in the centre."
+        },
+        {
+          "san": "Nxd4",
+          "from": "f3",
+          "to": "d4",
+          "note": "Nxd4 — White recaptures with the knight and keeps flexible central control."
+        }
+      ]
+    },
+    {
+      "id": "modern-lizard-mittenberger",
+      "name": "Lizard — Mittenberger Gambit",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "d5",
+          "from": "d7",
+          "to": "d5",
+          "note": "...d5! Mittenberger Gambit — Black strikes in the centre immediately."
+        },
+        {
+          "san": "exd5",
+          "from": "e4",
+          "to": "d5",
+          "note": "exd5 — White accepts the challenge."
+        },
+        {
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "...c6 — Black attacks the d5 pawn and opens lines."
+        }
+      ]
+    },
+    {
+      "id": "modern-monkeys-bum",
+      "name": "Monkey's Bum",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4",
+          "note": "Bc4! Monkey's Bum — White develops the bishop early and aims at f7."
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Qf3",
+          "from": "d1",
+          "to": "f3",
+          "note": "Qf3! The queen eyes f7 and the a8 diagonal — a sharp early attack."
+        },
+        {
+          "san": "e6",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bxd4",
+          "from": "g7",
+          "to": "d4",
+          "note": "Bxd4! Black grabs the central pawn — White's early Qf3 loses tempo."
+        }
+      ]
+    },
+    {
+      "id": "modern-semi-averbakh",
+      "name": "Semi-Averbakh — Pterodactyl Declined",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4",
+          "note": "c4! The Semi-Averbakh — White builds a big centre with c4+d4."
+        },
+        {
+          "san": "c5",
+          "from": "c7",
+          "to": "c5",
+          "note": "...c5 — Black hits the centre Sicilian-style."
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "Qa5+",
+          "from": "d8",
+          "to": "a5",
+          "note": "...Qa5+! Early check — Black develops with tempo and probes White's setup."
+        }
+      ]
+    }
+  ]
+}
