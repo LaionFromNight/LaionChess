@@ -1,0 +1,456 @@
+{
+ "comment": "Master-game library (LC-100) — curated famous games with PGN and key-moment coach notes. Sources and licenses: public/games/LICENSES.md.",
+ "players": [
+  {
+   "id": "fischer",
+   "name": "Bobby Fischer",
+   "country": "USA",
+   "blurb": "The 11th World Champion — ruthless precision and the greatest match comeback in history.",
+   "games": [
+    {
+     "id": "fischer-spassky-1972",
+     "title": "Spassky–Fischer, Reykjavik 1972",
+     "white": "Spassky",
+     "black": "Fischer",
+     "event": "Reykjavik",
+     "date": "1972.??.??",
+     "result": "0-1",
+     "source": "famous_games.pgn",
+     "intro": "World Championship Reykjavik 1972 — Spassky tries to tame the Nimzo-Indian and Fischer strikes back in the center with ...e5; the doubled c-pawns weigh on White forever.",
+     "pgn": "[Event \"Reykjavik\"]\n[Site \"?\"]\n[Date \"1972.??.??\"]\n[Round \"5\"]\n[White \"Spassky\"]\n[Black \"Fischer\"]\n[Result \"0-1\"]\n[PlyCount \"56\"]\n1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Nf3 c5 5.e3 Nc6 6.Bd3 Bxc3+ 7.bxc3 d6 8.e4 e5 9.d5 Ne7 10.Nh4 h6 11.f4 Ng6 12.Nxg6 fxg6 13.fxe5 dxe5 14.Be3 b6 15.O-O O-O 16.a4 a5 17.Rb1 Bd7 18.Rb2 Rb8 19.Rbf2 Qe7 20.Bc2 g5 21.Bd2 Qe8 22.Be1 Qg6 23.Qd3 Nh5 24.Rxf8+ Rxf8 25.Rxf8+ Kxf8 26.Bd1 Nf4 27.Qc2 Bxa4 28.Qxa4 Qxe4 0-1",
+     "notes": [
+      {
+       "ply": 16,
+       "note": "...e5! — Fischer breaks open the center before White consolidates; the doubled c-pawns are a permanent warning."
+      }
+     ]
+    },
+    {
+     "id": "fischer-larsen-1971",
+     "title": "Fischer–Larsen, Candidates Match 1971",
+     "white": "Fischer",
+     "black": "Larsen",
+     "event": "Candidates' Match",
+     "date": "1971.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "Candidates Match 1971 — Fischer's f4 pawn storm and the exchange sacrifice Rxe6 break Larsen's Sicilian position apart.",
+     "pgn": "[Event \"Candidates' Match\"]\n[Site \"?\"]\n[Date \"1971.??.??\"]\n[Round \"5\"]\n[White \"Fischer\"]\n[Black \"Larsen\"]\n[Result \"1-0\"]\n[PlyCount \"91\"]\n1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 Nc6 6.Bc4 e6 7.Bb3 Be7 8.Be3 O-O 9.O-O Bd7 10.f4 Qc8 11.f5 Nxd4 12.Bxd4 exf5 13.Qf3 fxe4 14.Nxe4 Nxe4 15.Qxe4 Be6 16.Rf3 Qc6 17.Re1 Qxe4 18.Rxe4 d5 19.Rg3 g6 20.Bxd5 Bd6 21.Rxe6 Bxg3 22.Re7 Bd6 23.Rxb7 Rac8 24.c4 a5 25.Ra7 Bc7 26.g3 Rfe8 27.Kf1 Re7 28.Bf6 Re3 29.Bc3 h5 30.Ra6 Be5 31.Bd2 Rd3 32.Ke2 Rd4 33.Bc3 R8xc4 34.Bxc4 Rxc4 35.Kd3 Rc5 36.Rxa5 Rxa5 37.Bxa5 Bxb2 38.a4 Kf8 39.Bc3 Bxc3 40.Kxc3 Ke7 41.Kd4 Kd6 42.a5 f6 43.a6 Kc6 44.a7 Kb7 45.Kd5 h4 46.Ke6 1-0",
+     "notes": [
+      {
+       "ply": 20,
+       "note": "f4! — the pawn storm ramps up the kingside; ...Nxd4 only slows it down."
+      },
+      {
+       "ply": 41,
+       "note": "Rxe6!! — the exchange sacrifice shatters Black's king position and wins the structure."
+      }
+     ]
+    },
+    {
+     "id": "byrne-fischer-1967",
+     "title": "Byrne–Fischer, Sousse Interzonal 1967",
+     "white": "Byrne,D",
+     "black": "Fischer",
+     "event": "Sousse Interzonal",
+     "date": "1967.??.??",
+     "result": "0-1",
+     "source": "famous_games.pgn",
+     "intro": "Sousse Interzonal 1967 — a Najdorf in which Fischer grabs material on the kingside (Bxh4!) and rolls through with the attack.",
+     "pgn": "[Event \"Sousse Interzonal\"]\n[Site \"?\"]\n[Date \"1967.??.??\"]\n[Round \"?\"]\n[White \"Byrne,D\"]\n[Black \"Fischer\"]\n[Result \"0-1\"]\n[PlyCount \"56\"]\n1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bc4 e6 7.Bb3 b5 8.f4 Bb7 9.f5 e5 10.Nde2 Nbd7 11.Bg5 Be7 12.Ng3 Rc8 13.O-O h5 14.h4 b4 15.Bxf6 Bxf6 16.Nd5 Bxh4 17.Nxh5 Qg5 18.f6 g6 19.Ng7+ Kd8 20.Rf3 Bg3 21.Qd3 Bh2+ 22.Kf1 Nc5 23.Rh3 Rh4 24.Qf3 Nxb3 25.axb3 Rxh3 26.Qxh3 Bxd5 27.exd5 Qxf6+ 28.Ke1 Qf4 0-1",
+     "notes": [
+      {
+       "ply": 32,
+       "note": "Bxh4! — Fischer takes the pawn and opens lines against White's king; the h-file becomes a highway."
+      }
+     ]
+    },
+    {
+     "id": "fischer-petrosian-1971",
+     "title": "Fischer–Petrosian, Buenos Aires 1971",
+     "white": "Fischer",
+     "black": "Petrosian",
+     "event": "Buenos Aires",
+     "date": "1971.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "Buenos Aires 1971 — Fischer's precise trades (Qa4+) squeeze Petrosian into a lost endgame.",
+     "pgn": "[Event \"Buenos Aires\"]\n[Site \"?\"]\n[Date \"1971.??.??\"]\n[Round \"7\"]\n[White \"Fischer\"]\n[Black \"Petrosian\"]\n[Result \"1-0\"]\n[PlyCount \"67\"]\n1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 a6 5.Bd3 Nc6 6.Nxc6 bxc6 7.O-O d5 8.c4 Nf6 9.cxd5 cxd5 10.exd5 exd5 11.Nc3 Be7 12.Qa4+ Qd7 13.Re1 Qxa4 14.Nxa4 Be6 15.Be3 O-O 16.Bc5 Rfe8 17.Bxe7 Rxe7 18.b4 Kf8 19.Nc5 Bc8 20.f3 Rea7 21.Re5 Bd7 22.Nxd7+ Rxd7 23.Rc1 Rd6 24.Rc7 Nd7 25.Re2 g6 26.Kf2 h5 27.f4 h4 28.Kf3 f5 29.Ke3 d4+ 30.Kd2 Nb6 31.R2e7 Nd5 32.Rf7+ Ke8 33.Rb7 Nxb4 34.Bc4 1-0",
+     "notes": [
+      {
+       "ply": 23,
+       "note": "Qa4+! — the check forces the queen trade with tempo; Fischer simplifies into a winning endgame."
+      }
+     ]
+    },
+    {
+     "id": "fischer-reshevsky-1958",
+     "title": "Fischer–Reshevsky, US Championship 1958",
+     "white": "Fischer",
+     "black": "Reshevsky",
+     "event": "US Championship",
+     "date": "1958.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "US Championship 1958 — fifteen-year-old Fischer sacrifices the bishop on f7 and dismantles Reshevsky's position.",
+     "pgn": "[Event \"US Championship\"]\n[Site \"?\"]\n[Date \"1958.??.??\"]\n[Round \"?\"]\n[White \"Fischer\"]\n[Black \"Reshevsky\"]\n[Result \"1-0\"]\n[PlyCount \"83\"]\n1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.Be3 Nf6 6.Nc3 Bg7 7.Bc4 O-O 8.Bb3 Na5 9.e5 Ne8 10.Bxf7+ Kxf7 ( 9...Rxf7 11.Ne6 ) 11.Ne6 dxe6 ( 10...Kxe6 12.Qd5+ Kf5 13.g4+ Kxg4 14.Rg1+ Kh4 15.Bg5+ Kh5 16.Qd1+ Rf3 17.Qxf3# ) 12.Qxd8 Nc6 13.Qd2 Bxe5 14.O-O Nd6 15.Bf4 Nc4 16.Qe2 Bxf4 17.Qxc4 Kg7 18.Ne4 Bc7 19.Nc5 Rf6 20.c3 e5 21.Rad1 Nd8 22.Nd7 Rc6 23.Qh4 Re6 24.Nc5 Rf6 25.Ne4 Rf4 26.Qxe7+ Rf7 27.Qa3 Nc6 28.Nd6 Bxd6 29.Rxd6 Bf5 30.b4 R7f8 31.b5 Nd8 32.Rd5 Nf7 33.Rc5 a6 34.b6 Be4 35.Re1 Bc6 36.Rxc6 bxc6 37.b7 Rab8 38.Qxa6 Nd8 39.Rb1 Rf7 40.h3 Rfxb7 41.Rxb7+ Rxb7 42.Qa8 1-0",
+     "notes": [
+      {
+       "ply": 19,
+       "note": "Bxf7+! — the fifteen-year-old Fischer blows open the king position; ...Kxf7 loses castling rights."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kasparov",
+   "name": "Garry Kasparov",
+   "country": "Russia",
+   "blurb": "Longest-reigning world champion — attacking fire and the human-vs-machine battles.",
+   "games": [
+    {
+     "id": "kasparov-topalov-1999",
+     "title": "Kasparov–Topalov, Wijk aan Zee 1999 (Opera House)",
+     "white": "Garry Kasparov",
+     "black": "Veselin Topalov",
+     "event": "Hoogovens Group A",
+     "date": "1999.01.20",
+     "result": "1-0",
+     "source": "kasparov-topalov-1999.pgn",
+     "intro": "The Opera House, Wijk aan Zee 1999 — Kasparov's rook sacrifice Re7+ shatters Topalov's position in front of the world press.",
+     "pgn": "[Event \"Hoogovens Group A\"]\n[Site \"Wijk aan Zee NED\"]\n[Date \"1999.01.20\"]\n[EventDate \"1999.01.16\"]\n[Round \"4\"]\n[Result \"1-0\"]\n[White \"Garry Kasparov\"]\n[Black \"Veselin Topalov\"]\n[ECO \"B07\"]\n[WhiteElo \"2812\"]\n[BlackElo \"2700\"]\n[PlyCount \"87\"]\n1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23. exd5 Qd6 24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0",
+     "notes": [
+      {
+       "ply": 49,
+       "note": "Re7+!! — the famous rook sacrifice drags the king into the open; Kasparov's pieces swarm the board."
+      }
+     ]
+    },
+    {
+     "id": "kasparov-short-1988",
+     "title": "Kasparov–Short, Thessaloniki 1988",
+     "white": "Kasparov",
+     "black": "Short",
+     "event": "Thessaloniki",
+     "date": "1988.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "Thessaloniki 1988 — Kasparov's positional squeeze; the f6 pawn breaker opens the king before the endgame.",
+     "pgn": "[Event \"Thessaloniki\"]\n[Site \"?\"]\n[Date \"1988.??.??\"]\n[Round \"?\"]\n[White \"Kasparov\"]\n[Black \"Short\"]\n[Result \"1-0\"]\n[PlyCount \"55\"]\n1.c4 e6 2.Nc3 d5 3.d4 Be7 4.cxd5 exd5 5.Bf4 c6 6.Qc2 g6 7.e3 Bf5 8.Qd2 Nf6 9.f3 c5 10.Bh6 cxd4 11.exd4 a6 12.g4 Be6 13.Nge2 Nbd7 14.Bg2 Nb6 15.b3 Rc8 16.O-O Rc6 17.h3 Nfd7 18.Nd1 Rg8 19.Nf2 f5 20.Rae1 g5 21.gxf5 Bf7 22.Ng4 Bh5 23.Ng3 Bxg4 24.Bxg5 Rxg5 25.Qxg5 Kf8 26.f6 Nxf6 27.fxg4 Nbd7 28.Bxd5 1-0",
+     "notes": [
+      {
+       "ply": 51,
+       "note": "f6! — the pawn breaker opens the kingside; Short's position cracks before the endgame."
+      }
+     ]
+    },
+    {
+     "id": "korchnoi-kasparov-1991",
+     "title": "Korchnoi–Kasparov, Amsterdam 1991",
+     "white": "Korchnoi",
+     "black": "Kasparov",
+     "event": "Amsterdam",
+     "date": "1991.??.??",
+     "result": "0-1",
+     "source": "famous_games.pgn",
+     "intro": "Amsterdam 1991 — Kasparov's Nh4 swings the attack onto the h-file; Korchnoi's king never recovers.",
+     "pgn": "[Event \"Amsterdam\"]\n[Site \"?\"]\n[Date \"1991.??.??\"]\n[Round \"?\"]\n[White \"Korchnoi\"]\n[Black \"Kasparov\"]\n[Result \"0-1\"]\n[PlyCount \"62\"]\n1.Nf3 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.d4 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5 13.a4 Ng6 14.Nd3 Nf6 15.c5 h5 16.h3 Rf7 17.c6 a5 18.cxb7 Bxb7 19.b4 Bc8 20.bxa5 Bh6 21.Nb4 g4 22.Nc6 Qf8 23.fxg4 hxg4 24.hxg4 ( 24.Bxg4 Nxg4 25.hxg4 f3 ) 23...Bg5 25.Bf3 Qh6 26.Re1 Nh4 27.Bxh4 Bxh4 28.g5 Qxg5 29.Re2 Ng4 30.Rb1 Bg3 31.Qd3 Qh4 0-1",
+     "notes": []
+    },
+    {
+     "id": "kasparov-anand-1992",
+     "title": "Kasparov–Anand, Dortmund 1992",
+     "white": "Kasparov",
+     "black": "Anand",
+     "event": "Dortmund",
+     "date": "1992.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "Dortmund 1992 — young Kasparov outplays Anand: the Ne5 outpost cramps Black and the initiative converts.",
+     "pgn": "[Event \"Dortmund\"]\n[Site \"?\"]\n[Date \"1992.??.??\"]\n[Round \"?\"]\n[White \"Kasparov\"]\n[Black \"Anand\"]\n[Result \"1-0\"]\n[PlyCount \"35\"]\n1.Nf3 d5 2.c4 c6 3.d4 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O O-O 9.Qe2 Nbd7 10.Ne5 Re8 11.Rd1 Qc7 12.Nxd7 Qxd7 13.f3 Nd5 14.Na2 Bf8 15.e4 Bg6 16.Qe1 f5 17.exd5 exd5 18.Be2 1-0",
+     "notes": [
+      {
+       "ply": 19,
+       "note": "Ne5! — the knight outpost cramps Black; Kasparov's pieces radiate toward the king."
+      }
+     ]
+    },
+    {
+     "id": "kasparov-deep-blue-1997",
+     "title": "Kasparov vs. Deep Blue, Philadelphia 1997 (rematch, game 1)",
+     "white": "Kasparov, Garry",
+     "black": "Deep Blue",
+     "event": "IBM Kasparov vs. Deep Blue Rematch",
+     "date": "1997.05.03",
+     "result": "1-0",
+     "source": "human_computer.pgn",
+     "intro": "Game 1 of the 1997 rematch — Kasparov steers into quiet positional waters where Deep Blue's calculation strength blunts.",
+     "pgn": "[Event \"IBM Kasparov vs. Deep Blue Rematch\"]\n[Site \"New York, NY USA\"]\n[Date \"1997.05.03\"]\n[Round \"1\"]\n[White \"Kasparov, Garry\"]\n[Black \"Deep Blue\"]\n[Result \"1-0\"]\n[Opening \"Reti: King's Indian attack, Keres variation\"]\n[ECO \"A07\"]\n[Annotator \"Gabriel Schwartzman\"]\n1. Nf3 to 1.e4 or 1.d4, in an attempt to keep the game quiet, with as few tactical strikes as possible. As everybody knows, the computer's main strength lies in calculating concrete lines very fast and very far, and not necessarily in the area of positional play, so it is normal for Garry to try to steer the game in this direction.} 1...d5 2. g3 2...Bg4 by building a pawn fortress on the squares c6, d5, and e6. But before doing that, he makes sure that the his bishop isn't caught inside} 3. b3 game of his 1987 world championship match against Anatoly Karpov. Despite the fact the he needed a win to preserve his title, he chose the rather passive double fianchetto} 3...Nd7 white's pawns on the 'f' file, by taking the knight on f3. This only means that in Deep Blue's eyes, keeping the pair of bishops is more important than ruining the opponent's pawn structure. In this case, the machine's decision was correct.} 4. Bb2 e6 5. Bg2 Ngf6 6. O-O c6 7. d3 Bd6 8. Nbd2 O-O 9. h3 Bh5 10. e3 confrontation, by playing e3, instead of e4} 10...h6 11. Qe1 Qa5? 12. a3 Bc7? 13. Nh4! initiative. Nh4 is also a way of proving that black's overprotective h7-h6 a few moves back was no such a good idea. Now white threatens to push g3-g4, and send the bishop to g6, where the knight can't wait to capture it. The advantage of trading under these conditions is that white gets the pair of bishops and at the same time ruins black's pawn structure.} 13...g5!? 14. Nhf3 e5! close the position. The push of the 'g' pawn created a very weak a1-h8 diagonal, which black has to cover in some way. e6-e5 is not without problems, as we'll see in a second, but Deep Blue has no other choice - the bishop on b2 is too powerful and its line of fire comes a little too close to the black king.} 15. e4 Rfe8 square. } 16. Nh2! Qb6 f5 is the removal of the rook on f1. This means that the pawn on f2 suddenly loses its most defenders, so the machine, like a bloodhound, started the hunt. First by placing the queen on b6, and then by adding the bishop to the diagonal. } 17. Qc1 a5 18. Re1 Bd6 19. Ndf1 dxe4 20. dxe4 Bc5 21. Ne3 Rad8 22. Nhf1 are placed almost perfectly, but he still has the weak f5 square. White meanwhile is a little behind in development, but the same f5 square compensates for it plentifully. The only thing he does need to solve is the 'f2' problem. It is hard to play Nf5 while the black bishop and queen are enjoying such an impressive supremacy on the g1-a7 diagonal, but no one can stop white from slowly preparing b3-b4, for instance, and chasing the black bishop away, thus getting ready for the heralded arrival of the knight to f5.} 22...g4? defend the king\". He smiled after this move.} 23. hxg4 Nxg4 24. f3 Nxe3 25. Nxe3 Be7! 26. Kh1! concrete variations that can ensue in such a dynamic position, there is no check that ruins everything} 26...Bg5 27. Re2 a4 28. b4 f5!? position in the air} 29. exf5 e4 30. f4! very significant things: it keeps the 'e' file tightly closed, thus making the black extra rook sit as a spectator for a while, and it gets rid of the black bishop. Add to this the might of the white pawns on the kings side, and you realized that white might have given up material, but also got a lot in return.} 30...Bxe2 variation was 30...Bf4 31.gf4 Be2, but as Kasparov pointed out in his short talk with the audience after the game, the opening of the 'g' file is to white's advantage, because it allows a quick transferal to the king side of the heavy artillery from the queen side with 32.Qg1. } 31. fxg5 Ne5 32. g6 Bf3! 33. Bc3 Qb5 34. Qf1! in, which white can ill afford. So better trade queens and get out of danger, hoping that the 'f' and 'g' pawns are enough to win} 34...Qxf1+ 35. Rxf1 h5 36. Kg1! and f3 was correct, as his post game analysis proved. After 36.Bf3 ef3 37.Be5 Re5 38.Rf3 Kg7!, black gets a powerful blockade of the pawns, which could make things difficult for white. } 36...Kf8 37. Bh3! b5 38. Kf2 Kg7 39. g4! Kh6 40. Rg1 hxg4 41. Bxg4 Bxg4 42. Nxg4+ Nxg4+ 43. Rxg4 Rd5 44. f6 Rd1?! 45. g7 1-0",
+     "notes": [
+      {
+       "ply": 1,
+       "note": "1.Nf3! — the anti-computer opening: no immediate center clash, no tactical shootout — Deep Blue's strength blunted."
+      }
+     ]
+    },
+    {
+     "id": "kasparov-x3d-fritz-2003",
+     "title": "Kasparov vs. X3D Fritz 2003 (game 3)",
+     "white": "Kasparov, Garry",
+     "black": "X3D Fritz",
+     "event": "Man-Machine World Championship",
+     "date": "2003.11.16",
+     "result": "1-0",
+     "source": "human_computer.pgn",
+     "intro": "Game 3 of the 2003 X3D Fritz match — the c5/b4 pawn storm closes the position exactly where Fritz struggles.",
+     "pgn": "[Event \"Man-Machine World Championship\"]\n[Site \"New York\"]\n[Date \"2003.11.16\"]\n[Round \"3\"]\n[White \"Kasparov, Garry\"]\n[Black \"X3D Fritz\"]\n[Result \"1-0\"]\n[ECO \"D45\"]\n[WhiteElo \"2830\"]\n[Annotator \"M�ller, Karsten\"]\n[PlyCount \"89\"]\nfine anti-computer chess game he fought back, giving Fritz absolutely no chance.} 1. Nf3 Nf6 2. c4 e6 3. Nc3 d5 4. d4 c6 5. e3 a6 $6 {This very principled (but highly dubious) move is the novelty compared to the 2nd game.} 6. c5 $5 and the dark squares on the queenside.} Nbd7 7. b4 a5 $2 {A strategical mistake. May be even the losing move in a higher sense as the position is now closed and Fritz does not understand it at all.} 8. b5 $1 { Black's pawn a5 is now very weak.} e5 9. Qa4 (9. dxe5 $2 Ne4 { gets tactical and plays into Fritz' hands.}) 9... Qc7 (9... Ne4 10. bxc6 Nxc3 11. cxd7+ Bxd7 12. Qb3 exd4 13. exd4 Na4 14. Qxb7 Bxc5 15. dxc5 O-O 16. Be3 Qf6 17. Bd4 Qe6+ 18. Ne5 Nxc5 19. Qb2 Rab8 20. Qe2 Rfc8 21. Qe3 Rb4 22. Be2 f6 23. Bg4 Qa6 24. Nxd7 {Loyer,A-Ricroque,J/FRA 2002/EXT 2003/1/2-1/2 (35)}) 10. Ba3 $1 {is aimed against sacrifices on c5 or b6. Furthermore the bishop can go to b4 after Nxa5 to free the queen.} e4 $2 { Fritz closes the centre. Not a good idea for a computer.} 11. Nd2 Be7 12. b6 $1 $146 {what a pawn chain. Ideal against Fritz!} (12. Be2 h5 13. b6 Qd8 14. h3 Nf8 15. O-O-O Ne6 16. Ndxe4 Nxe4 17. Nxe4 h4 18. Nd2 O-O 19. Rhg1 Re8 20. Bd3 Bf8 21. Bb2 Ng5 22. Qc2 a4 23. a3 Qe7 24. Rde1 Ne4 25. Nf1 Qg5 26. f3 Nf6 { Reshevsky,S-Keres,P/NLD/URS 1948/MainBase/0-1 (63)}) 12... Qd8 13. h3 { A dream position! Completely closed and a safe prey on a5.} O-O 14. Nb3 Bd6 $6 for Kasparov and only valueable time is lost.} (14... Nb8 { with the idea Nf6-d7 followed by f5 was better.}) 15. Rb1 $5 { protects prophylactically b6.} (15. cxd6 $4 Nxb6 {loses the queen.}) (15. Nxa5 $2 {is too early:} Nxb6 $1 16. cxb6 $2 Bxa3 17. Qxa3 Qxb6 $17) 15... Be7 $6 ( 15... Bb8 {is consequent. But a similar constallion was Deep Blue's doom in its first match against Kasparov.}) 16. Nxa5 $1 {take courage! This pawn has to be taken at some moment. It is very surprising that Fritz does not give a big disadvantage for itself. Every human playing Black would be shaking in his shoes.} Nb8 {Probably to protect c6 and to blockade on a6.} 17. Bb4 { Kasparov frees his pieces on the queenside with the following manovers.} Qd7 ({ After} 17... Ne8 $2 {Fritz calculated:} 18. Nxc6 Rxa4 19. Nxd8 Ra8 20. c6 Bxd8 21. c7 Bxc7 22. bxc7 Nxc7 23. Bxf8 $18) 18. Rb2 {Prophylaxis} Qe6 $6 { Fritz plays like a fish without water} (18... Ne8 19. Qd1 f5 {is the right plan now or later. But Fritz does not move its f-pawn until the end of the game. Have the programmers not allowed to \"weaken\" the king position?}) (18... Qf5 $2 {is refuted by} 19. Nxc6 $3) 19. Qd1 Nfd7 20. a3 Fritz shall be alone at sea.} Qh6 21. Nb3 Bh4 (21... f5 {is better again.}) 22. Qd2 reminds me of the great Tigran Petrosian. Very nice!} Be6 24. Kc1 Rd8 { Fritz has no plan and plays completely random moves. It is very hard to believe that such a powerful program does not know nothing about this position. ..} 25. Rc2 Nbd7 26. Kb2 {the king is very secure here. This is a well known concept: the king is better placed behind its own advanced pawn wall than crushed by the enemy pawn front. True Fritz has not even begun advancing his kingside pawns.} Nf8 27. a4 Ng6 {Black's moves make no real sense.} 28. a5 Ne7 29. a6 $1 {Very strong. Black will be completely dominated soon and his queenside is in ruins.} bxa6 (29... Rd7 30. axb7 Rxb7 31. g3 Bg5 32. Bg2 { and White wins analogously to the game.}) 30. Na5 { What a knight! A real monster!} Rdb8 31. g3 Bg5 32. Bg2 (32. h4 $2 Ng4 { gives Black counterplay, which he does not deserve.}) 32... Qg6 33. Ka1 $5 { slowly, slowly! Secure everything. Do not allow any tactics.} Kh8 {Fritz is completely at sea. In the meantime Kasparov prepares the decisive strike on the queenside slowly and calmly but steadily.} 34. Na2 {heading for b4} Bd7 35. Bc3 Ne8 36. Nb4 $18 Kg8 37. Rb1 Bc8 38. Ra2 Bh6 39. Bf1 Qe6 40. Qd1 {the queen head s for a4 to increase the pressure on a6 and c6. The time trouble is over and so it is over in a higher sense.} Nf6 41. Qa4 Bb7 42. Nxb7 Rxb7 43. Nxa6 $5 ({ An adventure like} 43. Bxa6 Rbb8 44. Nxc6 {is of course not neccessary.}) 43... Qd7 44. Qc2 Kh8 45. Rb3 ({A possible finish would have been} 45. Rb3 Kg8 46. Rba3 g6 47. Nb4 Rxa3 48. Rxa3 Kg7 49. Ra8 Nc8 50. Qa2 Nxb6 51. cxb6 Rxb6 52. Qa7 Rb7 53. Qc5 $18 {A superb performance by Kasparov. Fritz had absolutely no chance. Let us wait and see, if he can repeat it in the last gamo on Tuesday.}) 1-0",
+     "notes": [
+      {
+       "ply": 11,
+       "note": "c5! — the pawn storm closes the queenside; the closed position is exactly where Fritz struggles."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tal",
+   "name": "Mikhail Tal",
+   "country": "USSR/Latvia",
+   "blurb": "The magician from Riga — attack,initiative and sacrificed pawns for life.",
+   "games": [
+    {
+     "id": "tal-botvinnik-1960",
+     "title": "Tal–Botvinnik, World Championship 1960",
+     "white": "Tal",
+     "black": "Botvinnik",
+     "event": "World Championship",
+     "date": "1960.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "World Championship 1960 — Tal's queen sortie (Qg4, Qxg7!) ignites a kingside firestorm against Botvinnik's French.",
+     "pgn": "[Event \"World Championship\"]\n[Site \"?\"]\n[Date \"1960.??.??\"]\n[Round \"1\"]\n[White \"Tal\"]\n[Black \"Botvinnik\"]\n[Result \"1-0\"]\n[PlyCount \"63\"]\n1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Qc7 7.Qg4 f5 8.Qg3 Ne7 9.Qxg7 Rg8 10.Qxh7 cxd4 11.Kd1 Bd7 12.Qh5+ Ng6 13.Ne2 d3 14.cxd3 Ba4+ 15.Ke1 Qxe5 16.Bg5 Nc6 17.d4 Qc7 18.h4 e5 19.Rh3 Qf7 20.dxe5 Ncxe5 21.Re3 Kd7 22.Rb1 b6 23.Nf4 Rae8 24.Rb4 Bc6 25.Qd1 Nxf4 26.Rxf4 Ng6 27.Rd4 Rxe3+ 28.fxe3 Kc7 29.c4 dxc4 30.Bxc4 Qg7 31.Bxg8 Qxg8 32.h5 1-0",
+     "notes": [
+      {
+       "ply": 17,
+       "note": "Qxg7! — Tal takes the pawn and exposes the king; ...Rg8 tries to trap the queen, but the attack rolls on."
+      }
+     ]
+    },
+    {
+     "id": "spassky-tal-1973",
+     "title": "Spassky–Tal, Tallinn 1973",
+     "white": "Spassky",
+     "black": "Tal",
+     "event": "Tallinn",
+     "date": "1973.??.??",
+     "result": "0-1",
+     "source": "famous_games.pgn",
+     "intro": "Tallinn 1973 — Tal's exchange sacrifice Rxf3 blasts everything open; the pawn avalanche decides.",
+     "pgn": "[Event \"Tallinn\"]\n[Site \"?\"]\n[Date \"1973.??.??\"]\n[Round \"?\"]\n[White \"Spassky\"]\n[Black \"Tal\"]\n[Result \"0-1\"]\n[PlyCount \"76\"]\n1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Bg5 h6 5.Bh4 c5 6.d5 b5 7.dxe6 fxe6 8.cxb5 d5 9.e3 O-O 10.Nf3 Qa5 11.Bxf6 Rxf6 12.Qd2 a6 13.bxa6 Nc6 14.Be2 d4 15.exd4 Rxf3 16.Bxf3 cxd4 17.O-O dxc3 18.bxc3 Bxc3 19.Qd6 Rxa6 20.Bxc6 Bb4 21.Qb8 Rxc6 22.Rac1 Bc5 23.Rc2 Qa4 24.Qb3 Qf4 25.Qg3 Qf5 26.Rfc1 Bb7 27.Qf3 Qg5 28.Qb3 Rc7 29.g3 Bxf2+ 30.Kxf2 Qf6+ 31.Ke1 Qe5+ 32.Kf1 Ba6+ 33.Kg1 Qd4+ 34.Kg2 Qe4+ 35.Kg1 Bb7 36.h4 Qh1+ 37.Kf2 Rf7+ 38.Ke2 Qe4+ 0-1",
+     "notes": [
+      {
+       "ply": 30,
+       "note": "Rxf3!! — the exchange sacrifice blasts open the king; the pawns roll and the attack never slows."
+      }
+     ]
+    },
+    {
+     "id": "tal-larsen-1979",
+     "title": "Tal–Larsen, Montreal 1979",
+     "white": "Tal",
+     "black": "Larsen",
+     "event": "Montreal",
+     "date": "1979.??.??",
+     "result": "1-0",
+     "source": "famous_games.pgn",
+     "intro": "Montreal 1979 — the Bg5/Qd2 machinery collapses Larsen's center; Tal converts with precise endgame technique.",
+     "pgn": "[Event \"Montreal\"]\n[Site \"?\"]\n[Date \"1979.??.??\"]\n[Round \"?\"]\n[White \"Tal\"]\n[Black \"Larsen\"]\n[Result \"1-0\"]\n[PlyCount \"43\"]\n1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bg5 e6 7.Qd2 Be7 8.O-O-O a6 9.f4 Qc7 10.Be2 Nxd4 11.Qxd4 b5 12.e5 dxe5 13.fxe5 Nd5 14.Bxe7 Nxc3 15.Bf3 Nxd1 16.Bd6 Qc4 17.Qb6 Nf2 18.Bc6+ Bd7 19.Bxd7+ Kxd7 20.Qb7+ Kd8 21.Qxa8+ Qc8 22.Qa7 1-0",
+     "notes": []
+    },
+    {
+     "id": "geller-tal-1959",
+     "title": "Geller–Tal, USSR Championship 1959",
+     "white": "Efim Geller",
+     "black": "Mikhail Tal",
+     "event": "USSR Championship",
+     "date": "1959.01.14",
+     "result": "0-1",
+     "source": "tal-book.pgn",
+     "intro": "USSR Championship 1959 — Tal's Nfxe4 sacrifice opens the center and his pieces swarm.",
+     "pgn": "[Event \"USSR Championship\"]\n[Site \"Tbilisi URS\"]\n[Date \"1959.01.14\"]\n[EventDate \"1959.??.??\"]\n[Round \"4\"]\n[Result \"0-1\"]\n[White \"Efim Geller\"]\n[Black \"Mikhail Tal\"]\n[ECO \"A71\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"84\"]\n1.d4 Nf6 2.c4 c5 3.d5 e6 4.Nc3 exd5 5.cxd5 d6 6.e4 g6 7.Nf3 Bg7 8.Bg5 a6 9.a4 h6 10.Bf4 Bg4 11.Be2 O-O 12.O-O Re8 13.Qc2 Qc7 14.Rfe1 Nbd7 15.h3 Bxf3 16.Bxf3 c4 17.Be2 Rac8 18.a5 Nc5 19.Bxc4 Nfxe4 20.Nxe4 Rxe4 21.Rxe4 Nxe4 22.Qxe4 Qxc4 23.Qf3 Qb4 24.Qg3 Qxb2 25.Re1 Qb5 26.Qf3 Bf8 27.h4 Qxa5 28.Rb1 b5 29.h5 g5 30.Qg3 Qa2 31.Rd1 Qe2 {31...Qa4! +-} 32.Rd3 Bg7 33.Qh3 Rc2 34.Bxd6 Rc1+ 35.Kh2 Qxf2 36.Rf3 Qg1+ 37.Kg3 Qe1+ 38.Kh2 Be5+ 39.Bxe5 Qxe5+ 40.Qg3 Qxd5 41.Rd3 Qc5 42.Qg4 Qe5+ 0-1",
+     "notes": [
+      {
+       "ply": 38,
+       "note": "Nfxe4!! — the knight sacrifice opens the center; Geller's position collapses under the threats."
+      }
+     ]
+    },
+    {
+     "id": "botvinnik-tal-1961",
+     "title": "Botvinnik–Tal, World Championship Rematch 1961",
+     "white": "Mikhail Botvinnik",
+     "black": "Mikhail Tal",
+     "event": "Tal - Botvinnik World Championship Rematch",
+     "date": "1961.05.05",
+     "result": "0-1",
+     "source": "tal-book.pgn",
+     "intro": "World Championship Rematch 1961 — Tal's King's Indian setup outplays the old champion in a long maneuvering battle.",
+     "pgn": "[Event \"Tal - Botvinnik World Championship Rematch\"]\n[Site \"Moscow URS\"]\n[Date \"1961.05.05\"]\n[EventDate \"?\"]\n[Round \"19\"]\n[Result \"0-1\"]\n[White \"Mikhail Botvinnik\"]\n[Black \"Mikhail Tal\"]\n[ECO \"E81\"]\n[WhiteElo \"?\"]\n[BlackElo \"?\"]\n[PlyCount \"150\"]\n1.d4 Nf6 2.c4 d6 3.Nc3 g6 4.e4 Bg7 5.f3 O-O 6.Be3 a6 7.Qd2 c6 8.Bd3 e5 9.dxe5 dxe5 10.Na4 b5 11.Nb6 Ra7 12.Bc2 Be6 13.Qxd8 Rxd8 14.Ne2 Rb7 15.c5 a5 16.Kf2 Bf8 17.Rad1 Rxd1 18.Rxd1 Nfd7 19.Nxd7 Nxd7 20.Bb1 Bxc5 21.Bxc5 Nxc5 22.Rc1 Na6 23.f4 exf4 24.Nxf4 c5 25.Ke3 Kf8 26.e5 Ke7 27.Be4 Rc7 28.a4 bxa4 29.Ra1 Bb3 30.Nd5+ Bxd5 31.Bxd5 Rd7 32.Bc4 Nb4 33.Rxa4 Rd4 34.Bb5 Ke6 35.Rxa5 Nd5+ 36.Kf2 Kxe5 37.Be2 Kd6 38.Ra6+ Kd7 39.Ra7+ Nc7 40.b3 Rd2 41.Kf3 f5 42.h4 Kc6 43.Bc4 h6 44.g3 Rd4 45.Kf2 g5 46.hxg5 hxg5 47.Ra2 g4 48.Ra1 Kb6 49.Re1 Nb5 50.Re6+ Nd6 51.Ke3 Kc7 52.Bd3 Kc6 53.Bc2 Rb4 54.Rf6 Kd5 55.Rf8 Ke5 56.Ra8 Ne4 57.Re8+ Kd5 58.Rd8+ Ke6 59.Kf4 Nd2 60.Ke3 Nxb3 61.Re8+ Kd7+ 62.Re5 Kd6 63.Rxf5 Nd4 64.Rf2 Nxc2+ 65.Rxc2 Kd5 66.Rh2 Re4+ 67.Kd2 c4 68.Rh8 Rd4+ 69.Ke3 Rd3+ 70.Kf4 c3 71.Rd8+ Kc4 72.Rc8+ Kb3 73.Rb8+ Ka2 74.Rc8 Kb2 75.Rb8+ Kc1 0-1",
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "carlsen",
+   "name": "Magnus Carlsen",
+   "country": "Norway",
+   "blurb": "World champion and rating monster — positional perfection and endgame technique.",
+   "games": [
+    {
+     "id": "carlsen-nakamura-2018",
+     "title": "Carlsen–Nakamura 2018",
+     "white": "Carlsen, M.",
+     "black": "Nakamura, Hi",
+     "event": "chess.com Speed 3m+2spm 2017",
+     "date": "2018.01.03",
+     "result": "1/2-1/2",
+     "source": "carlsen-nakamura-2018.pgn",
+     "intro": "chess.com speed chess 2018 — a three-minute slugfest with ...Ng4 tactics and a rook ending that holds.",
+     "pgn": "[Event \"chess.com Speed 3m+2spm 2017\"]\n[Site \"chess.com INT\"]\n[Date \"2018.01.03\"]\n[Round \"4.16\"]\n[White \"Carlsen, M.\"]\n[Black \"Nakamura, Hi\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2832\"]\n[BlackElo \"2786\"]\n[Variant \"Standard\"]\n[TimeControl \"-\"]\n[ECO \"B72\"]\n[Opening \"Sicilian Defense: Dragon Variation, Classical Variation, Grigoriev Variation\"]\n[Termination \"Normal\"]\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. Be2 Nc6 8. Qd2 O-O 9. O-O-O Ng4 10. Bxg4 Bxg4 11. f3 Be6 12. Kb1 Rc8 13. h4 Qa5 14. Nd5 Bxd5 15. Qxa5 Nxa5 16. exd5 Nc4 17. Bc1 Nb6 18. Nb3 a5 19. Nxa5 Rc5 20. Nb3 Rxd5 21. Rxd5 Nxd5 22. h5 Rc8 23. hxg6 hxg6 24. Bd2 b5 25. c3 f5 26. a3 Nb6 27. Bg5 e6 28. Rh4 Nc4 29. Nd4 Bxd4 30. Rxd4 Kf7 31. b3 Na5 32. Kb2 d5 33. Rb4 Rb8 34. a4 e5 35. Rxb5 Rxb5 36. axb5 Ke6 37. Ka3 f4 38. Kb4 Nb7 39. b6 Kf5 40. Bh4 g5 41. Be1 Ke6 42. Kb5 e4 43. Kc6 Na5+ 44. Kb5 Nb7 45. b4 Kd7 46. Ka6 Kc8 47. Ka7 Nd6 48. c4 dxc4 49. fxe4 g4 50. e5 Nb5+ 51. Ka8 Nc7+ 52. bxc7 f3 53. gxf3 gxf3 54. b5 Kxc7 55. Ka7 c3 56. b6+ Kd7 57. b7 c2 58. b8=Q c1=Q 59. Qd6+ Ke8 60. Qe6+ Kf8 61. Bb4+ Kg7 62. Qf6+ Kh7 63. Qe7+ Kg6 64. Bc5 Kf5 65. e6 Qa1+ 66. Kb7 Qb2+ 67. Kc8 Qc3 68. Kd7 Qd3+ 69. Ke8 Qd5 70. Kf7 Qe5 71. Bd6 Qh8 72. Bg3 Qh7+ 73. Ke8 Qg8+ 74. Qf8+ Qxf8+ 75. Kxf8 Kxe6 76. Bf2 Kd7 77. Kf7 Kc6 1/2-1/2",
+     "notes": [
+      {
+       "ply": 18,
+       "note": "Ng4! — Nakamura's quick ...Ng4 hits the bishop pair; the speed game turns into a tactical melee."
+      }
+     ]
+    },
+    {
+     "id": "carlsen-nakamura-2020",
+     "title": "Carlsen–Nakamura 2020",
+     "white": "Carlsen, Magnus",
+     "black": "Nakamura, Hikaru",
+     "event": "Lindores Abbey Prelim",
+     "date": "2020.05.19",
+     "result": "1/2-1/2",
+     "source": "carlsen-nakamura-2020.pgn",
+     "intro": "Lindores Abbey Prelim 2020 — the Ne5 outpost, the h4-h5 storm and a rook-endgame draw by repetition.",
+     "pgn": "[Event \"Lindores Abbey Prelim\"]\n[Site \"chess24.com INT\"]\n[Date \"2020.05.19\"]\n[Round \"4\"]\n[White \"Carlsen, Magnus\"]\n[Black \"Nakamura, Hikaru\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2863\"]\n[BlackElo \"2736\"]\n[Variant \"Standard\"]\n[TimeControl \"-\"]\n[ECO \"D37\"]\n[Opening \"Queen's Gambit Declined: Three Knights Variation\"]\n[Termination \"Normal\"]\n1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. cxd5 exd5 6. Bf4 c6 7. Qc2 g6 8. e3 Bf5 9. Bd3 Bxd3 10. Qxd3 Nbd7 11. h4 Nb6 12. Ne5 Qc8 13. O-O-O Qe6 14. Kb1 Ne4 15. Qc2 Bb4 16. Nxe4 dxe4 17. h5 g5 18. Bxg5 f6 19. Rh4 fxg5 20. Rxe4 O-O 21. Ng6 Qf7 22. Nxf8 Rxf8 23. Re5 h6 24. g4 Bd6 25. Rf5 Qe6 26. e4 Re8 27. f3 Bf4 28. Rd3 Nc4 29. Qc3 Nd6 30. d5 Qe7 31. Rf6 Be5 32. Rg6+ Kh7 33. Qc2 c5 34. Re6 Qc7 35. Rxe8 Nxe8 36. d6 Nxd6 37. Rd5 Nf7 38. Rxc5 Qb6 39. a4 a6 40. a5 Qe6 41. Rd5 Kg7 42. Qc5 Qf6 43. Rd7 Bxb2 44. Rxb7 Bc3 45. Kc2 Be1 46. Qd5 Qxf3 47. Qe5+ Kg8 48. Qe8+ Kg7 49. Qe5+ Kg8 50. Qe8+ Kg7 51. Qe5+ 1/2-1/2",
+     "notes": [
+      {
+       "ply": 23,
+       "note": "Ne5! — the outpost invites ...Nb6 tricks; Carlsen answers precisely and the h-pawn storm begins."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nakamura",
+   "name": "Hikaru Nakamura",
+   "country": "USA",
+   "blurb": "Five-time US champion — sharp tactics and speed chess genius.",
+   "games": [
+    {
+     "id": "carlsen-nakamura-2018",
+     "title": "Carlsen–Nakamura 2018",
+     "white": "Carlsen, M.",
+     "black": "Nakamura, Hi",
+     "event": "chess.com Speed 3m+2spm 2017",
+     "date": "2018.01.03",
+     "result": "1/2-1/2",
+     "source": "carlsen-nakamura-2018.pgn",
+     "intro": "chess.com speed chess 2018 — a three-minute slugfest with ...Ng4 tactics and a rook ending that holds.",
+     "pgn": "[Event \"chess.com Speed 3m+2spm 2017\"]\n[Site \"chess.com INT\"]\n[Date \"2018.01.03\"]\n[Round \"4.16\"]\n[White \"Carlsen, M.\"]\n[Black \"Nakamura, Hi\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2832\"]\n[BlackElo \"2786\"]\n[Variant \"Standard\"]\n[TimeControl \"-\"]\n[ECO \"B72\"]\n[Opening \"Sicilian Defense: Dragon Variation, Classical Variation, Grigoriev Variation\"]\n[Termination \"Normal\"]\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. Be2 Nc6 8. Qd2 O-O 9. O-O-O Ng4 10. Bxg4 Bxg4 11. f3 Be6 12. Kb1 Rc8 13. h4 Qa5 14. Nd5 Bxd5 15. Qxa5 Nxa5 16. exd5 Nc4 17. Bc1 Nb6 18. Nb3 a5 19. Nxa5 Rc5 20. Nb3 Rxd5 21. Rxd5 Nxd5 22. h5 Rc8 23. hxg6 hxg6 24. Bd2 b5 25. c3 f5 26. a3 Nb6 27. Bg5 e6 28. Rh4 Nc4 29. Nd4 Bxd4 30. Rxd4 Kf7 31. b3 Na5 32. Kb2 d5 33. Rb4 Rb8 34. a4 e5 35. Rxb5 Rxb5 36. axb5 Ke6 37. Ka3 f4 38. Kb4 Nb7 39. b6 Kf5 40. Bh4 g5 41. Be1 Ke6 42. Kb5 e4 43. Kc6 Na5+ 44. Kb5 Nb7 45. b4 Kd7 46. Ka6 Kc8 47. Ka7 Nd6 48. c4 dxc4 49. fxe4 g4 50. e5 Nb5+ 51. Ka8 Nc7+ 52. bxc7 f3 53. gxf3 gxf3 54. b5 Kxc7 55. Ka7 c3 56. b6+ Kd7 57. b7 c2 58. b8=Q c1=Q 59. Qd6+ Ke8 60. Qe6+ Kf8 61. Bb4+ Kg7 62. Qf6+ Kh7 63. Qe7+ Kg6 64. Bc5 Kf5 65. e6 Qa1+ 66. Kb7 Qb2+ 67. Kc8 Qc3 68. Kd7 Qd3+ 69. Ke8 Qd5 70. Kf7 Qe5 71. Bd6 Qh8 72. Bg3 Qh7+ 73. Ke8 Qg8+ 74. Qf8+ Qxf8+ 75. Kxf8 Kxe6 76. Bf2 Kd7 77. Kf7 Kc6 1/2-1/2",
+     "notes": [
+      {
+       "ply": 18,
+       "note": "Ng4! — Nakamura's quick ...Ng4 hits the bishop pair; the speed game turns into a tactical melee."
+      }
+     ]
+    },
+    {
+     "id": "carlsen-nakamura-2020",
+     "title": "Carlsen–Nakamura 2020",
+     "white": "Carlsen, Magnus",
+     "black": "Nakamura, Hikaru",
+     "event": "Lindores Abbey Prelim",
+     "date": "2020.05.19",
+     "result": "1/2-1/2",
+     "source": "carlsen-nakamura-2020.pgn",
+     "intro": "Lindores Abbey Prelim 2020 — the Ne5 outpost, the h4-h5 storm and a rook-endgame draw by repetition.",
+     "pgn": "[Event \"Lindores Abbey Prelim\"]\n[Site \"chess24.com INT\"]\n[Date \"2020.05.19\"]\n[Round \"4\"]\n[White \"Carlsen, Magnus\"]\n[Black \"Nakamura, Hikaru\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2863\"]\n[BlackElo \"2736\"]\n[Variant \"Standard\"]\n[TimeControl \"-\"]\n[ECO \"D37\"]\n[Opening \"Queen's Gambit Declined: Three Knights Variation\"]\n[Termination \"Normal\"]\n1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. cxd5 exd5 6. Bf4 c6 7. Qc2 g6 8. e3 Bf5 9. Bd3 Bxd3 10. Qxd3 Nbd7 11. h4 Nb6 12. Ne5 Qc8 13. O-O-O Qe6 14. Kb1 Ne4 15. Qc2 Bb4 16. Nxe4 dxe4 17. h5 g5 18. Bxg5 f6 19. Rh4 fxg5 20. Rxe4 O-O 21. Ng6 Qf7 22. Nxf8 Rxf8 23. Re5 h6 24. g4 Bd6 25. Rf5 Qe6 26. e4 Re8 27. f3 Bf4 28. Rd3 Nc4 29. Qc3 Nd6 30. d5 Qe7 31. Rf6 Be5 32. Rg6+ Kh7 33. Qc2 c5 34. Re6 Qc7 35. Rxe8 Nxe8 36. d6 Nxd6 37. Rd5 Nf7 38. Rxc5 Qb6 39. a4 a6 40. a5 Qe6 41. Rd5 Kg7 42. Qc5 Qf6 43. Rd7 Bxb2 44. Rxb7 Bc3 45. Kc2 Be1 46. Qd5 Qxf3 47. Qe5+ Kg8 48. Qe8+ Kg7 49. Qe5+ Kg8 50. Qe8+ Kg7 51. Qe5+ 1/2-1/2",
+     "notes": [
+      {
+       "ply": 23,
+       "note": "Ne5! — the outpost invites ...Nb6 tricks; Carlsen answers precisely and the h-pawn storm begins."
+      }
+     ]
+    },
+    {
+     "id": "nakamura-kramnik-2012",
+     "title": "Nakamura–Kramnik, Istanbul Olympiad 2012",
+     "white": "Hikaru Nakamura",
+     "black": "Vladimir Kramnik",
+     "event": "Chess Olympiad",
+     "date": "2012.09.06",
+     "result": "1-0",
+     "source": "nakamura-kramnik-2012.pgn",
+     "intro": "Istanbul Olympiad 2012 — a Réti-style battle; Nakamura's h-pawn storm and clean endgame decide it.",
+     "pgn": "[Event \"Chess Olympiad\"]\n[Site \"Istanbul TUR\"]\n[Date \"2012.09.06\"]\n[EventDate \"2012.08.28\"]\n[Round \"9.1\"]\n[Result \"1-0\"]\n[White \"Hikaru Nakamura\"]\n[Black \"Vladimir Kramnik\"]\n[ECO \"A05\"]\n[WhiteElo \"2778\"]\n[BlackElo \"2797\"]\n[PlyCount \"159\"]\n1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. c4 c6 5. d4 d5 6. cxd5 cxd5 7. Nc3 Ne4 8. Qb3 Nxc3 9. bxc3 O-O 10. Nd2 e6 11. e4 Nc6 12. O-O Na5 13. Qd1 Qc7 14. Qf3 b6 15. Ba3 Rd8 16. e5 Ba6 17. Rfe1 Rac8 18. Bb4 Bh6 19. Qd1 Nc6 20. Ba3 Na5 21. Bb4 Nc6 22. Ba3 Na5 23. Nb1 b5 24. h4 Nc6 25. Bc5 Qb8 26. Qe2 Na5 27. Nd2 Rxc5 28. dxc5 Qc8 29. Nf3 Qxc5 30. Nh2 Bg7 31. h5 g5 32. h6 Bxh6 33. Qh5 Bg7 34. Qxg5 Nc6 35. Ng4 Qe7 36. Qxe7 Nxe7 37. a4 d4 38. axb5 Bxb5 39. Rxa7 d3 40. Rxe7 d2 41. Rd1 Be2 42. Ne3 Bxe5 43. c4 h5 44. Ra7 h4 45. Ra2 Bxd1 46. Nxd1 hxg3 47. fxg3 Bxg3 48. c5 f5 49. Ra7 e5 50. c6 e4 51. Bh3 Rc8 52. Ra6 Rf8 53. Ra5 f4 54. Kf1 e3 55. Ke2 Rf6 56. Ra8+ Kg7 57. Ra7+ Rf7 58. Rb7 Kf6 59. Kf3 Re7 60. Rxe7 Kxe7 61. c7 e2 62. c8=N+ Kf6 63. Kxe2 Ke5 64. Nb6 Kd4 65. Bg2 Be1 66. Nd5 Ke5 67. Nb4 Bh4 68. Nd3+ Kf5 69. Kxd2 Kg4 70. Ke2 Bf6 71. N1f2+ Kg3 72. Bf3 Bd8 73. Ne4+ Kh4 74. Ne5 Bc7 75. Ng6+ Kh3 76. Ne7 Bd8 77. Nf5 Bb6 78. Kf1 Kh2 79. Bg4 f3 80. Nh4 1-0",
+     "notes": [
+      {
+       "ply": 14,
+       "note": "Ne4! — the early knight outpost fights for the center against Kramnik's ...c6/...d5."
+      }
+     ]
+    },
+    {
+     "id": "nakamura-short-1",
+     "title": "Nakamura game 1 (1997.??)",
+     "white": "Bellaiche, Antony",
+     "black": "Nakamura, Hikaru",
+     "event": "Wch U10",
+     "date": "1997.??.??",
+     "result": "1-0",
+     "source": "nakamura_short.pgn",
+     "intro": "Hikaru at nine years old — World Championship Under-10 1997.",
+     "pgn": "[Event \"Wch U10\"]\n[Site \"Cannes\"]\n[Date \"1997.??.??\"]\n[Round \"1\"]\n[White \"Bellaiche, Antony\"]\n[Black \"Nakamura, Hikaru\"]\n[Result \"1-0\"]\n[WhiteElo \"\"]\n[BlackElo \"\"]\n[ECO \"E97\"]\n1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.b4 Nh5 10.Re1 Nf4 11.Bf1 f5 12.Bxf4 exf4 13.e5 h6 14.Qd2 g5 15.exd6 cxd6 16.Nd4 Ng6 17.Rad1 Ne5 18.c5 a5 19.a3 axb4 20.axb4 Qf6 21.Ncb5 dxc5 22.bxc5 Bd7 23.Nc7 Rac8 24.d6 b6 25.Nd5 Qf7 26.Ne7+ Kh8 27.Nxc8 bxc5 28.Nf3 Nxf3+ 29.gxf3 Bc6 30.Ne7 Bxf3 31.Be2 Bb7 32.Qd3 g4 33.Qxf5 Qxf5 34.Nxf5 Rxf5 35.d7 Bf6 36.d8=Q+ Bxd8 37.Rxd8+ Kg7 38.Rd7+ Rf7 39.Rxf7+ Kxf7 40.Bxg4 c4 41.Rc1 Bd5 42.Be2 Kf6 43.Bxc4 Be4 44.Re1 Bf5 45.f3 h5 46.h4 Kg6 47.Kg2 Kf6 48.Re8 Bd7 49.Rh8 Kg6 50.Bd3+ Kf6 51.Rxh5 Kg7 52.Rg5+ Kf6 53.Be4 Bc8 54.Rg4 Ke5 55.Rg8 Bd7 56.h5 Kf6 57.h6 Be6 58.h7 Bxg8 59.hxg8=Q Ke7 60.Qg4 Kf6  1-0",
+     "notes": []
+    },
+    {
+     "id": "nakamura-short-2",
+     "title": "Nakamura game 2 (1997.??)",
+     "white": "Nakamura, Hikaru",
+     "black": "El Mikati, Mohamad",
+     "event": "Wch U10",
+     "date": "1997.??.??",
+     "result": "1-0",
+     "source": "nakamura_short.pgn",
+     "intro": "Hikaru at nine years old — World Championship Under-10 1997; the Bxf7+ attack shows the early genius.",
+     "pgn": "[Event \"Wch U10\"]\n[Site \"Cannes\"]\n[Date \"1997.??.??\"]\n[Round \"2\"]\n[White \"Nakamura, Hikaru\"]\n[Black \"El Mikati, Mohamad\"]\n[Result \"1-0\"]\n[WhiteElo \"\"]\n[BlackElo \"\"]\n[ECO \"C11\"]\n1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.Bg5 dxe4 5.Nxe4 Be7 6.Bxf6 Bxf6 7.c3 Nc6 8.Nf3 e5 9.Nxf6+ Qxf6 10.dxe5 Nxe5 11.Qe2 O-O 12.Nxe5 Re8 13.O-O-O h6 14.Re1 Qf4+ 15.Qe3 Qf5 16.Bd3 Qe6 17.Bc4 Qf5 18.Bxf7+ Kf8 19.Ng6+ Kxf7 20.Qxe8+ Kf6 21.Re5 Qxe5 22.Nxe5 b6 23.Qc6+ Kxe5 24.Re1+ Kf4 25.g3+ Kg4 26.Re4+ Kf3 27.Rf4+ Ke2 28.Qf3+ Kf1 29.Re4 Bb7 30.Qh1+ Kxf2 31.Rf4+ Ke2 32.Qd1+ Ke3 33.Qd2+  1-0",
+     "notes": [
+      {
+       "ply": 35,
+       "note": "Bxf7+! — nine-year-old Nakamura sacrifices the bishop to drag the king into the open; the attack never stops."
+      }
+     ]
+    },
+    {
+     "id": "nakamura-short-3",
+     "title": "Nakamura game 3 (1997.??)",
+     "white": "Nakamura, Hikaru",
+     "black": "Eryomenko, Volodymyr",
+     "event": "Wch U10",
+     "date": "1997.??.??",
+     "result": "1-0",
+     "source": "nakamura_short.pgn",
+     "intro": "Hikaru at nine years old — World Championship Under-10 1997.",
+     "pgn": "[Event \"Wch U10\"]\n[Site \"Cannes\"]\n[Date \"1997.??.??\"]\n[Round \"4\"]\n[White \"Nakamura, Hikaru\"]\n[Black \"Eryomenko, Volodymyr\"]\n[Result \"1-0\"]\n[WhiteElo \"\"]\n[BlackElo \"\"]\n[ECO \"B01\"]\n1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 Bg4 6.Bc4 Nc6 7.Bb5 e6 8.Bxc6+ bxc6 9.h3 Bh5 10.O-O Be7 11.Re1 Qf5 12.Re3 Bg6 13.Ne1 Bd6 14.Bd2 Nd5 15.Nxd5 cxd5 16.c4 O-O 17.Rf3 Qh5 18.c5 Be4 19.cxd6 Bxf3 20.Nxf3 cxd6 21.Bf4 Rfd8 22.Qe2 Qf5 23.Qd2 Rac8 24.Rc1 Rc4 25.b3 Rxc1+ 26.Qxc1 f6 27.Bxd6 h6 28.Bg3 g5 29.Qc7 Re8 30.Qxa7 h5 31.Kh2 h4 32.Bd6 e5 33.dxe5 Qf4+ 34.Kh1 fxe5 35.Qd7 Ra8 36.Bxe5 Qe4 37.Qg7+  1-0",
+     "notes": []
+    }
+   ]
+  }
+ ]
+}
