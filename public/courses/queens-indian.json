@@ -335,10 +335,20 @@
           "to": "e3"
         },
         {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "...Be7 readies castling — the f8 bishop must move first; the ...d5 or ...c5 breaks remain Black's main plans."
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
           "san": "O-O",
           "from": "e8",
-          "to": "g8",
-          "note": "e3 solidifies White's centre; ...O-O finishes Black's development, ready for the ...d5 or ...c5 breaks."
+          "to": "g8"
         }
       ]
     },
@@ -465,10 +475,21 @@
           "to": "e3"
         },
         {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7",
+          "note": "...Be7 readies castling — the f8 bishop must move before the king can castle."
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
           "san": "O-O",
           "from": "e8",
           "to": "g8",
-          "note": "e3 and ...O-O complete development; White's early Bf4 keeps Bd3 and c3 options open."
+          "note": "...O-O completes Black's development; White mirrors with Be2/O-O — a flexible Queen's Indian battle where White's early Bf4 keeps Bd3 and c3 options open."
         }
       ]
     },
