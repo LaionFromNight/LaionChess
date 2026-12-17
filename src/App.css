@@ -1142,3 +1142,20 @@ body.lc-modal-lock .page-content { overflow-y: hidden; }
 .board-toolbar {
   min-height: 36px;
 }
+
+/* ── videos view (LC-121) — YouTube recording library ─────────────────────── */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.video-card {
+  display: flex; flex-direction: column; text-align: left; cursor: pointer; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius);
+  padding: 0; color: inherit; font: inherit;
+}
+.video-card:hover { border-color: var(--accent-border); }
+.video-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.video-card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+.video-card .ttl { font-weight: 700; font-size: 14px; line-height: 1.3; }
+.video-card .desc { font-size: 12px; color: var(--text-dim); }
+.video-card .meta { font-size: 11px; color: var(--text-faint); }
+.video-player { position: relative; width: 100%; max-width: 900px; aspect-ratio: 16 / 9; margin: 0 auto; }
+.video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
+@media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }

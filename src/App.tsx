@@ -63,6 +63,7 @@ import MasterGamesView from './views/MasterGamesView';
 import OpeningExplorerView from './views/OpeningExplorerView';
 import DailyQuizView from './views/DailyQuizView';
 import LessonsView from './views/LessonsView';
+import VideosView from './views/VideosView';
 import type { EndgameDef } from './data/endgames';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
@@ -160,7 +161,7 @@ function buildFoldedOpeningJson(tree: GameTree, title: string, side: PieceColor)
   };
 }
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'masters' | 'explorer';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'videos' | 'masters' | 'explorer';
 
 function MiniBoard({ fen, flipped }: { fen: string; flipped?: boolean }) {
   const { settings } = useSettings();
@@ -801,6 +802,7 @@ export default function App() {
     { view: 'explorer', label: 'Explorer', icon: '🔎' },
     { view: 'quiz', label: 'Quiz', icon: '❓' },
     { view: 'lessons', label: 'Lessons', icon: '📚' },
+    { view: 'videos', label: 'Videos', icon: '🎬' },
     { view: 'analysis', label: 'Analysis', icon: '♟' },
     { view: 'vision', label: 'Vision', icon: '◉' },
     { view: 'endgames', label: 'Endgames', icon: '♚' },
@@ -1013,6 +1015,7 @@ export default function App() {
         {activeView === 'explorer' && <OpeningExplorerView onTrain={openTrainerCourse} />}
         {activeView === 'quiz' && <DailyQuizView />}
         {activeView === 'lessons' && <LessonsView />}
+        {activeView === 'videos' && <VideosView />}
         {activeView === 'endgames' && <EndgamesView onStart={startEndgame} />}
 
         {activeView === 'sparring' && sparring && (
