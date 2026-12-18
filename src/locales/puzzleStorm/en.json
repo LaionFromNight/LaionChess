@@ -17,5 +17,6 @@
   "hint": "Hint",
   "hintPiece": "Hint: this piece moves.",
   "hintMove": "Hint: {san}",
-  "hintSolution": "Solution: {moves}"
+  "hintSolution": "Solution: {moves}",
+  "revealedSolved": "Solved after the reveal — no point, no bonus."
 }

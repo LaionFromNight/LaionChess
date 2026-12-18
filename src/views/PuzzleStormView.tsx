@@ -224,13 +224,22 @@ export default function PuzzleStormView({ onExit }: Props) {
     setFeedback('correct');
 
     if (newUserSolutions.length >= userMoveCount) {
-      // Solved: score, streak, and a time bonus, then the next puzzle.
-      const newStreak = streak + 1;
-      setScore(score + 1);
-      setStreak(newStreak);
-      setRunBestStreak(m => Math.max(m, newStreak));
-      setTimeLeft(t => Math.min(t + CORRECT_BONUS, MAX_SECONDS));
-      setFeedbackMsg(`Solved! +${CORRECT_BONUS}s`);
+      // Solved: score, streak, and a time bonus, then the next puzzle — unless
+      // the full solution was revealed (hint stage 'solution'): that completion
+      // still advances the storm, but adds no point, no bonus, no streak
+      // extension and no record (LC-126). The saved best carries no hint info,
+      // so old records are kept as they are and never marked hint-free.
+      const revealed = hintStage === 'solution';
+      if (!revealed) {
+        const newStreak = streak + 1;
+        setScore(score + 1);
+        setStreak(newStreak);
+        setRunBestStreak(m => Math.max(m, newStreak));
+        setTimeLeft(t => Math.min(t + CORRECT_BONUS, MAX_SECONDS));
+        setFeedbackMsg(`Solved! +${CORRECT_BONUS}s`);
+      } else {
+        setFeedbackMsg(stormMessages.revealedSolved);
+      }
       setLocked(true);
       const token = ++restartToken.current;
       setTimeout(() => {
