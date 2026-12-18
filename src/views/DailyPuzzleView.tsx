@@ -65,7 +65,10 @@ export default function DailyPuzzleView() {
   const { settings, setSetting } = useSettings();
   // LC-92: the hint banner below keeps its space (visibility), so the reserve
   // covers the banner too and the board never jumps when a hint appears.
-  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
+  // LC-127: header + banners above the board measure ~329 px on Chrome 159
+  // (phones), so the reserve must cover that plus a margin — 310 let the board
+  // bottom slip 6–9 px past the viewport on 375×667 and 834×1111.
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 340 });
 
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [loading, setLoading] = useState(true);
