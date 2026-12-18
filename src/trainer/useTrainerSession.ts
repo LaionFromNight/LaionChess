@@ -20,7 +20,7 @@ import {
 } from '../courses/progress';
 import { loadSrs, reviewLine, seedLine, dueIds, type SrsState } from '../courses/srs';
 import {
-  type DrillScope, drillPool, drillPoolLines, isAlternateLine,
+  type DrillScope, drillPool, drillPoolLines, isAlternateLine, branchOptions,
   loadDrillScope, saveDrillScope,
 } from '../courses/repertoire';
 
@@ -126,6 +126,9 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
   // refs for timeout-safe imperative flow (avoid stale closures in setTimeout)
   const stateRef = useRef(gameState);
   const plyRef = useRef(0);
+  /** SANs of the moves played so far — ref mirror of hist, fresh inside the
+   *  later()-scheduled reply/demo timers (their closures capture stale hist). */
+  const sansRef = useRef<string[]>([]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const doneRef = useRef(false);
   const modeRef = useRef(mode);
@@ -166,6 +169,7 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
     const before = stateRef.current;
     stateRef.current = state;
     plyRef.current += 1;
+    sansRef.current.push(san);
     setHist(h => [...h, { state, move: { from: mv.from, to: mv.to }, san }]);
     setViewIdx(null);
     // Move sounds in every trainer mode (demo, learn, practice, drill).
@@ -252,10 +256,21 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
     } else {
       const mk = mistakesRef.current;
       const text = modeRef.current === 'drill' ? 'Your move — what does the repertoire say?' : 'Your move — recall the line.';
-      setFeedback({ text, sub: mk ? `${mk} mistake${mk > 1 ? 's' : ''} so far` : '', tone: 'info' });
+      let sub = mk ? `${mk} mistake${mk > 1 ? 's' : ''} so far` : '';
+      if (modeRef.current === 'drill') {
+        // A divergence point has more than one right answer — say which branch
+        // the run is on, so the blind question still distinguishes the branch.
+        const opts = branchOptions(course, stateRef.current, sansRef.current, plyRef.current);
+        const distinct = new Set(opts.map(o => `${o.move.from.row}${o.move.from.col}${o.move.to.row}${o.move.to.col}`));
+        if (distinct.size > 1) {
+          const label = trainerMessages.drillBranchOn.replace('{line}', lineAt(lineIdxRef.current).name);
+          sub = sub ? `${label} · ${sub}` : label;
+        }
+      }
+      setFeedback({ text, sub, tone: 'info' });
       setHintArrow(null);
     }
-  }, []);
+  }, [course, lineAt]);
 
   // Plays consecutive opponent plies, then prompts the user (or finishes the line).
   const replyLoop = useCallback(() => {
@@ -345,6 +360,7 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
     const fresh = createInitialState();
     stateRef.current = fresh;
     plyRef.current = 0;
+    sansRef.current = [];
     setHist([{ state: fresh, move: null, san: null }]);
     setViewIdx(null);
     setLineIdx(idx);
@@ -450,10 +466,28 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
     if (!expected) return false;
     if (!legalTargets(st, from).some(t => same(t, to))) return false;
     const mv = resolvePly(st, expected);
+    if (modeRef.current === 'drill') {
+      // Blind Drill judges against every branch the course offers here: at a
+      // divergence point (King's Gambit after 2...exf4 — 3.Nf3 or 3.Bc4) both
+      // are right, and the run continues on the branch the learner picked.
+      const opts = branchOptions(course, st, sansRef.current, plyRef.current);
+      const matching = opts.filter(o => same(o.move.from, from) && same(o.move.to, to));
+      const hit = matching.find(o => o.idx === lineIdxRef.current) ?? matching[0];
+      if (hit) {
+        if (hit.idx !== lineIdxRef.current) {
+          lineIdxRef.current = hit.idx;
+          setLineIdx(hit.idx);
+        }
+        playUserMove(hit.move);
+        return true;
+      }
+      wrongMove(to);
+      return true;
+    }
     if (mv && same(mv.from, from) && same(mv.to, to)) { playUserMove(mv); return true; }
     wrongMove(to);
     return true;
-  }, [lineAt, playUserMove, wrongMove]);
+  }, [course, lineAt, playUserMove, wrongMove]);
 
   /** ⌫ Undo — take back to the user's last decision point (pops the
    *  opponent's replies too); the line re-prompts from that position.
@@ -470,6 +504,7 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
     const last = next[next.length - 1];
     stateRef.current = last.state;
     plyRef.current = next.length - 1;
+    sansRef.current = sansRef.current.slice(0, next.length - 1);
     doneRef.current = false;
     setHist(next);
     setViewIdx(null);

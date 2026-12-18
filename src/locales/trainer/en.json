@@ -6,6 +6,7 @@
   "drillScopeMainHint": "Drill draws only from the main repertoire — alternate lines stay out of this session.",
   "drillScopeAllHint": "Drill also draws alternate repertoire lines — they mix into retries and reviews.",
   "drillScopeExcluded": "Out of the current repertoire — switch to All lines to drill it.",
+  "drillBranchOn": "On the {line} branch — another branch's move counts as right here.",
   "reviewStart": "Review session →",
   "reviewBanner": "Review session",
   "reviewOf": "line {current} of {total}",

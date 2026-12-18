@@ -5,6 +5,8 @@
 // player picks a scope before the session; Drill draws, retries and due counts
 // for that session all stay inside the pool. Progress and SRS stay untouched.
 import type { Course, CourseLine } from './useCourses';
+import type { GameState } from '../chess/types';
+import { resolvePly, type ResolvedMove } from '../board/topArrows';
 
 export type DrillScope = 'main' | 'all';
 
@@ -31,6 +33,42 @@ export function drillPool(course: Course, scope: DrillScope): number[] {
 /** The pool as line objects, for counters (mastered / due). */
 export function drillPoolLines(course: Course, scope: DrillScope): CourseLine[] {
   return drillPool(course, scope).map(i => course.lines[i]);
+}
+
+// ── branch options at the live position ──────────────────────────────────────
+
+/** One course line that agrees with every played move so far, offering its
+ *  next ply (resolved against the board) as a right answer. */
+export interface BranchOption {
+  idx: number;
+  line: CourseLine;
+  move: ResolvedMove;
+}
+
+/**
+ * Every course line whose played SANs match the live position, with its next
+ * ply resolved against the board. At a divergence point (King's Gambit after
+ * 2...exf4: 3.Nf3 in four lines, 3.Bc4 in the alternate) there is more than
+ * one right answer — blind Drill judges the learner's move against all of
+ * them, so a correct repertoire move is never marked wrong for picking
+ * another branch. `playedSans[i]` is the SAN of the move played at ply i.
+ */
+export function branchOptions(
+  course: Course, state: GameState, playedSans: Array<string | null>, ply: number,
+): BranchOption[] {
+  const out: BranchOption[] = [];
+  course.lines.forEach((line, idx) => {
+    const next = line.plies[ply];
+    if (!next) return;
+    let matches = true;
+    for (let i = 0; i < ply; i++) {
+      if (line.plies[i]?.san !== playedSans[i]) { matches = false; break; }
+    }
+    if (!matches) return;
+    const move = resolvePly(state, next);
+    if (move) out.push({ idx, line, move });
+  });
+  return out;
 }
 
 // ── persistence: the choice survives reloads, per course ─────────────────────
