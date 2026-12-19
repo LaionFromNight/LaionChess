@@ -1,16 +1,8 @@
 // M1.3 publish filter: courses on this list stay internal (vault notes, not
-// published catalog entries) while the tag list is pending owner approval.
-// Pure data + pure predicate — the catalog filters through it; adjusting the
-// list means editing this file only.
-export const INTERNAL_COURSE_IDS: ReadonlySet<string> = new Set([
-  'scotch-game',
-  'caro-kann',
-  'vienna-game',
-  'english-opening',
-  'trompowsky-attack',
-  'scandinavian',
-  'dutch-defense',
-]);
+// published catalog entries). Reserved for harvested content that is not
+// published on the site; owner decision 2026-12-19 — our own courses all
+// publish, so the set is empty for now. Adjusting it means editing this file.
+export const INTERNAL_COURSE_IDS: ReadonlySet<string> = new Set();
 
 export function isPublished(courseId: string): boolean {
   return !INTERNAL_COURSE_IDS.has(courseId);
