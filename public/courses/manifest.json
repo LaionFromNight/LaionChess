@@ -45,7 +45,7 @@
       "name": "Benoni Defense",
       "desc": "Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, with queenside counterplay and an alternate 1...c5 repertoire.",
       "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
-      "status": "draft",
+      "status": "ready",
       "fromLevy": false
     },
     {

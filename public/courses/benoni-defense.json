@@ -3,33 +3,123 @@
   "id": "benoni-defense",
   "name": "Benoni Defense",
   "playAs": "b",
-  "description": "Play the Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, or choose 1...c5 for an alternate repertoire. Train Black’s queenside counterplay and responses to White’s central pawns.",
+  "description": "Play the Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, or choose 1...c5 for an alternate repertoire. Train Black's queenside counterplay and responses to White's central pawns.",
   "lines": [
     {
       "id": "benoni-taimanov",
       "name": "Modern Benoni — Taimanov Variation",
       "tag": "Main",
       "plies": [
-        {"san": "d4"},
-        {"san": "Nf6", "note": "Develop the knight before challenging White’s center."},
-        {"san": "c4"},
-        {"san": "c5", "note": "Pressure d4 from the flank."},
-        {"san": "d5"},
-        {"san": "e6", "note": "Prepare to exchange the e-pawn for White’s central d-pawn."},
-        {"san": "Nc3"},
-        {"san": "exd5", "note": "Trade on d5 and open the e-file for later counterplay."},
-        {"san": "cxd5"},
-        {"san": "d6", "note": "Support c5 and prepare kingside development."},
-        {"san": "e4"},
-        {"san": "g6", "note": "Prepare Bg7 to pressure the queenside along the long diagonal."},
-        {"san": "f4"},
-        {"san": "Bg7", "note": "Finish the fianchetto before White opens the center."},
-        {"san": "Bb5+"},
-        {"san": "Nfd7", "note": "Block the check with the f6 knight and keep b8 free for development."},
-        {"san": "a4"},
-        {"san": "O-O"},
-        {"san": "Nf3"},
-        {"san": "Na6", "note": "Develop via a6 and look for a route to b4 or c7."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "note": "Finish the fianchetto before White opens the center.",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Bb5+",
+          "note": "White checks to win time and blunt the g7 bishop's diagonal.",
+          "from": "f1",
+          "to": "b5"
+        },
+        {
+          "san": "Nfd7",
+          "note": "Block the check with the f6 knight and keep b8 free for development.",
+          "from": "f6",
+          "to": "d7"
+        },
+        {
+          "san": "a4",
+          "from": "a2",
+          "to": "a4"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Na6",
+          "note": "Develop via a6 and look for a route to b4 or c7.",
+          "from": "b8",
+          "to": "a6"
+        }
       ]
     },
     {
@@ -37,26 +127,216 @@
       "name": "Modern Benoni — Fianchetto Variation",
       "tag": "Main",
       "plies": [
-        {"san": "d4"},
-        {"san": "Nf6", "note": "Develop the knight before challenging White’s center."},
-        {"san": "c4"},
-        {"san": "c5", "note": "Pressure d4 from the flank."},
-        {"san": "d5"},
-        {"san": "e6", "note": "Prepare to exchange the e-pawn for White’s central d-pawn."},
-        {"san": "Nc3"},
-        {"san": "exd5", "note": "Trade on d5 and open the e-file for later counterplay."},
-        {"san": "cxd5"},
-        {"san": "d6", "note": "Support c5 and prepare kingside development."},
-        {"san": "Nf3"},
-        {"san": "g6", "note": "Prepare Bg7 to pressure the queenside along the long diagonal."},
-        {"san": "g3"},
-        {"san": "Bg7"},
-        {"san": "Bg2"},
-        {"san": "O-O", "note": "Castle before opening queenside files."},
-        {"san": "O-O"},
-        {"san": "a6", "note": "Prepare b5, the main queenside pawn break."},
-        {"san": "a4"},
-        {"san": "Re8", "note": "After a4 slows b5, use the semi-open e-file."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "g3",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle before opening queenside files.",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "a6",
+          "note": "Prepare b5, the main queenside pawn break.",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "a4",
+          "from": "a2",
+          "to": "a4"
+        },
+        {
+          "san": "Re8",
+          "note": "After a4 slows b5, use the semi-open e-file.",
+          "from": "f8",
+          "to": "e8"
+        }
+      ]
+    },
+    {
+      "id": "benoni-classical-traditional",
+      "name": "Classical Modern Benoni — Traditional Setup",
+      "tag": "Main",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Choose the Classical move order: e6 first, then c5 challenges d4.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank after White commits the knight.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Bg7",
+          "note": "Finish the fianchetto; e4 is now a target, not a free center.",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "note": "Traditional development: defend e4 and prepare castling.",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "note": "Both kings safe; the game becomes a race of pawn breaks (b5 vs e5/f4).",
+          "from": "e1",
+          "to": "g1"
+        }
       ]
     },
     {
@@ -64,26 +344,114 @@
       "name": "Classical Modern Benoni — Czerniak Defense",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4"},
-        {"san": "Nf6", "note": "Develop the knight before challenging White’s center."},
-        {"san": "c4"},
-        {"san": "c5", "note": "Pressure d4 from the flank."},
-        {"san": "d5"},
-        {"san": "e6", "note": "Prepare to exchange the e-pawn for White’s central d-pawn."},
-        {"san": "Nc3"},
-        {"san": "exd5", "note": "Trade on d5 and open the e-file for later counterplay."},
-        {"san": "cxd5"},
-        {"san": "d6", "note": "Support c5 and prepare kingside development."},
-        {"san": "e4"},
-        {"san": "g6", "note": "Prepare Bg7 to pressure the queenside along the long diagonal."},
-        {"san": "Nf3"},
-        {"san": "Bg7"},
-        {"san": "Be2"},
-        {"san": "O-O"},
-        {"san": "O-O"},
-        {"san": "Re8", "note": "Use the semi-open e-file to pressure White’s e4 pawn."},
-        {"san": "Nd2"},
-        {"san": "Nbd7", "note": "Develop the b8 knight and keep the option of moving it to e5."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Re8",
+          "note": "Use the semi-open e-file to pressure White's e4 pawn.",
+          "from": "f8",
+          "to": "e8"
+        },
+        {
+          "san": "Nd2",
+          "from": "f3",
+          "to": "d2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Develop the b8 knight and keep the option of moving it to e5.",
+          "from": "b8",
+          "to": "d7"
+        }
       ]
     },
     {
@@ -91,26 +459,229 @@
       "name": "Modern Benoni — Four Pawns Attack",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4"},
-        {"san": "Nf6", "note": "Develop the knight before challenging White’s center."},
-        {"san": "c4"},
-        {"san": "c5", "note": "Pressure d4 from the flank."},
-        {"san": "d5"},
-        {"san": "e6", "note": "Prepare to exchange the e-pawn for White’s central d-pawn."},
-        {"san": "Nc3"},
-        {"san": "exd5", "note": "Trade on d5 and open the e-file for later counterplay."},
-        {"san": "cxd5"},
-        {"san": "d6", "note": "Support c5 and prepare kingside development."},
-        {"san": "e4"},
-        {"san": "g6", "note": "Prepare Bg7 to pressure the queenside along the long diagonal."},
-        {"san": "f4"},
-        {"san": "Bg7"},
-        {"san": "Nf3"},
-        {"san": "O-O"},
-        {"san": "Be2"},
-        {"san": "Nbd7", "note": "Bring the b8 knight into play before committing to a pawn break."},
-        {"san": "O-O"},
-        {"san": "Re8", "note": "Pressure e4 with the rook while White’s pawn center is still intact."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Bring the b8 knight into play before committing to a pawn break.",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Re8",
+          "note": "Pressure e4 with the rook while White's pawn center is still intact.",
+          "from": "f8",
+          "to": "e8"
+        }
+      ]
+    },
+    {
+      "id": "benoni-four-pawns-main",
+      "name": "Modern Benoni — Four Pawns, Main Line",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "Re8",
+          "note": "Hit e4 first: the rook pressues the center before White consolidates.",
+          "from": "f8",
+          "to": "e8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Bring the b8 knight toward e5 or c5, the two main break squares.",
+          "from": "b8",
+          "to": "d7"
+        }
       ]
     },
     {
@@ -118,28 +689,992 @@
       "name": "Classical Modern Benoni — New York Variation",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4"},
-        {"san": "Nf6", "note": "Develop the knight before challenging White’s center."},
-        {"san": "c4"},
-        {"san": "c5", "note": "Pressure d4 from the flank."},
-        {"san": "d5"},
-        {"san": "e6", "note": "Prepare to exchange the e-pawn for White’s central d-pawn."},
-        {"san": "Nc3"},
-        {"san": "exd5", "note": "Trade on d5 and open the e-file for later counterplay."},
-        {"san": "cxd5"},
-        {"san": "d6", "note": "Support c5 and prepare kingside development."},
-        {"san": "e4"},
-        {"san": "g6", "note": "Prepare Bg7 to pressure the queenside along the long diagonal."},
-        {"san": "h3"},
-        {"san": "Bg7"},
-        {"san": "Nf3"},
-        {"san": "O-O"},
-        {"san": "Bd3"},
-        {"san": "b5"},
-        {"san": "Nxb5"},
-        {"san": "Re8", "note": "Offer the b-pawn to open lines and distract the c3 knight from e4."},
-        {"san": "Nc3"},
-        {"san": "Nbd7", "note": "Attack e4 before the knight has time to return to c3."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "h3",
+          "note": "Take b5 away from the knight and prepare Bd3 without pin worries.",
+          "from": "h2",
+          "to": "h3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
+          "san": "b5",
+          "note": "Offer the b-pawn to open lines and distract the c3 knight from e4.",
+          "from": "b7",
+          "to": "b5"
+        },
+        {
+          "san": "Nxb5",
+          "from": "c3",
+          "to": "b5"
+        },
+        {
+          "san": "Re8",
+          "note": "Open the e-file and chase the center while White's knight is offside.",
+          "from": "f8",
+          "to": "e8"
+        },
+        {
+          "san": "Nc3",
+          "from": "b5",
+          "to": "c3"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Attack e4 before the knight has time to return to c3.",
+          "from": "b8",
+          "to": "d7"
+        }
+      ]
+    },
+    {
+      "id": "benoni-modern-snake",
+      "name": "Modern Benoni — Snake Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "Bd6",
+          "note": "Snake setup: place the bishop on d6 before d6, eyeing e5 and b8.",
+          "from": "f8",
+          "to": "d6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "note": "Castle before the queenside storm; the d6 bishop needs a safe king.",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and prepare the e4/e5 storm; Bd3 is blocked by the e2 pawn.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Re8",
+          "note": "Press e4/e5 from behind on the semi-open e-file.",
+          "from": "f8",
+          "to": "e8"
+        },
+        {
+          "san": "e3",
+          "note": "Control d4 and f4; the f1 bishop gets air for Bd3 later.",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "a6",
+          "note": "Hold b5 and prepare the queenside pawn break.",
+          "from": "a7",
+          "to": "a6"
+        }
+      ]
+    },
+    {
+      "id": "benoni-uhlmann",
+      "name": "Modern Benoni — Uhlmann Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Choose the Classical move order: e6 first, then c5 challenges d4.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank after White commits the knight.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Uhlmann: pin the f6 knight and keep the option of Bh4 or Bd2.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Bg7",
+          "note": "Complete the fianchetto under the pin; g8 must stay empty for castling.",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Bd2",
+          "note": "Unpin quietly and keep e4 in reserve; the pin was a tempo tool.",
+          "from": "g5",
+          "to": "d2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Re8",
+          "note": "Press the center on the semi-open e-file after e4.",
+          "from": "f8",
+          "to": "e8"
+        }
+      ]
+    },
+    {
+      "id": "benoni-hastings",
+      "name": "Modern Benoni — Hastings Defense (3.g3)",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Choose the Classical move order: e6 first, then c5 challenges d4.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "g3",
+          "note": "Fianchetto move order: White delays Nc3 and prepares Bg2.",
+          "from": "g2",
+          "to": "g3"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank before White completes the fianchetto.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bg2",
+          "from": "f1",
+          "to": "g2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "a6",
+          "note": "Hastings: hold b5 and prepare a4/b5 or Nd2 with Re8.",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "a4",
+          "from": "a2",
+          "to": "a4"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Route the b8 knight to c5 or e5 once the queenside is fixed.",
+          "from": "b8",
+          "to": "d7"
+        },
+        {
+          "san": "Nd2",
+          "from": "f3",
+          "to": "d2"
+        },
+        {
+          "san": "Re8",
+          "note": "Use the semi-open e-file against e4, the classical target.",
+          "from": "f8",
+          "to": "e8"
+        }
+      ]
+    },
+    {
+      "id": "benoni-kings-pawn-f3",
+      "name": "Modern Benoni — King's Pawn Line with f3/Nge2",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f3",
+          "note": "King's Pawn Line: f3 supports e4 and keeps the f3 square for a knight.",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Nge2",
+          "note": "Keep f3 free for the pawn chain; Nge2 reroutes to g3 or f4.",
+          "from": "g1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Be3",
+          "note": "Develop with pressure; transposes to the Be3 line via a different order.",
+          "from": "c1",
+          "to": "e3"
+        }
+      ]
+    },
+    {
+      "id": "benoni-kings-pawn-be3",
+      "name": "Modern Benoni — King's Pawn Line with Be3",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f3",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be3",
+          "note": "Direct Be3 order; the f3/Nge2 route transposes here.",
+          "from": "c1",
+          "to": "e3"
+        },
+        {
+          "san": "a6",
+          "note": "Hold b5 and prepare the queenside expansion.",
+          "from": "a7",
+          "to": "a6"
+        },
+        {
+          "san": "Be2",
+          "note": "Quiet development; e5 breaks are met by ...Ne8 or ...f5 plans.",
+          "from": "f1",
+          "to": "e2"
+        }
+      ]
+    },
+    {
+      "id": "benoni-mikenas",
+      "name": "Modern Benoni — Mikenas Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "f4",
+          "note": "Mikenas/Pawn Storm base: f4 claims space before e5 arrives.",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "e5",
+          "note": "The storm break: e5 displaces the g7 bishop's ideal diagonal.",
+          "from": "e4",
+          "to": "e5"
+        },
+        {
+          "san": "Nd5",
+          "note": "Centralize the knight; it eyes e3 and c3, not c7.",
+          "from": "f6",
+          "to": "d5"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "f5",
+          "note": "Counter-strike in the center: f5 challenges e5 before it consolidates.",
+          "from": "f7",
+          "to": "f5"
+        },
+        {
+          "san": "exf6",
+          "from": "e5",
+          "to": "f6"
+        },
+        {
+          "san": "Nxf6",
+          "note": "Recapture and keep the f-file open for the rook.",
+          "from": "d5",
+          "to": "f6"
+        }
+      ]
+    },
+    {
+      "id": "benoni-averbakh",
+      "name": "Classical Benoni — Averbakh-Grivas Attack",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "e6",
+          "note": "Choose the Classical move order: e6 first, then c5 challenges d4.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank after White commits the knight.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Bg5",
+          "note": "Averbakh: pin the f6 knight to blunt ...Ne8 and keep e5 ideas alive.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Be6",
+          "note": "Block the diagonal and attack d5 from behind.",
+          "from": "c8",
+          "to": "e6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Trade bishops and answer ...Be6 directly; e5 follow-up is met by ...Nh5.",
+          "from": "f1",
+          "to": "d3"
+        }
+      ]
+    },
+    {
+      "id": "benoni-czerniak-tal",
+      "name": "Classical Benoni — Czerniak, Tal Line",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "Develop the knight before challenging White's center.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "c4",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "c5",
+          "note": "Pressure d4 from the flank.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e6",
+          "note": "Prepare to exchange the e-pawn for White's central d-pawn.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "exd5",
+          "note": "Trade on d5 and open the e-file for later counterplay.",
+          "from": "e6",
+          "to": "d5"
+        },
+        {
+          "san": "cxd5",
+          "from": "c4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and prepare kingside development.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare Bg7 to pressure the queenside along the long diagonal.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "Re8",
+          "from": "f8",
+          "to": "e8"
+        },
+        {
+          "san": "Nd2",
+          "from": "f3",
+          "to": "d2"
+        },
+        {
+          "san": "Nbd7",
+          "note": "Tal Line: Nbd7 keeps e5 in store and avoids the Na6 route.",
+          "from": "b8",
+          "to": "d7"
+        }
       ]
     },
     {
@@ -147,20 +1682,79 @@
       "name": "Alternate repertoire — Old Benoni, Semi-Benoni",
       "tag": "Alternate",
       "plies": [
-        {"san": "d4"},
-        {"san": "c5", "note": "Choose the Old Benoni move order and challenge d4 at once."},
-        {"san": "d5"},
-        {"san": "e5", "note": "Close the center with e5 and plan play on the flanks."},
-        {"san": "e4"},
-        {"san": "d6"},
-        {"san": "Nc3"},
-        {"san": "Be7"},
-        {"san": "Nf3"},
-        {"san": "Nf6"},
-        {"san": "Be2"},
-        {"san": "O-O"},
-        {"san": "O-O"},
-        {"san": "a6", "note": "Prepare b5 once the king is safe."}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "c5",
+          "note": "Choose the Old Benoni move order and challenge d4 at once.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "e5",
+          "note": "Close the center with e5 and plan play on the flanks.",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Be7",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "a6",
+          "note": "Prepare b5 once the king is safe.",
+          "from": "a7",
+          "to": "a6"
+        }
       ]
     },
     {
@@ -168,20 +1762,79 @@
       "name": "Alternate repertoire — Old Benoni, Queen Recapture",
       "tag": "Alternate",
       "plies": [
-        {"san": "d4"},
-        {"san": "c5", "note": "Choose the Old Benoni move order and challenge d4 at once."},
-        {"san": "dxc5"},
-        {"san": "Qa5+", "note": "Check from a5 and prepare to recover the pawn on c5."},
-        {"san": "Nc3"},
-        {"san": "Qxc5"},
-        {"san": "e4"},
-        {"san": "Nc6"},
-        {"san": "Nf3"},
-        {"san": "g6"},
-        {"san": "Be3"},
-        {"san": "Qa5", "note": "Move the queen out of the bishop’s attack and keep the fianchetto plan."},
-        {"san": "Bd3"},
-        {"san": "Bg7"}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "c5",
+          "note": "Choose the Old Benoni move order and challenge d4 at once.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "dxc5",
+          "from": "d4",
+          "to": "c5"
+        },
+        {
+          "san": "Qa5+",
+          "note": "Check from a5 and prepare to recover the pawn on c5.",
+          "from": "d8",
+          "to": "a5"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Qxc5",
+          "from": "a5",
+          "to": "c5"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Be3",
+          "from": "c1",
+          "to": "e3"
+        },
+        {
+          "san": "Qa5",
+          "note": "Move the queen out of the bishop's attack and keep the fianchetto plan.",
+          "from": "c5",
+          "to": "a5"
+        },
+        {
+          "san": "Bd3",
+          "from": "f1",
+          "to": "d3"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        }
       ]
     },
     {
@@ -189,22 +1842,90 @@
       "name": "Alternate repertoire — Benoni-Indian, Woozle",
       "tag": "Alternate",
       "plies": [
-        {"san": "d4"},
-        {"san": "c5", "note": "Choose the Old Benoni move order and challenge d4 at once."},
-        {"san": "d5"},
-        {"san": "Nf6", "note": "Choose the Benoni-Indian setup and keep the central pawn flexible."},
-        {"san": "Nc3"},
-        {"san": "Qa5", "note": "Pin the c3 knight while it still shields the king along the a5–e1 diagonal."},
-        {"san": "Bd2"},
-        {"san": "Qb6", "note": "Leave the bishop’s diagonal before the c3 knight moves, and put pressure on b2."},
-        {"san": "e4"},
-        {"san": "d6"},
-        {"san": "Nf3"},
-        {"san": "g6"},
-        {"san": "Be2"},
-        {"san": "Bg7"},
-        {"san": "O-O"},
-        {"san": "O-O"}
+        {
+          "san": "d4",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "c5",
+          "note": "Choose the Old Benoni move order and challenge d4 at once.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "Nf6",
+          "note": "Choose the Benoni-Indian setup and keep the central pawn flexible.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Qa5",
+          "note": "Pin the c3 knight while it still shields the king along the a5-e1 diagonal.",
+          "from": "d8",
+          "to": "a5"
+        },
+        {
+          "san": "Bd2",
+          "from": "c1",
+          "to": "d2"
+        },
+        {
+          "san": "Qb6",
+          "note": "Leave the bishop's diagonal before the c3 knight moves, and put pressure on b2.",
+          "from": "a5",
+          "to": "b6"
+        },
+        {
+          "san": "e4",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Nf3",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "g6",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Be2",
+          "from": "f1",
+          "to": "e2"
+        },
+        {
+          "san": "Bg7",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8"
+        }
       ]
     }
   ]
