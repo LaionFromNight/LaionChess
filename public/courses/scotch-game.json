@@ -4,287 +4,102 @@
   "name": "Scotch Game",
   "author": "LaionChess",
   "playAs": "w",
-  "description": "Open the center with 3.d4 and develop with tempo. Train the Scotch main lines and choose the Göring or Scotch Gambit as an alternate repertoire.",
+  "description": "Open the center with 3.d4 and develop with tempo. Train the Scotch main lines (Classical, Schmidt/Mieses, Steinitz Qh4, Horwitz), the named gambits (Scotch Gambit + Advance Variation, Göring Gambit + Double Pawn Sacrifice), Romanishin's 5.Nb3, the Sea-Cadet mate and the Nxd4/Lolli recaptures.",
   "lines": [
     {
       "id": "main-bc5",
-      "name": "Main Line — 4...Bc5",
+      "name": "Main Line — Classical Variation, 4...Bc5",
       "tag": "Main",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "From here, let's play pawn to e4 — stake a claim in the center."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop the knight and attack the e5 pawn."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "The Scotch! Strike the center immediately with d4."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Recapture with the knight — it sits proudly on d4."
-        },
-        {
-          "san": "Bc5",
-          "from": "f8",
-          "to": "c5"
-        },
-        {
-          "san": "Be3",
-          "from": "c1",
-          "to": "e3",
-          "note": "The bishop defends d4 and challenges c5. Be3 is the move."
-        },
-        {
-          "san": "Qf6",
-          "from": "d8",
-          "to": "f6"
-        },
-        {
-          "san": "c3",
-          "from": "c2",
-          "to": "c3",
-          "note": "Calmly defend the knight with c3 — the queen on f6 bites on granite."
-        },
-        {
-          "san": "Nge7",
-          "from": "g8",
-          "to": "e7"
-        },
-        {
-          "san": "Bc4",
-          "from": "f1",
-          "to": "c4",
-          "note": "Develop with Bc4, eyeing f7. White is comfortable."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — stake a claim in the center; the most popular first move in the pool (58%)."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop the knight and attack the e5 pawn; the main reply (61%)."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch! Strike the center immediately; 18% of all games reach this position."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take the pawn (75%); anything else lets Nxd4 win it with tempo."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with the knight; it lands on the natural hub d4 and attacks nothing yet, but owns the center."},
+        {"san": "Bc5", "from": "f8", "to": "c5", "note": "4...Bc5 — the Classical Variation (23%): develop actively and eye f2 before committing a knight. The alternatives: 4...Nxd4 (43%), 4...Nf6 Schmidt (13%), 4...Qf6, 4...d6, 4...Qh4, 4...Bb4+ — each has its own line below."},
+        {"san": "Be3", "from": "c1", "to": "e3", "note": "5.Be3 — defend d4 and challenge the c5 bishop at once; the main 5th move. Lasker's older 5.Nc3 Bb4 idea is documented in the vault note (Schmidt family)."},
+        {"san": "Qf6", "from": "d8", "to": "f6", "note": "5...Qf6 — attack d4 immediately (5%); press the knight before finishing development."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "6.c3 — calm defense: the pawn supports d4 and prepares the bishop's exit. The queen on f6 now bites on granite."},
+        {"san": "Nge7", "from": "g8", "to": "e7", "note": "6...Nge7 — the engine's choice here: develop without ...Nf6, which would let Bb5/Nb5 trade pieces and ease Black's life."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "7.Bc4 — develop with pressure on f7, the weakest square in Black's camp. The named alternative is 7.Qd2 (Blackburne Attack, catalog C45, engine +0.11)."},
+        {"san": "Bb6", "from": "c5", "to": "b6", "note": "7...Bb6 — the engine's reply: slip off the c4 attack and keep the a6–f1 diagonal alive."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — finish development and castle. Final hint: White is slightly worse here (-0.39) — the plan is Rad1 and Be1 pressing the d4–e3 center; watch ...Nge7-f5 hitting e3 and ...d5 breaks; the plan fails if Black is allowed ...d5 unchallenged while your own pieces sit on the wrong squares."}
       ]
     },
     {
       "id": "mieses-nf6",
-      "name": "Mieses Variation — 4...Nf6",
+      "name": "Schmidt Variation — Mieses Attack, 4...Nf6",
       "tag": "Main",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "Center first — e4."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Knight out, hit e5."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "Break with d4 — the Scotch move."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Take back with the knight."
-        },
-        {
-          "san": "Nf6",
-          "from": "g8",
-          "to": "f6"
-        },
-        {
-          "san": "Nxc6",
-          "from": "d4",
-          "to": "c6",
-          "note": "Trade on c6 first — damage the pawns before e5 hits the knight."
-        },
-        {
-          "san": "bxc6",
-          "from": "b7",
-          "to": "c6"
-        },
-        {
-          "san": "e5",
-          "from": "e4",
-          "to": "e5",
-          "note": "Now kick the f6 knight with e5 — the point of the Mieses."
-        },
-        {
-          "san": "Qe7",
-          "from": "d8",
-          "to": "e7"
-        },
-        {
-          "san": "Qe2",
-          "from": "d1",
-          "to": "e2",
-          "note": "Defend e5 with Qe2 and keep the pin on the e-file."
-        },
-        {
-          "san": "Nd5",
-          "from": "f6",
-          "to": "d5"
-        },
-        {
-          "san": "c4",
-          "from": "c2",
-          "to": "c4",
-          "note": "Ask the knight a question with c4."
-        },
-        {
-          "san": "Ba6",
-          "from": "c8",
-          "to": "a6"
-        },
-        {
-          "san": "b3",
-          "from": "b2",
-          "to": "b3",
-          "note": "Solidify c4 with b3 — White keeps the space advantage."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo on the hub square."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — the Schmidt Variation (13%): attack d4 and develop; Mieses' answer trades on c6 and pushes e5 for space."},
+        {"san": "Nxc6", "from": "d4", "to": "c6", "note": "5.Nxc6 — trade first: damage Black's pawns before ...e5 would drive the knight away. Lasker's Ch. IV example instead keeps knights with 5.Nc3 Bb4 6.Nxc6 bxc6 7.Bd3 d5! — the engine likes that ...d5 break (-0.20 before, +0.16 after exd5); see the vault note."},
+        {"san": "bxc6", "from": "b7", "to": "c6", "note": "5...bxc6 — recapture with the pawn; doubled c-pawns, but the center opens and Black's pieces gain lines."},
+        {"san": "e5", "from": "e4", "to": "e5", "note": "6.e5 — the point of the Mieses: kick the f6 knight and gain space; the knight must move and Black's development is delayed."},
+        {"san": "Qe7", "from": "d8", "to": "e7", "note": "6...Qe7 — the main reply: prepare ...Nd5 and ...Ba6 without committing the kingside."},
+        {"san": "Qe2", "from": "d1", "to": "e2", "note": "7.Qe2 — defend e5 and keep the pin on the e-file; the queen supports the space grab and readies b3."},
+        {"san": "Nd5", "from": "f6", "to": "d5", "note": "7...Nd5 — the knight finds its outpost; no ...c-pawn can chase it because c6 is already broken."},
+        {"san": "c4", "from": "c2", "to": "c4", "note": "8.c4 — ask the knight: it must move or be traded. This is the moment the space grab pays off."},
+        {"san": "Ba6", "from": "c8", "to": "a6", "note": "8...Ba6 — the bishop eyes c4 along a6–b5–c4–d3–e2: the pawn is pinned to the queen on e2, so 9.cxd5? allows ...Bxe2. It also challenges the b3–c4 diagonal before White locks it down. Drill hint: trace the diagonal from a6 — what do you uncover by moving the c4 pawn?"},
+        {"san": "b3", "from": "b2", "to": "b3", "note": "9.b3 — the engine's best here (+0.32): solidify c4 and enable Bb2 on the a1–h8 diagonal; the a6–e2 pin remains, so c4 stays under fire. The sharper 9.Nc3 Nxc3 10.bxc3 scores even higher (+0.85): trade and press the doubled pawns. Kasparov–Karpov (Lyon 1990, game 14) continued 9...O-O-O 10.g3 Re8 11.Bb2 f6 12.Bg2 — Black's ...f6 breaks e5 after Bg2."},
+        {"san": "Qh4", "from": "e7", "to": "h4", "note": "9...Qh4 — Black's best try; the queen sprints to h4 aiming at h2 and ...Bc5 ideas."},
+        {"san": "a3", "from": "a2", "to": "a3", "note": "10.a3 — prophylaxis: stop ...Bc5 from hitting d4 and prepare b4 to chase the a6 bishop (+0.11). Final hint: keep the e5 pawn standing — it cramps Black; develop Be2/O-O and press with Rad1; the plan dies if Black gets ...d6–d5 in unchallenged."}
       ]
     },
     {
       "id": "punish-qh4",
-      "name": "Punishing 4...Qh4?!",
+      "name": "Steinitz Variation — 4...Qh4?!",
       "tag": "Trap",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "Begin with e4."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop and attack e5."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "Open the center."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Recapture on d4."
-        },
-        {
-          "san": "Qh4",
-          "from": "d8",
-          "to": "h4"
-        },
-        {
-          "san": "Nc3",
-          "from": "b1",
-          "to": "c3",
-          "note": "The greedy queen came out early. Develop with Nc3 — don't panic about e4."
-        },
-        {
-          "san": "Bb4",
-          "from": "f8",
-          "to": "b4"
-        },
-        {
-          "san": "Be2",
-          "from": "f1",
-          "to": "e2",
-          "note": "Calmly play Be2. If the queen grabs e4, she walks into trouble."
-        },
-        {
-          "san": "Qxe4",
-          "from": "h4",
-          "to": "e4"
-        },
-        {
-          "san": "Nb5",
-          "from": "d4",
-          "to": "b5",
-          "note": "Ndb5! Threatening Nxc7+, forking king and rook. Black is already losing material."
-        },
-        {
-          "san": "Bxc3+",
-          "from": "b4",
-          "to": "c3"
-        },
-        {
-          "san": "bxc3",
-          "from": "b2",
-          "to": "c3",
-          "note": "Take back with the pawn — the threat on c7 still stands."
-        },
-        {
-          "san": "Kd8",
-          "from": "e8",
-          "to": "d8"
-        },
-        {
-          "san": "O-O",
-          "from": "e1",
-          "to": "g1",
-          "note": "Castle. Black's king is stuck in the center — huge attack coming."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Qh4", "from": "d8", "to": "h4", "note": "4...Qh4 — the Steinitz Variation (2%): the queen grabs early activity; it looks dangerous but exposes the king's side."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "5.Nc3 — develop and cover e4; do not panic about the queen's eyes on e4."},
+        {"san": "Bb4", "from": "f8", "to": "b4", "note": "5...Bb4 — pin the c3 knight and protect e4; the natural follow-up."},
+        {"san": "Be2", "from": "f1", "to": "e2", "note": "6.Be2 — calm development; if ...Qxe4 comes, the b5 jump is ready."},
+        {"san": "Qxe4", "from": "h4", "to": "e4", "note": "6...Qxe4 — take the pawn; the queen is centralized but will be chased."},
+        {"san": "Nb5", "from": "d4", "to": "b5", "note": "7.Ndb5 — the engine's best at this node (+0.62): threaten Nxc7+ forking king and rook. Honest truth: Black is NOT losing material — Bxc3 trades and the exposed queen finds activity."},
+        {"san": "Bxc3+", "from": "b4", "to": "c3", "note": "7...Bxc3+ — trade and blunt the attack; after bxc3 the c-file opens against Black's king."},
+        {"san": "bxc3", "from": "b2", "to": "c3", "note": "8.bxc3 — recapture with the pawn; the threat on c7 still stands and the center pawns flow."},
+        {"san": "Kd8", "from": "e8", "to": "d8", "note": "8...Kd8 — the king walks because Nxc7+ forks; castling is gone for the whole game."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "9.O-O — castle and finish development. Final hint: White is only ~equal here (-0.57) — play Re1 to chase the queen and Nd4 hitting c6; the plan works while Black's king stays in the center, and fails once Black completes ...Nf6/...Be7 and castles."}
+      ]
+    },
+    {
+      "id": "horwitz-nb5",
+      "name": "Horwitz Attack — 5.Nb5 vs 4...Qh4 (Blackburne Variation)",
+      "tag": "Trap",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Qh4", "from": "d8", "to": "h4", "note": "4...Qh4 — the Steinitz queen raid (2%)."},
+        {"san": "Nb5", "from": "d4", "to": "b5", "note": "5.Ndb5 — the Horwitz Attack (catalog C45): jump immediately, eyeing c7 and d6; the knight aims at the weakened dark squares around Black's king."},
+        {"san": "Bb4+", "from": "f8", "to": "b4", "note": "5...Bb4+ — check and develop; the only way to meet Nb5 without losing the e4 pawn."},
+        {"san": "Bd2", "from": "c1", "to": "d2", "note": "6.Bd2 — block with the bishop and keep the trade option; the pieces flow naturally."},
+        {"san": "Qxe4+", "from": "h4", "to": "e4", "note": "6...Qxe4+ — take with check; the queen is active but Black's development lags badly."},
+        {"san": "Be2", "from": "f1", "to": "e2", "note": "7.Be2 — block and prepare castling; the e4 queen will be harassed."},
+        {"san": "Kd8", "from": "e8", "to": "d8", "note": "7...Kd8 — the king moves again; Black has spent two moves on the king while White develops."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — castle with both rooks connected; the lead in development is real."},
+        {"san": "Bxd2", "from": "b4", "to": "d2", "note": "8...Bxd2 — trade the last minor piece touching your king; acceptable, but it concedes the bishop-pair shadow."},
+        {"san": "Qxd2", "from": "d1", "to": "d2", "note": "9.Qxd2 — recapture; the queen centralizes and the extra development tells (+0.25). Final hint: continue Nc3/f3 development and Rad1; watch ...a6 hitting b5 (the engine's answer); the plan fails if Black simply completes development and castles first."}
       ]
     },
     {
@@ -292,655 +107,256 @@
       "name": "Modern Setup — 4...g6",
       "tag": "Sideline",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "e4 to start."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Knight to f3."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "Strike with d4."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Knight takes d4."
-        },
-        {
-          "san": "g6",
-          "from": "g7",
-          "to": "g6"
-        },
-        {
-          "san": "Nc3",
-          "from": "b1",
-          "to": "c3",
-          "note": "Black goes for a fianchetto. Develop naturally — Nc3."
-        },
-        {
-          "san": "Bg7",
-          "from": "f8",
-          "to": "g7"
-        },
-        {
-          "san": "Be3",
-          "from": "c1",
-          "to": "e3",
-          "note": "Be3 reinforces d4 against the long diagonal."
-        },
-        {
-          "san": "Nf6",
-          "from": "g8",
-          "to": "f6"
-        },
-        {
-          "san": "Be2",
-          "from": "f1",
-          "to": "e2",
-          "note": "Finish development with Be2 — castle next."
-        },
-        {
-          "san": "O-O",
-          "from": "e8",
-          "to": "g8"
-        },
-        {
-          "san": "O-O",
-          "from": "e1",
-          "to": "g1",
-          "note": "Castle too. White has more space and a clear plan: f3, Qd2, Rad1."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "g6", "from": "g7", "to": "g6", "note": "4...g6 — a fianchetto setup (rare, <1%): Black prepares ...Bg7 instead of the classical ...Bc5; solid but slow."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "5.Nc3 — develop naturally and keep the strong d4 hub; nothing is conceded."},
+        {"san": "Bg7", "from": "f8", "to": "g7", "note": "5...Bg7 — fianchetto complete; the bishop pressures the long diagonal but commits the king's flank early."},
+        {"san": "Be3", "from": "c1", "to": "e3", "note": "6.Be3 — reinforce d4 against the g7 bishop and prepare your own development; the classical recipe."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "6...Nf6 — develop and attack d4; Black finally commits a knight."},
+        {"san": "Be2", "from": "f1", "to": "e2", "note": "7.Be2 — finish development; castle next and the position is comfortable."},
+        {"san": "O-O", "from": "e8", "to": "g8", "note": "7...O-O — castle."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — castle too. Final hint: near equal (-0.15) — White keeps more space; the plan is f4/Qd2/Rad1 building a kingside initiative while Black answers ...Re8/...f5; the plan fails if ...d5 is allowed unchallenged and the center locks."}
       ]
     },
     {
       "id": "check-bb4",
-      "name": "Check Sideline — 4...Bb4+",
+      "name": "Check Sideline — Malaniuk, 4...Bb4+",
       "tag": "Sideline",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "e4."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Nf3."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "d4."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Nxd4."
-        },
-        {
-          "san": "Bb4+",
-          "from": "f8",
-          "to": "b4"
-        },
-        {
-          "san": "c3",
-          "from": "c2",
-          "to": "c3",
-          "note": "Block the check with c3 — gain a tempo on the bishop."
-        },
-        {
-          "san": "Bc5",
-          "from": "b4",
-          "to": "c5"
-        },
-        {
-          "san": "Be3",
-          "from": "c1",
-          "to": "e3",
-          "note": "Be3, same recipe: defend d4, question the bishop."
-        },
-        {
-          "san": "Bb6",
-          "from": "c5",
-          "to": "b6"
-        },
-        {
-          "san": "Bc4",
-          "from": "f1",
-          "to": "c4",
-          "note": "Develop the bishop to its best diagonal — c4 eyes f7 and supports the d4 knight's outposts."
-        },
-        {
-          "san": "Nf6",
-          "from": "g8",
-          "to": "f6"
-        },
-        {
-          "san": "Nd2",
-          "from": "b1",
-          "to": "d2",
-          "note": "Nd2 protects e4 without blocking the c-pawn — c3 is already taken."
-        },
-        {
-          "san": "O-O",
-          "from": "e8",
-          "to": "g8"
-        },
-        {
-          "san": "O-O",
-          "from": "e1",
-          "to": "g1",
-          "note": "Castle. White has a free, harmonious position with a strong knight on d4."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Bb4+", "from": "f8", "to": "b4", "note": "4...Bb4+ — the Malaniuk Variation (1%): check and develop, provoking c3 which gains tempo on the bishop."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "5.c3 — block the check and gain a tempo; the d4/c3 pawn pair supports the center."},
+        {"san": "Bc5", "from": "b4", "to": "c5", "note": "5...Bc5 — retreat to the active square; the bishop keeps eyeing f2."},
+        {"san": "Be3", "from": "c1", "to": "e3", "note": "6.Be3 — same recipe as the main line: defend d4, challenge c5, prepare development."},
+        {"san": "Bb6", "from": "c5", "to": "b6", "note": "6...Bb6 — the bishop steps aside; both sides head for development."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "7.Bc4 — develop to the best diagonal, eyeing f7 and supporting the d4 knight."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "7...Nf6 — develop and attack d4."},
+        {"san": "Nd2", "from": "b1", "to": "d2", "note": "8.Nd2 — protect e4 without blocking the c-pawn (c3 is already taken); reroute via e2/f3 if needed."},
+        {"san": "O-O", "from": "e8", "to": "g8", "note": "8...O-O — castle."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "9.O-O — castle. Final hint: near equal (+0.04) — Black recaptures on d4 (Nxd4); answer Bxd4, then ...Bxd4 cxd4 opens the c-file and d5! strikes the center (the engine's sequence ends ...d5 exd5); the plan fails if the d4 knight stays untouched forever."}
       ]
     },
     {
       "id": "lazy-d6",
-      "name": "Lazy Defense — 3...d6",
+      "name": "Lazy Defense — 3...d6, then ...f6?!",
       "tag": "Punish",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "e4."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Nf3."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "d4 as always."
-        },
-        {
-          "san": "d6",
-          "from": "d7",
-          "to": "d6"
-        },
-        {
-          "san": "dxe5",
-          "from": "d4",
-          "to": "e5",
-          "note": "Black defends passively. Capture on e5 and force the issue."
-        },
-        {
-          "san": "dxe5",
-          "from": "d6",
-          "to": "e5"
-        },
-        {
-          "san": "Qxd8+",
-          "from": "d1",
-          "to": "d8",
-          "note": "Trade queens with check — Black loses castling rights."
-        },
-        {
-          "san": "Kxd8",
-          "from": "e8",
-          "to": "d8"
-        },
-        {
-          "san": "Bc4",
-          "from": "f1",
-          "to": "c4",
-          "note": "Bc4 hits f7. The endgame is simply better for White."
-        },
-        {
-          "san": "f6",
-          "from": "f7",
-          "to": "f6"
-        },
-        {
-          "san": "Nc3",
-          "from": "b1",
-          "to": "c3",
-          "note": "Develop — Black's king on d8 will suffer for the whole game."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "d6", "from": "d7", "to": "d6", "note": "3...d6 — the Philidor move order (8%): passive defense of e5; White punishes with the immediate break."},
+        {"san": "dxe5", "from": "d4", "to": "e5", "note": "4.dxe5 — open the center and force the issue (43%); the d-file opens against the king."},
+        {"san": "dxe5", "from": "d6", "to": "e5", "note": "4...dxe5 — recapture (43%); now Qxd8+ trades queens and strips Black's castling."},
+        {"san": "Qxd8+", "from": "d1", "to": "d8", "note": "5.Qxd8+ — trade queens with check (84%): Black loses castling rights and the king must walk."},
+        {"san": "Kxd8", "from": "e8", "to": "d8", "note": "5...Kxd8 — the king recaptures; Black is exposed in the endgame."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "6.Bc4 — hit f7; the endgame is simply better for White — the king on d8 will suffer."},
+        {"san": "f6", "from": "f7", "to": "f6", "note": "6...f6?! — a weak attempt to break the center (the engine prefers ...Ke8); it weakens e6/g6 and costs time."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "7.Nc3 — develop and pile on e5. Final hint: -0.33 — develop Be2/O-O first, then Ne5 exploiting the f6 weakness and the hole on e6; the plan fails if Black completes ...Be7/...Nge7 and covers e5."}
       ]
     },
     {
       "id": "nxd4",
-      "name": "4...Nxd4 5.Qxd4",
+      "name": "4...Nxd4 5.Qxd4 — queen recapture",
       "tag": "Sideline",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "From here, let's play pawn to e4 — stake a claim in the center."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop the knight and attack the e5 pawn."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "The Scotch! Strike the center immediately with d4."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Recapture with the knight — it sits proudly on d4."
-        },
-        {
-          "san": "Nxd4",
-          "from": "c6",
-          "to": "d4"
-        },
-        {
-          "san": "Qxd4",
-          "from": "d1",
-          "to": "d4",
-          "note": "Recapture with the queen — it's safe and dominates the center."
-        },
-        {
-          "san": "d6",
-          "from": "d7",
-          "to": "d6"
-        },
-        {
-          "san": "Nc3",
-          "from": "b1",
-          "to": "c3",
-          "note": "Develop and protect e4."
-        },
-        {
-          "san": "Nf6",
-          "from": "g8",
-          "to": "f6"
-        },
-        {
-          "san": "Bg5",
-          "from": "c1",
-          "to": "g5",
-          "note": "Pin the knight."
-        },
-        {
-          "san": "Be7",
-          "from": "f8",
-          "to": "e7"
-        },
-        {
-          "san": "O-O-O",
-          "from": "e1",
-          "to": "c1",
-          "note": "Castle long — a strong center and a quick attack."
-        }
-      ]
-    },
-    {
-      "id": "qf6",
-      "name": "4...Qf6 5.Be3 Bc5 6.c3",
-      "tag": "Sideline",
-      "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "From here, let's play pawn to e4 — stake a claim in the center."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop the knight and attack the e5 pawn."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "The Scotch! Strike the center immediately with d4."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Recapture with the knight — it sits proudly on d4."
-        },
-        {
-          "san": "Qf6",
-          "from": "d8",
-          "to": "f6"
-        },
-        {
-          "san": "Be3",
-          "from": "c1",
-          "to": "e3",
-          "note": "Protect d4 and develop — we transpose to the Main Line."
-        },
-        {
-          "san": "Bc5",
-          "from": "f8",
-          "to": "c5"
-        },
-        {
-          "san": "c3",
-          "from": "c2",
-          "to": "c3",
-          "note": "Support the d4-knight."
-        },
-        {
-          "san": "Nge7",
-          "from": "g8",
-          "to": "e7"
-        },
-        {
-          "san": "Bc4",
-          "from": "f1",
-          "to": "c4",
-          "note": "Same set-up as the Main Line."
-        }
-      ]
-    },
-    {
-      "id": "petroff",
-      "name": "2...Nf6 — Petroff with 5.Nc3",
-      "tag": "Sideline",
-      "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "From here, let's play pawn to e4 — stake a claim in the center."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop the knight and attack the e5 pawn."
-        },
-        {
-          "san": "Nf6",
-          "from": "g8",
-          "to": "f6"
-        },
-        {
-          "san": "Nxe5",
-          "from": "f3",
-          "to": "e5",
-          "note": "Take the pawn — after 3...Nxe4? 4.Qe2! wins material."
-        },
-        {
-          "san": "d6",
-          "from": "d7",
-          "to": "d6"
-        },
-        {
-          "san": "Nf3",
-          "from": "e5",
-          "to": "f3",
-          "note": "Retreat."
-        },
-        {
-          "san": "Nxe4",
-          "from": "f6",
-          "to": "e4"
-        },
-        {
-          "san": "Nc3",
-          "from": "b1",
-          "to": "c3",
-          "note": "The modern 5.Nc3: trade knights and castle long."
-        },
-        {
-          "san": "Nxc3",
-          "from": "e4",
-          "to": "c3"
-        },
-        {
-          "san": "dxc3",
-          "from": "d2",
-          "to": "c3",
-          "note": "Recapture to open lines for the pieces."
-        },
-        {
-          "san": "Be7",
-          "from": "f8",
-          "to": "e7"
-        },
-        {
-          "san": "Be3",
-          "from": "c1",
-          "to": "e3",
-          "note": "Develop."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "Qd2",
-          "from": "d1",
-          "to": "d2",
-          "note": "Prepare O-O-O and a kingside pawn storm."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Nxd4", "from": "c6", "to": "d4", "note": "4...Nxd4 — trade knights (43%, the most popular 4th move): damage White's center structure."},
+        {"san": "Qxd4", "from": "d1", "to": "d4", "note": "5.Qxd4 — recapture with the queen; centralized, but it will be chased by ...Qf6/Nf6."},
+        {"san": "d6", "from": "d7", "to": "d6", "note": "5...d6 — defend e5 and open the diagonal; a solid human move."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "6.Nc3 — develop and attack the queen; gain tempo."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "6...Nf6 — develop and attack d4."},
+        {"san": "Bg5", "from": "c1", "to": "g5", "note": "7.Bg5 — pin the f6 knight against the queen; the pin does real work."},
+        {"san": "Be7", "from": "f8", "to": "e7", "note": "7...Be7 — meet the pin calmly."},
+        {"san": "Bd3", "from": "f1", "to": "d3", "note": "8.Bd3 — free f1 for castling and point the bishop at h7; the Bg5 pin on f6 keeps working."},
+        {"san": "O-O", "from": "e8", "to": "g8", "note": "8...O-O — the engine's answer: castle and hide the king before White's initiative arrives."},
+        {"san": "h3", "from": "h2", "to": "h3", "note": "9.h3 — prophylaxis: stop ...Bg4 from pinning the f3 knight. Final hint: White is +0.28 here — press with Rad1 and Be1 against the exposed king; the plan fails if ...Be6/...Ne4 trades defuse the Bg5 pin."}
       ]
     },
     {
       "id": "nxd4-early",
-      "name": "3...Nxd4 4.Nxd4 exd4 5.Qxd4",
+      "name": "Lolli Variation — 3...Nxd4 4.Nxd4 exd4 5.Qxd4",
       "tag": "Sideline",
       "plies": [
-        {
-          "san": "e4",
-          "from": "e2",
-          "to": "e4",
-          "note": "From here, let's play pawn to e4 — stake a claim in the center."
-        },
-        {
-          "san": "e5",
-          "from": "e7",
-          "to": "e5"
-        },
-        {
-          "san": "Nf3",
-          "from": "g1",
-          "to": "f3",
-          "note": "Develop the knight and attack the e5 pawn."
-        },
-        {
-          "san": "Nc6",
-          "from": "b8",
-          "to": "c6"
-        },
-        {
-          "san": "d4",
-          "from": "d2",
-          "to": "d4",
-          "note": "The Scotch! Strike the center immediately with d4."
-        },
-        {
-          "san": "Nxd4",
-          "from": "c6",
-          "to": "d4"
-        },
-        {
-          "san": "Nxd4",
-          "from": "f3",
-          "to": "d4",
-          "note": "Take the knight."
-        },
-        {
-          "san": "exd4",
-          "from": "e5",
-          "to": "d4"
-        },
-        {
-          "san": "Qxd4",
-          "from": "d1",
-          "to": "d4",
-          "note": "The queen is centralized and White leads in development."
-        },
-        {
-          "san": "Ne7",
-          "from": "g8",
-          "to": "e7"
-        },
-        {
-          "san": "Bc4",
-          "from": "f1",
-          "to": "c4",
-          "note": "Develop, eyeing f7."
-        },
-        {
-          "san": "Ng6",
-          "from": "e7",
-          "to": "g6"
-        },
-        {
-          "san": "O-O",
-          "from": "e1",
-          "to": "g1",
-          "note": "Castle — clearly more comfortable for White."
-        }
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "Nxd4", "from": "c6", "to": "d4", "note": "3...Nxd4 — the Lolli Variation (2%): trade knights before Nxd4; the catalog stops here."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture; the d4 knight stands strong."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "4...exd4 — take the knight; the e-file opens."},
+        {"san": "Qxd4", "from": "d1", "to": "d4", "note": "5.Qxd4 — recapture with the queen; note this is the same position as the 4...Nxd4 line reached by a different move order (transposition — see that line's notes)."},
+        {"san": "Qf6", "from": "d8", "to": "f6", "note": "5...Qf6 — the engine's best: attack the queen and develop with tempo."},
+        {"san": "Qc4", "from": "d4", "to": "c4", "note": "6.Qc4 — the engine's best (+0.62): keep the queen safe and eye f7; the queen lands on an active square without being chased again. Final hint: after ...Bd6 the queen retreats — develop Nc3/Nf3 and castle; the plan fails if the queen is chased around by ...Ne7/...Bd6 while Black completes development."}
+      ]
+    },
+    {
+      "id": "qf6",
+      "name": "4...Qf6 5.Be3 Bc5 6.c3 — transposition to the Main Line",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Qf6", "from": "d8", "to": "f6", "note": "4...Qf6 — attack d4 early (5%); a different move order into the same position as the Classical line."},
+        {"san": "Be3", "from": "c1", "to": "e3", "note": "5.Be3 — defend d4 and develop; we transpose to the Main Line."},
+        {"san": "Bc5", "from": "f8", "to": "c5", "note": "5...Bc5 — the Classical bishop; same position as Main Line move 8."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "6.c3 — support the d4 knight; same as Main Line move 10."},
+        {"san": "Nge7", "from": "g8", "to": "e7", "note": "6...Nge7 — same as Main Line move 11."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "7.Bc4 — same set-up as the Main Line. Final hint: identical position — study the Main Line notes; the only difference is the move order, which matters when Black deviates earlier."}
+      ]
+    },
+    {
+      "id": "scotch-gambit-main",
+      "name": "Scotch Gambit — main line vs 4...Nf6",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "4.Bc4 — the Scotch Gambit (21%): develop toward f7 and leave the d4 pawn — gambit style. (The catalog's Dubois Réti Defense is the same position reached by 3.Bc4 Nf6 4.d4 exd4 — see the vault note.)"},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — the main reply (27%); attack d4 and develop. Haxo (4...Bc5, 24%), London (4...Bb4+, 7%) and Benima (4...Be7, 7%) are the named alternatives."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "5.O-O — castle before opening the e-file; the rook lands ready."},
+        {"san": "Nxe4", "from": "f6", "to": "e4", "note": "5...Nxe4 — take the pawn (the engine's choice); White gets compensation on the e-file."},
+        {"san": "Re1", "from": "f1", "to": "e1", "note": "6.Re1 — attack the knight with the rook; the e-file opens with tempo."},
+        {"san": "d5", "from": "d7", "to": "d5", "note": "6...d5 — block the file and close the center; Lasker's principle: never forfeit the ...d5 break."},
+        {"san": "Bxd5", "from": "c4", "to": "d5", "note": "7.Bxd5 — take and expose the queen."},
+        {"san": "Qxd5", "from": "d8", "to": "d5", "note": "7...Qxd5 — recapture; the queen stands in the open."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "8.Nc3 — develop with tempo against the queen; gain a move."},
+        {"san": "Qa5", "from": "d5", "to": "a5", "note": "8...Qa5 — retreat along the diagonal; the queen keeps eyeing c3/e4."},
+        {"san": "Nxe4", "from": "c3", "to": "e4", "note": "9.Nxe4 — take the knight with the c3 knight and keep the rook active on the e-file. Final hint: near equal (-0.11) — Black answers ...Be7/...Bg4; the concrete plan: develop Be3, castle, and double rooks on the e-file against the isolated e4 pawn; the plan fails if Black completes development and the e4 pawn is defensible."}
+      ]
+    },
+    {
+      "id": "scotch-gambit-advance",
+      "name": "Scotch Gambit — Advance Variation, 5.e5",
+      "tag": "Alternate",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "4.Bc4 — the Scotch Gambit (21%)."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — the main reply (27%)."},
+        {"san": "e5", "from": "e4", "to": "e5", "note": "5.e5 — the Advance Variation (catalog C44): gain space and kick the knight; Lasker (Chess Strategy, Ch. IV, line III) answers with the immediate ...d5 break."},
+        {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — Lasker's P-Q4!: \"In no case should Black forfeit his chance of playing P-Q4\" — the break frees Black's bishop and closes the center."},
+        {"san": "Bb5", "from": "c4", "to": "b5", "note": "6.Bb5 — the engine's best (+0.13 after 5...d5): pin the knight and keep the outposts; the bishop aims at c6."},
+        {"san": "Ne4", "from": "f6", "to": "e4", "note": "6...Ne4 — the engine's answer: the knight steps to the active square. Final hint: near equal (+0.03) — White plays Nd4 challenging the knight and Bxc6 after ...Bd7; the plan works while the e5 pawn cramps Black, and fails if ...d4 locks the center or ...f6 undermines e5."}
       ]
     },
     {
       "id": "goring-gambit-accepted",
-      "name": "Alternate repertoire — Göring Gambit Accepted",
+      "name": "Göring Gambit Accepted — main line",
       "tag": "Alternate",
       "plies": [
-        {"san": "e4"},
-        {"san": "e5"},
-        {"san": "Nf3"},
-        {"san": "Nc6"},
-        {"san": "d4"},
-        {"san": "exd4"},
-        {"san": "c3", "note": "Offer the c-pawn to develop quickly and open lines."},
-        {"san": "dxc3"},
-        {"san": "Nxc3", "note": "Develop the knight by recapturing and keep pressure on the center."},
-        {"san": "Bb4"},
-        {"san": "Bc4", "note": "Develop toward f7 and prepare to castle."},
-        {"san": "d6"},
-        {"san": "O-O"},
-        {"san": "Nf6"},
-        {"san": "Bg5"},
-        {"san": "O-O"},
-        {"san": "Nd5", "note": "Centralize the knight and attack the bishop on b4."}
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "4.c3 — the Göring Gambit (6%): offer the c-pawn to develop quickly and open lines."},
+        {"san": "dxc3", "from": "d4", "to": "c3", "note": "4...dxc3 — take (44% of Göring games); the Double Pawn Sacrifice 5.Bc4 is the named alternative below."},
+        {"san": "Nxc3", "from": "b1", "to": "c3", "note": "5.Nxc3 — recapture and develop with pressure on the center."},
+        {"san": "Bb4", "from": "f8", "to": "b4", "note": "5...Bb4 — the main line (catalog C44): pin and develop; Bardeleben (5.Bc4 Nf6 6.Nxc3) is the named alternative."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "6.Bc4 — develop toward f7 and prepare to castle."},
+        {"san": "d6", "from": "d7", "to": "d6", "note": "6...d6 — solid defense; Black closes the center."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "7.O-O — castle; the gambit pawn is gone but development leads."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "7...Nf6 — develop and attack d4."},
+        {"san": "Bg5", "from": "c1", "to": "g5", "note": "8.Bg5 — pin the knight; standard development."},
+        {"san": "O-O", "from": "e8", "to": "g8", "note": "8...O-O — castle."},
+        {"san": "Ncd5", "from": "c3", "to": "d5", "note": "9.Ncd5 — the engine's best (+0.67): centralize the knight and attack the b4 bishop (disambiguated — the c3 knight, not the f3 one). Final hint: Black answers ...Be6 hitting the knight; after Bxe6/fxe6 the h7 pawn recapture opens the h-file — press with Rad1/Qd2... the plan fails if the d5 knight is traded without compensation."}
       ]
     },
     {
-      "id": "scotch-gambit-dubois-reti",
-      "name": "Alternate repertoire — Scotch Gambit against 4...Nf6",
+      "id": "goring-dps",
+      "name": "Göring Gambit — Double Pawn Sacrifice, 5.Bc4",
       "tag": "Alternate",
       "plies": [
-        {"san": "e4"},
-        {"san": "e5"},
-        {"san": "Nf3"},
-        {"san": "Nc6"},
-        {"san": "d4"},
-        {"san": "exd4"},
-        {"san": "Bc4", "note": "Develop toward f7 and leave the d4 pawn for now."},
-        {"san": "Nf6"},
-        {"san": "O-O", "note": "Castle before opening the e-file."},
-        {"san": "Nxe4"},
-        {"san": "Re1", "note": "Attack the knight on e4 with the rook."},
-        {"san": "d5"},
-        {"san": "Bxd5"},
-        {"san": "Qxd5"},
-        {"san": "Nc3", "note": "Develop with tempo against the queen."},
-        {"san": "Qa5"},
-        {"san": "Nxe4", "note": "Capture the knight on e4 and keep the rook active on the e-file."}
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "4.c3 — the Göring Gambit (6%)."},
+        {"san": "dxc3", "from": "d4", "to": "c3", "note": "4...dxc3 — take."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "5.Bc4 — the Double Pawn Sacrifice (catalog C44): give the c-pawn AND develop fast; the engine likes it (+0.35 at this node)."},
+        {"san": "cxb2", "from": "c3", "to": "b2", "note": "5...cxb2 — the engine's answer: take the second pawn; the bishop on b2 lives."},
+        {"san": "Bxb2", "from": "c1", "to": "b2", "note": "6.Bxb2 — recapture with the c1 bishop (the c4 bishop cannot reach b2); Bb2 eyes g7 along the long diagonal. Final hint: +0.42 — Black answers ...Bb4; the concrete plan is Nc3, O-O and Qb3 pressing b7/d5; the plan fails if the b2 bishop is traded without king safety."}
+      ]
+    },
+    {
+      "id": "romanishin-nb3",
+      "name": "Romanishin Variation — 5.Nb3 Bb4+ 6.c3",
+      "tag": "Sideline",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "Nxd4", "from": "f3", "to": "d4", "note": "4.Nxd4 — recapture with tempo."},
+        {"san": "Bc5", "from": "f8", "to": "c5", "note": "4...Bc5 — the Classical Variation (23%)."},
+        {"san": "Nb3", "from": "d4", "to": "b3", "note": "5.Nb3 — the Romanishin move (catalog C45): retreat the knight and attack the c5 bishop; the Potter idea 5.Nb3 alone scores worse (-0.33) — the Bb4+ follow-up is what makes it work."},
+        {"san": "Bb4+", "from": "c5", "to": "b4", "note": "5...Bb4+ — check and develop; the bishop keeps the pin theme alive."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "6.c3 — the engine's best (+0.38): block and gain tempo. Final hint: Black answers ...Be7 — develop Nc3/Nf3, castle, and press the center with f4/d5 ideas... the plan works while the b3 knight covers d4/d5; it fails if the knight is traded into passivity."}
+      ]
+    },
+    {
+      "id": "sea-cadet",
+      "name": "Sea-Cadet Mate — Göring Gambit trap",
+      "tag": "Trap",
+      "plies": [
+        {"san": "e4", "from": "e2", "to": "e4", "note": "1.e4 — claim the center."},
+        {"san": "e5", "from": "e7", "to": "e5"},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "2.Nf3 — develop and hit e5."},
+        {"san": "Nc6", "from": "b8", "to": "c6"},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "3.d4 — the Scotch break."},
+        {"san": "exd4", "from": "e5", "to": "d4", "note": "3...exd4 — take (75%)."},
+        {"san": "c3", "from": "c2", "to": "c3", "note": "4.c3 — the Göring Gambit (6%)."},
+        {"san": "dxc3", "from": "d4", "to": "c3", "note": "4...dxc3 — take."},
+        {"san": "Nxc3", "from": "b1", "to": "c3", "note": "5.Nxc3 — recapture and develop."},
+        {"san": "d6", "from": "d7", "to": "d6", "note": "5...d6 — solid defense."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "6.Bc4 — develop toward f7."},
+        {"san": "Bg4", "from": "c8", "to": "g4", "note": "6...Bg4 — pin the f3 knight; the trap is set."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "7.O-O — castle."},
+        {"san": "Ne5", "from": "c6", "to": "e5", "note": "7...Ne5 — attack the c4 bishop and the f3 pin; greedy looking."},
+        {"san": "Nxe5", "from": "f3", "to": "e5", "note": "8.Nxe5 — take with the f3 knight and open the diagonal."},
+        {"san": "Bxd1", "from": "g4", "to": "d1", "note": "8...Bxd1 — take the queen; the bishop grabs it on d1. Material is even, but Black's king is about to be exposed."},
+        {"san": "Bxf7+", "from": "c4", "to": "f7", "note": "9.Bxf7+ — check and drag the king out."},
+        {"san": "Ke7", "from": "e8", "to": "e7", "note": "9...Ke7 — the king walks into the open."},
+        {"san": "Nd5#", "from": "c3", "to": "d5", "note": "10.Ncd5# — the Sea-Cadet mate (catalog C44): the c3 knight delivers mate on d5 — f6 is covered and the king has no flight square. Final hint: mate in 10 — remember the pattern: the queen sacrifice on d1 opens the Bxf7+ check, and Ncd5 delivers."}
       ]
     }
   ]
