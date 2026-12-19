@@ -33,6 +33,8 @@ export interface CourseCardMeta {
   fen: string;
   /** M1.6 draft label: 'draft' until the opening passes its audit cycle. */
   status?: 'draft' | 'ready';
+  /** M1.7: repertoire material from Levy's chessly — labelled LaionVariant. */
+  fromLevy?: boolean;
 }
 
 interface Manifest { courses: CourseCardMeta[] }

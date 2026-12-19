@@ -78,7 +78,10 @@ export default function VideosView() {
               <div className="body">
                 <div className="ttl">{v.title}</div>
                 {v.desc ? <div className="desc">{v.desc}</div> : null}
-                <div className="meta">{[v.author, v.course].filter(Boolean).join(' · ')}</div>
+                <div className="meta">
+                  {v.author === 'GothamChess' && <span className="side-pill laion-variant-pill">LaionVariant</span>}
+                  {[v.author, v.course].filter(Boolean).join(' · ')}
+                </div>
               </div>
             </button>
           ))}
