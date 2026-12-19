@@ -14,7 +14,7 @@
       "id": "kings-gambit",
       "file": "kings-gambit.json",
       "name": "King's Gambit",
-      "desc": "Aggressive 1.e4 e5 2.f4: sacrifice a pawn for rapid development and attack on the kingside.",
+      "desc": "Offer the f-pawn after 1.e4 e5 for rapid development. Train the King's Knight's Gambit (Kieseritzky/Anderssen, Muzio), the Falkbeer recaptures (queen, Modern Transfer, Staunton/Lasker), the declined defenses (Classical, Keene, Fischer, Schallopp, Cunningham) and the Bishop's Gambit (Cozio).",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2"
     },
     {
