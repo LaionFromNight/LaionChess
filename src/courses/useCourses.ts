@@ -31,6 +31,8 @@ export interface CourseCardMeta {
   tagClass?: string;
   desc: string;
   fen: string;
+  /** M1.6 draft label: 'draft' until the opening passes its audit cycle. */
+  status?: 'draft' | 'ready';
 }
 
 interface Manifest { courses: CourseCardMeta[] }

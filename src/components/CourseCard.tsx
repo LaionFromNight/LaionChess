@@ -13,6 +13,7 @@ export default function CourseCard({ card, onOpen }: { card: DisplayCard; onOpen
         <div className="ttl">
           <h3>{card.name}</h3>
           <span className={`side-pill ${card.playAs === 'w' ? 'white' : 'black'}`}>{card.playAs === 'w' ? 'White' : 'Black'}</span>
+          {card.status === 'draft' && <span className="side-pill draft-pill">Draft</span>}
         </div>
         <p className="desc">{card.desc}</p>
         <div className="foot">
