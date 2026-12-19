@@ -195,8 +195,8 @@ export default function App() {
   };
 
   // ── course catalog ──────────────────────────────────────────────────────────
-  // M1.3 publish filter: Levy-signature courses stay internal until the owner
-  // approves the tag list (see src/courses/publishFilter.ts).
+  // M1.3 publish filter: internal courses stay out of the catalog until the
+  // tag list is approved (see src/courses/publishFilter.ts).
   const publishedCatalog = catalog.filter(m => isPublished(m.id));
   const allCards: DisplayCard[] = publishedCatalog.map((meta: CourseCardMeta) => {
     const c = courses[meta.id];

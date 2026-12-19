@@ -37,7 +37,7 @@ export function flattenChapters(chapters: CourseChapter[]): CourseLine[] {
 }
 
 /** Sequential unlock: the first study is open; a study opens when the previous
- *  one is learned. Mirrors the chessly lock ladder without copying its layout. */
+ *  one is learned. */
 export function unlockedStudyIds(course: Course, progress: Progress): Set<string> {
   const flat = flattenChapters(buildChapters(course));
   const open = new Set<string>();

@@ -1,7 +1,7 @@
-// M1.3 publish filter: a course whose opening is Levy's signature stays internal
-// (vault notes, not published on the site) so the page never claims "his course".
-// Pure data + pure predicate — the catalog filters through it; after the owner
-// approves the tag list (M1.3 odbiór) adjusting it means editing this file only.
+// M1.3 publish filter: courses on this list stay internal (vault notes, not
+// published catalog entries) while the tag list is pending owner approval.
+// Pure data + pure predicate — the catalog filters through it; adjusting the
+// list means editing this file only.
 export const INTERNAL_COURSE_IDS: ReadonlySet<string> = new Set([
   'scotch-game',
   'caro-kann',
