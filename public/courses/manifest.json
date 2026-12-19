@@ -21,7 +21,7 @@
       "id": "four-knights",
       "file": "four-knights.json",
       "name": "Four Knights Game",
-      "desc": "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6: develop both knights and choose between Spanish, Scotch, Glek, and Italian setups.",
+      "desc": "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6: develop both knights. Train the Spanish family (Symmetrical, Janowski, Classical, Ranken, Spielmann, Rubinstein — Marshall/Maróczy), the Scotch (Accepted, Belgrade, Krause, Knight Exchange), Halloween, Gunsberg, Naroditsky, Glek, the Italian setup and Three Knights — Schlechter.",
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4"
     },
     {
