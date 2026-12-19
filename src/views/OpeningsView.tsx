@@ -10,13 +10,13 @@ interface OpeningsViewProps {
   coursesLoading: boolean;
   filteredCourses: DisplayCard[];
   onNavigate: (view: string) => void;
-  openTrainerCourse: (courseId: string, mode?: 'learn' | 'drill') => void;
+  openCourseTree: (courseId: string) => void;
 }
 
 /** Opening courses catalog. Pure move from App (LC-123) — presentational; App owns the state. */
 export default function OpeningsView({
   learnedLines, totalLines, courseSearch, setCourseSearch, sideFilter, setSideFilter,
-  coursesLoading, filteredCourses, onNavigate, openTrainerCourse,
+  coursesLoading, filteredCourses, onNavigate, openCourseTree,
 }: OpeningsViewProps) {
   return (
     <main className="catalog-view">
@@ -51,7 +51,7 @@ export default function OpeningsView({
       {!coursesLoading && filteredCourses.length === 0 && <div className="empty-state">No courses match your search.</div>}
       <div className="course-grid">
         {filteredCourses.map(card => (
-          <CourseCard key={card.id} card={card} onOpen={() => openTrainerCourse(card.id)} />
+          <CourseCard key={card.id} card={card} onOpen={() => openCourseTree(card.id)} />
         ))}
       </div>
     </main>

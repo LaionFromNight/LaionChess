@@ -28,6 +28,9 @@ import LessonsView from './views/LessonsView';
 import VideosView from './views/VideosView';
 import HomeView from './views/HomeView';
 import OpeningsView from './views/OpeningsView';
+import CourseTreeView from './views/CourseTreeView';
+import { shuffleLineIds } from './course-tree/courseTree';
+import courseTreeMessages from './locales/courseTree/en.json';
 import { type DisplayCard } from './components/CourseCard';
 import SettingsMenu from './components/SettingsMenu';
 import { completeLichessLogin, VIEW_KEY } from './board/lichessAuth';
@@ -36,7 +39,7 @@ import BoardView from './views/BoardView';
 import BoardModals from './views/BoardModals';
 import type { EndgameDef } from './data/endgames';
 
-type ActiveView = 'home' | 'analysis' | 'openings' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'videos' | 'masters' | 'explorer';
+type ActiveView = 'home' | 'analysis' | 'openings' | 'course-tree' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'videos' | 'masters' | 'explorer';
 
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -90,7 +93,7 @@ export default function App() {
   // dropped this call during the hash-routing refactor, so the login never
   // completed — "nothing happens after logging in" (LC-124).
   useEffect(() => {
-    const viewNames = ['home', 'analysis', 'openings', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz', 'lessons', 'videos', 'masters', 'explorer'];
+    const viewNames = ['home', 'analysis', 'openings', 'course-tree', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz', 'lessons', 'videos', 'masters', 'explorer'];
     const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
     const view = hash.replace(/^\//, '') as ActiveView;
     if (viewNames.includes(view)) {
@@ -108,12 +111,38 @@ export default function App() {
   }, [activeView]);
 
   const [trainerMode, setTrainerMode] = useState<'learn' | 'drill'>('learn');
-  const openTrainerCourse = (courseId: string, mode: 'learn' | 'drill' = 'learn') => {
+  const [trainerStartLine, setTrainerStartLine] = useState<string | undefined>(undefined);
+  const openTrainerCourse = (courseId: string, mode: 'learn' | 'drill' = 'learn', lineId?: string) => {
     setActiveCourseId(courseId);
     setTrainerMode(mode);
+    setTrainerStartLine(lineId);
     saveLastCourse(courseId);
     setActiveView('trainer');
   };
+  // M1.1: course tree entry + drill shuffle over the course's lines.
+  const openCourseTree = (courseId: string) => {
+    setActiveCourseId(courseId);
+    saveLastCourse(courseId);
+    setActiveView('course-tree');
+  };
+  const [drillShuffle, setDrillShuffle] = useState<{ courseId: string; lineIds: string[]; idx: number } | null>(null);
+  const startShuffleDrill = (courseId: string) => {
+    const course = courses[courseId];
+    if (!course?.lines?.length) return;
+    setDrillShuffle({ courseId, lineIds: shuffleLineIds(course.lines.map(l => l.id)), idx: 0 });
+    setActiveView('trainer');
+  };
+  const endShuffleDrill = () => {
+    setDrillShuffle(null);
+    setActiveView('course-tree');
+  };
+  const handleShuffleLine = () => {
+    setDrillShuffle(s => (s ? { ...s, idx: s.idx + 1 } : s));
+  };
+  const shuffleCourse = drillShuffle ? courses[drillShuffle.courseId] : undefined;
+  const shuffleItem = drillShuffle && drillShuffle.idx < drillShuffle.lineIds.length
+    ? drillShuffle.lineIds[drillShuffle.idx]
+    : undefined;
   // Spaced-repetition lines due now (re-read whenever Home is shown).
   const due = useMemo(() => (activeView === 'home' ? dueSummary(courses) : { total: 0, top: [] }), [activeView, courses]);
 
@@ -223,7 +252,7 @@ export default function App() {
           <div className="main-nav">
             {navItems.map(item => (
               <button key={item.view} type="button"
-                className={activeView === item.view || (item.view === 'openings' && activeView === 'trainer') ? 'active' : ''}
+                className={activeView === item.view || (item.view === 'openings' && (activeView === 'trainer' || activeView === 'course-tree')) ? 'active' : ''}
                 onClick={() => setActiveView(item.view)}>
                 <span className="ic">{item.icon}</span>{item.label}
               </button>
@@ -264,7 +293,18 @@ export default function App() {
             coursesLoading={coursesLoading}
             filteredCourses={filteredCourses}
             onNavigate={(v) => setActiveView(v as ActiveView)}
-            openTrainerCourse={openTrainerCourse}
+            openCourseTree={openCourseTree}
+          />
+        )}
+
+        {activeView === 'course-tree' && activeCourse && (
+          <CourseTreeView
+            course={activeCourse}
+            progress={loadProgress(activeCourseId)}
+            onBack={() => setActiveView('openings')}
+            onLearn={lineId => openTrainerCourse(activeCourseId, 'learn', lineId)}
+            onDrill={lineId => openTrainerCourse(activeCourseId, 'drill', lineId)}
+            onShuffle={() => startShuffleDrill(activeCourseId)}
           />
         )}
 
@@ -331,10 +371,12 @@ export default function App() {
 
         {/* The trainer stays mounted (hidden) while you play its final position
             out, so coming back keeps your mode, line and streak. */}
-        {(activeView === 'trainer' || (activeView === 'sparring' && sparring?.back === 'trainer')) && (
+        {((activeView === 'trainer' && !drillShuffle) || (activeView === 'sparring' && sparring?.back === 'trainer')) && (
           activeCourse ? (
             <div style={activeView === 'trainer' ? undefined : { display: 'none' }}>
             <TrainerView
+              key={`${activeCourseId}:${trainerMode}:${trainerStartLine ?? ''}`}
+              startLineId={trainerStartLine}
               course={activeCourse}
               spottingModes={bs.spottingModes}
               setSpottingModes={bs.setSpottingModes}
@@ -391,6 +433,42 @@ export default function App() {
                   </span>
                 </div>
                 <button className="btn btn-primary" type="button" onClick={endReviewSession}>{trainerMessages.reviewBackHome}</button>
+              </section>
+            </main>
+          )
+        )}
+
+        {activeView === 'trainer' && drillShuffle && (
+          shuffleCourse && shuffleItem ? (
+            <div className="review-session">
+              <div className="review-banner">
+                <span className="review-title">🔀 {courseTreeMessages.shuffleBanner}</span>
+                <span className="review-progress">
+                  {courseTreeMessages.shuffleOf.replace('{current}', String(drillShuffle.idx + 1)).replace('{total}', String(drillShuffle.lineIds.length))}
+                </span>
+                <button className="btn btn-sm" type="button" onClick={endShuffleDrill}>{courseTreeMessages.shuffleEnd}</button>
+              </div>
+              <TrainerView
+                key={`${drillShuffle.courseId}:${shuffleItem}:${drillShuffle.idx}`}
+                course={shuffleCourse}
+                spottingModes={bs.spottingModes}
+                setSpottingModes={bs.setSpottingModes}
+                onAnalysis={openAnalysisFromState}
+                onBack={endShuffleDrill}
+                active
+                startMode="drill"
+                startLineId={shuffleItem}
+                onLineFinished={handleShuffleLine}
+              />
+            </div>
+          ) : (
+            <main className="home-view">
+              <section className="continue-card review-done">
+                <div className="body">
+                  <span className="eyebrow">🔀 {courseTreeMessages.shuffleBanner}</span>
+                  <h3>{courseTreeMessages.shuffleBack}</h3>
+                </div>
+                <button className="btn btn-primary" type="button" onClick={endShuffleDrill}>{courseTreeMessages.shuffleBack}</button>
               </section>
             </main>
           )
