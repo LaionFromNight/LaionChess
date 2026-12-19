@@ -30,6 +30,7 @@ import HomeView from './views/HomeView';
 import OpeningsView from './views/OpeningsView';
 import CourseTreeView from './views/CourseTreeView';
 import { shuffleLineIds } from './course-tree/courseTree';
+import { isPublished } from './courses/publishFilter';
 import courseTreeMessages from './locales/courseTree/en.json';
 import { type DisplayCard } from './components/CourseCard';
 import SettingsMenu from './components/SettingsMenu';
@@ -194,7 +195,10 @@ export default function App() {
   };
 
   // ── course catalog ──────────────────────────────────────────────────────────
-  const allCards: DisplayCard[] = catalog.map((meta: CourseCardMeta) => {
+  // M1.3 publish filter: Levy-signature courses stay internal until the owner
+  // approves the tag list (see src/courses/publishFilter.ts).
+  const publishedCatalog = catalog.filter(m => isPublished(m.id));
+  const allCards: DisplayCard[] = publishedCatalog.map((meta: CourseCardMeta) => {
     const c = courses[meta.id];
     const total = c?.lines.length ?? 0;
     const prog = loadProgress(meta.id);
@@ -270,7 +274,7 @@ export default function App() {
 
         {activeView === 'home' && (
           <HomeView
-            catalog={catalog}
+            catalog={publishedCatalog}
             totalLines={totalLines}
             due={due}
             lastCard={lastCard}
