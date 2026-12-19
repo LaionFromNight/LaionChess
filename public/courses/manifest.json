@@ -8,56 +8,64 @@
       "tag": "Ready",
       "tagClass": "tag-green",
       "desc": "Open the center with 3.d4. Train the Scotch main lines, Göring Gambit, and Scotch Gambit.",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4"
+      "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "status": "ready"
     },
     {
       "id": "kings-gambit",
       "file": "kings-gambit.json",
       "name": "King's Gambit",
       "desc": "Offer the f-pawn after 1.e4 e5 for rapid development. Train the King's Knight's Gambit (Kieseritzky/Anderssen, Muzio), the Falkbeer recaptures (queen, Modern Transfer, Staunton/Lasker), the declined defenses (Classical, Keene, Fischer, Schallopp, Cunningham) and the Bishop's Gambit (Cozio).",
-      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2"
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2",
+      "status": "ready"
     },
     {
       "id": "four-knights",
       "file": "four-knights.json",
       "name": "Four Knights Game",
       "desc": "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6: develop both knights. Train the Spanish family (Symmetrical, Janowski, Classical, Ranken, Spielmann, Rubinstein — Marshall/Maróczy), the Scotch (Accepted, Belgrade, Krause, Knight Exchange), Halloween, Gunsberg, Naroditsky, Glek, the Italian setup and Three Knights — Schlechter.",
-      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4"
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+      "status": "ready"
     },
     {
       "id": "dutch-defense",
       "file": "dutch-defense.json",
       "name": "Dutch Defense",
       "desc": "1.d4 f5: fight for e4 from the flank. Train the Stonewall (g3 and Queen's Knight setups, Botvinnik, Chekhover), the Leningrad (Warsaw, Hort-Antoshin, Matulovic, Carlsbad), the Classical Ilyin-Zhenevsky, the Alekhine and Nimzo-Dutch, plus answers to the Staunton, Hopton, Manhattan, Kingfisher and Krejcik gambits.",
-      "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2"
+      "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2",
+      "status": "ready"
     },
     {
       "id": "benoni-defense",
       "file": "benoni-defense.json",
       "name": "Benoni Defense",
       "desc": "Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, with queenside counterplay and an alternate 1...c5 repertoire.",
-      "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
+      "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
+      "status": "draft"
     },
     {
       "id": "trompowsky-attack",
       "file": "trompowsky-attack.json",
       "name": "Trompowsky Attack",
       "desc": "1.d4 Nf6 2.Bg5: challenge the f6 knight and train bishop retreats, exchanges, and sharp alternatives.",
-      "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2"
+      "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
+      "status": "draft"
     },
     {
       "id": "birds-opening",
       "file": "birds-opening.json",
       "name": "Bird's Opening",
       "desc": "1.f4: control e5 from the flank. Train reversed Dutch setups, the From Gambit, and the Myers Defense.",
-      "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1"
+      "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1",
+      "status": "draft"
     },
     {
       "id": "benko-gambit",
       "file": "benko-gambit.json",
       "name": "Benko Gambit",
       "desc": "1.d4 Nf6 2.c4 c5 3.d5 b5: offer a pawn for long-term queenside pressure. Accepted and declined variations.",
-      "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4"
+      "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4",
+      "status": "draft"
     },
     {
       "id": "italian-game",
@@ -66,7 +74,8 @@
       "desc": "Aim the bishop at f7 and build slowly with c3 and d3 in the Giuoco Pianissimo, with answers to the Two Knights, Hungarian and Paris defenses.",
       "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "ruy-lopez",
@@ -75,7 +84,8 @@
       "desc": "The Spanish Game: steady pressure on e5, with the Closed main line, the Open Spanish, the Anti-Berlin and sound answers to every sideline.",
       "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "queens-gambit",
@@ -84,7 +94,8 @@
       "desc": "The classical 1.d4 d5 2.c4, covering the QGD, QGA and Slav, plus ways to punish the Albin, Chigorin and Baltic.",
       "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "london-system",
@@ -93,7 +104,8 @@
       "desc": "A reliable Bf4, e3 and c3 setup against almost everything, with clear plans against ...c5, ...Qb6, the King's Indian and the Dutch.",
       "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "sicilian-najdorf",
@@ -102,7 +114,8 @@
       "desc": "The most combative answer to 1.e4: a flexible ...a6 system with queenside and central counterplay.",
       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "caro-kann",
@@ -111,7 +124,8 @@
       "desc": "A rock-solid reply to 1.e4 with a sound pawn structure and an active light-squared bishop.",
       "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "french-defense",
@@ -120,7 +134,8 @@
       "desc": "Lock the center against 1.e4, then undermine White's pawn chain with ...c5 and ...Qb6.",
       "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "scandinavian",
@@ -129,7 +144,8 @@
       "desc": "Challenge 1.e4 at once with 1...d5 and ...Qa5: a clear, solid system with quick development.",
       "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "kings-indian",
@@ -138,7 +154,8 @@
       "desc": "Let White build a big center against 1.d4, then strike back with ...e5 or ...c5 and attack the king.",
       "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "catalan",
@@ -147,7 +164,8 @@
       "desc": "Fianchetto on g2 against ...e6 and ...d5: the Open Catalan with Qc2/Qa4, the Closed Catalan, plus Benoni and King's Indian set-ups.",
       "fen": "rn1q1rk1/1bp1bppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 b - - 3 10",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "english-opening",
@@ -156,7 +174,8 @@
       "desc": "1.c4 with a g3 fianchetto against 1...e5 and 1...c5, the Mikenas Attack against ...e6 and an e4 center against ...g6.",
       "fen": "r1bq1rk1/ppp1bppp/1nn5/4p3/8/P1NP1NP1/1P2PPBP/R1BQ1RK1 b - - 0 9",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "vienna-game",
@@ -165,7 +184,8 @@
       "desc": "Hit 1...e5 with 2.Nc3 and f4: the Vienna Gambit against 2...Nf6, Bc4 lines against 2...Nc6 and a plan against 2...Bc5.",
       "fen": "rnbq1rk1/ppp3pp/5b2/3p4/3Pn3/2NB1N2/PPP3PP/R1BQ1RK1 b - - 1 9",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "grunfeld",
@@ -174,7 +194,8 @@
       "desc": "Hit White's center with ...d5, ...Bg7 and ...c5: Exchange (Rb1, Bc4, Be3), Russian System, 4.Bf4, 4.Bg5 and anti-Grünfelds.",
       "fen": "rn3rk1/pp2ppbp/6p1/8/3PP1b1/5N2/q2BBPPP/1R1Q1RK1 w - - 2 13",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "nimzo-indian",
@@ -183,7 +204,8 @@
       "desc": "Pin with 3...Bb4 against 3.Nc3 (Rubinstein, Classical, Sämisch, Leningrad…), the Queen's Indian against 3.Nf3 and ...dxc4 against the Catalan.",
       "fen": "r1bq1rk1/pp3ppp/2n1pn2/b1p5/2BP4/P1N1PN2/1P3PPP/R1BQ1RK1 w - - 1 10",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "slav-defense",
@@ -192,7 +214,8 @@
       "desc": "1.d4 d5 2.c4 c6: the Main Line with ...dxc4 and ...Bf5, the Exchange Slav, 4.e3, Chebanenko ideas and the Winawer Countergambit.",
       "fen": "r2q1rk1/pp1n1ppp/2p1pn2/7b/Pb1PP3/2NB1N2/1P2QPPP/R1B2RK1 w - - 3 12",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "accelerated-dragon",
@@ -201,7 +224,8 @@
       "desc": "1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6: Maróczy Bind, 5.Nc3 with Bc4, the ...d5 break, the Rossolimo and the Alapin.",
       "fen": "r2q1rk1/1p2ppbp/2bp1np1/p7/2PBP3/2N2P2/PP1QB1PP/R4RK1 w - - 0 13",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "petroff-defense",
@@ -210,7 +234,8 @@
       "desc": "1.e4 e5 2.Nf3 Nf6: the Classical 5.d4, 5.Nc3, 3.d4, the Four Knights, the Vienna and the Bishop's Opening.",
       "fen": "r2q1rk1/ppp1bppp/8/3p1b2/1nPPn3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 5 11",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "philidor-defense",
@@ -219,7 +244,8 @@
       "desc": "1.e4 e5 2.Nf3 d6: hold e5 and prepare ...Nf6 and ...Be7. Train the Exchange, Classical, Hanham, Lion, Berger, Countergambit, Morphy, Paulsen and Nimzowitsch lines.",
       "fen": "rnbqkbnr/ppp2ppp/3p4/4P3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "sicilian-systems",
@@ -228,7 +254,8 @@
       "desc": "1.e4 c5 and Black's three sharp systems: the Rossolimo (3.Bb5), the Kan (...e6/...a6) and the Sveshnikov (...e5/...d6). Nine trainable lines.",
       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "queens-indian",
@@ -237,7 +264,8 @@
       "desc": "1.d4 Nf6 2.c4 e6 3.Nf3 b6 — Black's hypermodern ...b6/Bb7 setup. Train the Classical Fianchetto main line, the Spassky and Averbakh systems, Kasparov/Petrosian, Miles, the Nimzowitsch Check Variation, Buerger and Capablanca.",
       "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "pirc-defense",
@@ -246,7 +274,8 @@
       "desc": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 — Black's hypermodern ...d6/...g6/Bg7 setup. Train the Austrian Attack (Unzicker, Dragon Formation), the Classical Quiet System (Czech, Parma), the Byrne Variation, the 150 Attack and the Sveshnikov System.",
       "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "modern-defense",
@@ -255,7 +284,8 @@
       "desc": "1.e4 g6 2.d4 Bg7 — Black's hypermodern ...g6/Bg7 setup. Train the Standard Line, Three Pawns Attack, Gurgenidze, Anti-Modern, Norwegian Gambit, Modern Pterodactyl, Mittenberger Gambit, Monkey's Bum and the Semi-Averbakh.",
       "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "kings-indian-attack",
@@ -264,7 +294,8 @@
       "desc": "1.Nf3 followed by g3/Bg2/O-O/d3 — White's flexible system against almost any Black setup. Train the Symmetrical main line, Wahls, Smyslov, Spassky, the Bf5/Yugoslav/e6 treatments, the Double Fianchetto and the Pachman System.",
       "fen": "rnbqkb1r/pppppppp/5n2/8/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "reti-opening",
@@ -273,7 +304,8 @@
       "desc": "1.Nf3 followed by c4/g3/b3 — White's flank pressure and hypermodern centres. Train the Réti Accepted/Keres, the Gurevich System, the Anglo-Slav with g3, Bled, Capablanca, London, Torre and the Stonewall.",
       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq c3 0 2",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "nimzo-larsen",
@@ -282,7 +314,8 @@
       "desc": "1.b3 — White's hypermodern flank centre with Bb2. Train the Modern Variation (c4 break, Pachman Gambit), the Ringelbach Gambit, Spike Variation, Norfolk Gambit, Graz Attack, Indian and Symmetrical variations.",
       "fen": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "budapest-gambit",
@@ -291,7 +324,8 @@
       "desc": "1.d4 Nf6 2.c4 e5 3.dxe5 — Black's ...e5 pawn sacrifice for active piece play. Train the Main Line (Adler, Alekhine/Abonyi/Tartakower, Rubinstein) and the Fajarowicz Defense (Ne4, Steiner, Bonsdorf).",
       "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "bishops-opening",
@@ -300,7 +334,8 @@
       "desc": "1.e4 e5 2.Bc4 — White's classical bishop-first game. Train the Four Pawns Gambit, Lisitsyn, Pratt, Lopez Gambit, McDonnell Double Gambit, Kitchener Folly, Krejcik, Pachman and the Lewis/Walker countergambit.",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     },
     {
       "id": "lion-defense",
@@ -309,7 +344,8 @@
       "desc": "1.e4 d6 2.d4 Nf6 3.Nc3 Nbd7 — Black's soft ...d6 centre and the ...Nbd7 support for ...e5. Nine DEEP lines (12–20 plies each): deep Anti-Philidor, Lion's Jaw battles, Lion's Cave/Lion Claw Gambit, the Bayonet storm, the Bd3 setup and the early-Bc4 classical.",
       "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
-      "tagClass": "tag-green"
+      "tagClass": "tag-green",
+      "status": "draft"
     }
   ]
 }
