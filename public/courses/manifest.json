@@ -9,7 +9,8 @@
       "tagClass": "tag-green",
       "desc": "Open the center with 3.d4. Train the Scotch main lines, Göring Gambit, and Scotch Gambit.",
       "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
-      "status": "ready"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "kings-gambit",
@@ -17,7 +18,8 @@
       "name": "King's Gambit",
       "desc": "Offer the f-pawn after 1.e4 e5 for rapid development. Train the King's Knight's Gambit (Kieseritzky/Anderssen, Muzio), the Falkbeer recaptures (queen, Modern Transfer, Staunton/Lasker), the declined defenses (Classical, Keene, Fischer, Schallopp, Cunningham) and the Bishop's Gambit (Cozio).",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq f3 0 2",
-      "status": "ready"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "four-knights",
@@ -25,7 +27,8 @@
       "name": "Four Knights Game",
       "desc": "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6: develop both knights. Train the Spanish family (Symmetrical, Janowski, Classical, Ranken, Spielmann, Rubinstein — Marshall/Maróczy), the Scotch (Accepted, Belgrade, Krause, Knight Exchange), Halloween, Gunsberg, Naroditsky, Glek, the Italian setup and Three Knights — Schlechter.",
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
-      "status": "ready"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "dutch-defense",
@@ -33,7 +36,8 @@
       "name": "Dutch Defense",
       "desc": "1.d4 f5: fight for e4 from the flank. Train the Stonewall (g3 and Queen's Knight setups, Botvinnik, Chekhover), the Leningrad (Warsaw, Hort-Antoshin, Matulovic, Carlsbad), the Classical Ilyin-Zhenevsky, the Alekhine and Nimzo-Dutch, plus answers to the Staunton, Hopton, Manhattan, Kingfisher and Krejcik gambits.",
       "fen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6 0 2",
-      "status": "ready"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "benoni-defense",
@@ -41,7 +45,8 @@
       "name": "Benoni Defense",
       "desc": "Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, with queenside counterplay and an alternate 1...c5 repertoire.",
       "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "trompowsky-attack",
@@ -49,7 +54,8 @@
       "name": "Trompowsky Attack",
       "desc": "1.d4 Nf6 2.Bg5: challenge the f6 knight and train bishop retreats, exchanges, and sharp alternatives.",
       "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "birds-opening",
@@ -57,7 +63,8 @@
       "name": "Bird's Opening",
       "desc": "1.f4: control e5 from the flank. Train reversed Dutch setups, the From Gambit, and the Myers Defense.",
       "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "benko-gambit",
@@ -65,7 +72,8 @@
       "name": "Benko Gambit",
       "desc": "1.d4 Nf6 2.c4 c5 3.d5 b5: offer a pawn for long-term queenside pressure. Accepted and declined variations.",
       "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6 0 4",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "italian-game",
@@ -75,7 +83,8 @@
       "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "ruy-lopez",
@@ -85,7 +94,8 @@
       "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "queens-gambit",
@@ -95,7 +105,8 @@
       "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "london-system",
@@ -105,7 +116,8 @@
       "fen": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "sicilian-najdorf",
@@ -115,7 +127,8 @@
       "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "caro-kann",
@@ -125,7 +138,8 @@
       "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "french-defense",
@@ -135,7 +149,8 @@
       "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "scandinavian",
@@ -145,7 +160,8 @@
       "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "kings-indian",
@@ -155,7 +171,8 @@
       "fen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "catalan",
@@ -165,7 +182,8 @@
       "fen": "rn1q1rk1/1bp1bppp/p3pn2/1p6/3P4/5NP1/PPQBPPBP/RN3RK1 b - - 3 10",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "english-opening",
@@ -175,7 +193,8 @@
       "fen": "r1bq1rk1/ppp1bppp/1nn5/4p3/8/P1NP1NP1/1P2PPBP/R1BQ1RK1 b - - 0 9",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "vienna-game",
@@ -185,7 +204,8 @@
       "fen": "rnbq1rk1/ppp3pp/5b2/3p4/3Pn3/2NB1N2/PPP3PP/R1BQ1RK1 b - - 1 9",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": true
     },
     {
       "id": "grunfeld",
@@ -195,7 +215,8 @@
       "fen": "rn3rk1/pp2ppbp/6p1/8/3PP1b1/5N2/q2BBPPP/1R1Q1RK1 w - - 2 13",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "nimzo-indian",
@@ -205,7 +226,8 @@
       "fen": "r1bq1rk1/pp3ppp/2n1pn2/b1p5/2BP4/P1N1PN2/1P3PPP/R1BQ1RK1 w - - 1 10",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "slav-defense",
@@ -215,7 +237,8 @@
       "fen": "r2q1rk1/pp1n1ppp/2p1pn2/7b/Pb1PP3/2NB1N2/1P2QPPP/R1B2RK1 w - - 3 12",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "accelerated-dragon",
@@ -225,7 +248,8 @@
       "fen": "r2q1rk1/1p2ppbp/2bp1np1/p7/2PBP3/2N2P2/PP1QB1PP/R4RK1 w - - 0 13",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "petroff-defense",
@@ -235,7 +259,8 @@
       "fen": "r2q1rk1/ppp1bppp/8/3p1b2/1nPPn3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 5 11",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "philidor-defense",
@@ -245,7 +270,8 @@
       "fen": "rnbqkbnr/ppp2ppp/3p4/4P3/8/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "sicilian-systems",
@@ -255,7 +281,8 @@
       "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "queens-indian",
@@ -265,7 +292,8 @@
       "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "pirc-defense",
@@ -275,7 +303,8 @@
       "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "modern-defense",
@@ -285,7 +314,8 @@
       "fen": "rnbqk1nr/ppppppbp/6p1/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "kings-indian-attack",
@@ -295,7 +325,8 @@
       "fen": "rnbqkb1r/pppppppp/5n2/8/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "reti-opening",
@@ -305,7 +336,8 @@
       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq c3 0 2",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "nimzo-larsen",
@@ -315,7 +347,8 @@
       "fen": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "budapest-gambit",
@@ -325,7 +358,8 @@
       "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6 0 3",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "bishops-opening",
@@ -335,7 +369,8 @@
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     },
     {
       "id": "lion-defense",
@@ -345,7 +380,8 @@
       "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
       "tag": "New",
       "tagClass": "tag-green",
-      "status": "draft"
+      "status": "draft",
+      "fromLevy": false
     }
   ]
 }

@@ -317,6 +317,9 @@ code { font-family: var(--mono); color: var(--accent); font-size: 12px; }
 .side-pill.black::before { background: #16181c; box-shadow: 0 0 0 1px #6f7783; }
 .side-pill.draft-pill { background: rgba(214, 158, 46, 0.16); color: #e8b33c; border: 1px solid rgba(214, 158, 46, 0.45); }
 .side-pill.draft-pill::before { background: #e8b33c; }
+.side-pill.laion-variant-pill { background: rgba(64, 178, 168, 0.16); color: #4fb3a8; border: 1px solid rgba(64, 178, 168, 0.45); }
+.side-pill.laion-variant-pill::before { background: #4fb3a8; }
+.card-note { font-size: 11px; margin: 2px 0 0; }
 
 .status-pill {
   display: inline-flex; align-items: center; gap: 6px;
