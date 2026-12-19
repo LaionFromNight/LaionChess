@@ -1159,3 +1159,29 @@ body.lc-modal-lock .page-content { overflow-y: hidden; }
 .video-player { position: relative; width: 100%; max-width: 900px; aspect-ratio: 16 / 9; margin: 0 auto; }
 .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--radius); }
 @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
+
+/* ── course tree view (M1.1) — chapters/studies with a lock ladder ────────── */
+.course-tree .tree-shuffle-hint { flex: 1; min-width: 160px; font-size: 12px; }
+.tree-chapter {
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius);
+  margin-bottom: 14px; overflow: hidden;
+}
+.tree-chapter-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line-2);
+}
+.tree-chapter-head h2 { font-size: 14px; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+.tree-chapter-progress { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.tree-chapter-progress .progress-track { flex: 1; }
+.tree-studies { list-style: none; margin: 0; padding: 0; }
+.tree-study { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line-2); }
+.tree-study:last-child { border-bottom: 0; }
+.tree-study.locked { opacity: 0.55; }
+.tree-study-state { font-size: 16px; width: 22px; text-align: center; }
+.tree-study-body { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tree-study-body h3 { font-size: 14px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tag-pill { text-transform: capitalize; }
+.tree-study-drilled { font-size: 11px; }
+.tree-study-actions { display: flex; gap: 8px; }
+.tree-locked-hint { font-size: 11px; }
+@media (max-width: 860px) { .tree-study { flex-wrap: wrap; } .tree-chapter-head { flex-wrap: wrap; } }

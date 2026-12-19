@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Course tree",
+  "lead": "Work the opening line by line. A step unlocks once the step before it is learned; drill any unlocked line, or shuffle them all.",
+  "back": "← All openings",
+  "chapterProgress": "{learned}/{total} learned",
+  "lockedHint": "Learn the previous step to unlock",
+  "learn": "Learn",
+  "drill": "Drill",
+  "shuffle": "Drill shuffle",
+  "shuffleLead": "Every line of the course in random order.",
+  "shuffleBanner": "Drill shuffle",
+  "shuffleOf": "{current}/{total}",
+  "shuffleEnd": "End shuffle",
+  "shuffleBack": "Back to the course"
+}
