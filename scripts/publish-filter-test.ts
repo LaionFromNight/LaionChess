@@ -12,7 +12,7 @@ check('former levy-direct ids published', formerLevy.every(id => isPublished(id)
 check('internal set empty (harvest-only filter)', INTERNAL_COURSE_IDS.size === 0);
 const neutral = ['kings-gambit', 'four-knights', 'london-system', 'sicilian-najdorf', 'lion-defense'];
 check('neutral courses published', neutral.every(id => isPublished(id)));
-check('predicate stable across calls', levy.concat(neutral).every(id => isPublished(id) === isPublished(id)));
+check('predicate stable across calls', formerLevy.concat(neutral).every(id => isPublished(id) === isPublished(id)));
 check('unknown id published (fail-open)', isPublished('some-future-course'));
 
 console.log(failures === 0 ? 'ALL PASS' : `${failures} FAILURES`);
