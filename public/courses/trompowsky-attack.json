@@ -3,26 +3,91 @@
   "id": "trompowsky-attack",
   "name": "Trompowsky Attack",
   "playAs": "w",
-  "description": "Challenge the f6 knight with 1.d4 Nf6 2.Bg5. Train the main retreats and exchanges, the Poisoned Pawn, and the Edge and Raptor alternatives.",
+  "description": "Challenge the f6 knight with 1.d4 Nf6 2.Bg5. Train the ...Ne4 main line, the Classical and Big Center exchanges, the Poisoned Pawn, the Edge/Raptor/Hergert gambits and solid 2...d5 setups.",
   "lines": [
     {
       "id": "tromp-ne4-bf4",
       "name": "Main Line — 2...Ne4 and ...c5",
       "tag": "Main",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "Ne4"},
-        {"san": "Bf4", "note": "Keep the bishop active on f4 while the knight is exposed."},
-        {"san": "c5"},
-        {"san": "f3", "note": "Drive the knight away and prepare e4."},
-        {"san": "Qa5+"},
-        {"san": "c3", "note": "Block the queen check and reinforce d4."},
-        {"san": "Nf6"},
-        {"san": "d5", "note": "Gain space now that the knight has retreated."},
-        {"san": "d6"},
-        {"san": "e4"}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Ne4",
+          "note": "Occupy e4 before White kicks it — the knight invites Bf4/Bh4/h4 and gains tempo when White retreats carelessly.",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "Bf4",
+          "note": "Keep the bishop centralized on f4, covering e5 and d6, while the e4 knight loses its best outpost.",
+          "from": "g5",
+          "to": "f4"
+        },
+        {
+          "san": "c5",
+          "note": "Strike d4 at once — the second main counter after ...d5; it denies White an unchecked build-up.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "f3",
+          "note": "Knock the e4 knight off its outpost and prepare e4 — the main reply (57%).",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "Qa5+",
+          "note": "Check with tempo — c3 is nearly forced (96%) and the queen wins a tempo on the blocking pawn.",
+          "from": "d8",
+          "to": "a5"
+        },
+        {
+          "san": "c3",
+          "note": "Block the check and reinforce d4 — the only move that keeps the center intact.",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "Nf6",
+          "note": "The knight returns home — d5 now gains space with the queen displaced to a5.",
+          "from": "e4",
+          "to": "f6"
+        },
+        {
+          "san": "d5",
+          "note": "Claim space while Black's queen sits away from the center — close it before ...d6 can unlock.",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "d6",
+          "note": "Support c5 and free the c8 bishop — the main reply (55%).",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "e4",
+          "note": "Set the big center d5+e4 — it backs the d5 wedge and blunts ...c5/...e5; follow with Nc3/f4 to keep the initiative.",
+          "from": "e2",
+          "to": "e4"
+        }
       ]
     },
     {
@@ -30,37 +95,157 @@
       "name": "Classical Defense — Exchange on f6",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "e6"},
-        {"san": "Bxf6", "note": "Trade the bishop for the knight and draw Black’s queen out early."},
-        {"san": "Qxf6"},
-        {"san": "e3"},
-        {"san": "d5"},
-        {"san": "Nf3"},
-        {"san": "c5"},
-        {"san": "c3", "note": "Reinforce d4 before developing the b1 knight."},
-        {"san": "Nc6"},
-        {"san": "Nbd2"}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "e6",
+          "note": "The most common answer (26%): prepare ...d5 and free the c8 bishop — but the f6 knight stays pinned.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Bxf6",
+          "note": "Trade on f6 to double Black's pawns and lead development — Qxf6 (92%) is the main recapture.",
+          "from": "g5",
+          "to": "f6"
+        },
+        {
+          "san": "Qxf6",
+          "note": "Recapture with the queen — keeps the structure but exposes her and loses development time.",
+          "from": "d8",
+          "to": "f6"
+        },
+        {
+          "san": "e3",
+          "note": "Brace d4 before developing — a solid center that keeps ...d5 in check.",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "d5",
+          "note": "Challenge d4 at once — the main Black reply here (37%).",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop with pressure on d5 — the main White reply (31%).",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "c5",
+          "note": "Add a second attacker to d4 — the other main break.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "c3",
+          "note": "Reinforce d4 before developing — keep the center whole.",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop and pile on d4 — the knight heads for its best squares.",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Nbd2",
+          "note": "Hold d4 with Nbd2 — the center stands; development follows (Bd3/O-O) while ...dxc4 stays Black's break.",
+          "from": "b1",
+          "to": "d2"
+        }
       ]
     },
     {
       "id": "tromp-rubinstein",
-      "name": "Rubinstein Variation (2...d5)",
+      "name": "2...d5 — Solid 3.e3 Setup",
       "tag": "Sideline",
       "plies": [
-        { "san": "d4", "from": "d2", "to": "d4" },
-        { "san": "Nf6", "note": "Black develops naturally." },
-        { "san": "Bg5", "note": "Trompowsky." },
-        { "san": "d5", "note": "Rubinstein: challenge the center." },
-        { "san": "e3", "note": "Solid; prepare e4." },
-        { "san": "e6", "note": "Solid development." },
-        { "san": "Nd2", "note": "Prepare f4 push; develop." },
-        { "san": "Be7", "note": "Solid development." },
-        { "san": "f4", "note": "Tromp-style aggressive pawn push." },
-        { "san": "O-O", "note": "Castling." },
-        { "san": "Qf3", "note": "Queen central; pressure on e4." }
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "d5",
+          "note": "Challenge the center at once — the engine's top reply to 2.Bg5 (eval 0).",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "e3",
+          "note": "Build solidly — e3 supports d4 and keeps the f4/e4 ideas alive.",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "e6",
+          "note": "Complete development solidly — ...Be7 and ...c5 are Black's main plans.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "Nd2",
+          "note": "Reroute the knight via d2 to back e4/f4 — slow; Bd3/Nf3 are the sharper develops.",
+          "from": "b1",
+          "to": "d2"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop solidly — ...c5 is the engine's main break; Be7 prepares castling.",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "f4",
+          "note": "The point of the setup — f4 grabs space before Black organizes ...c5.",
+          "from": "f2",
+          "to": "f4"
+        },
+        {
+          "san": "O-O",
+          "note": "Get the king safe — the center is fixed; watch ...c5.",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Qf3",
+          "note": "Qf3 centralizes — she supports f4 and keeps ...c5 in check; the setup's point is space, not a direct attack.",
+          "from": "d1",
+          "to": "f3"
+        }
       ]
     },
     {
@@ -68,21 +253,96 @@
       "name": "Poisoned Pawn Variation",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "c5"},
-        {"san": "d5", "note": "Gain space and make Black choose between development and the b-pawn."},
-        {"san": "Qb6"},
-        {"san": "Nc3", "note": "Develop even though b2 is under attack."},
-        {"san": "Qxb2"},
-        {"san": "Bd2", "note": "Retreat the bishop so the rook can use the open b-file."},
-        {"san": "Qb6"},
-        {"san": "e4"},
-        {"san": "d6"},
-        {"san": "Rb1", "note": "Attack the queen with tempo and activate the rook."},
-        {"san": "Qc7"},
-        {"san": "Nf3"}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "c5",
+          "note": "Counter d4 from the flank — ...Qb6 then eyes b2 and d4.",
+          "from": "c7",
+          "to": "c5"
+        },
+        {
+          "san": "d5",
+          "note": "Gain space and make Black choose between development and the b2 pawn.",
+          "from": "d4",
+          "to": "d5"
+        },
+        {
+          "san": "Qb6",
+          "note": "Eye b2 and d4 — the poisoned pawn bait.",
+          "from": "d8",
+          "to": "b6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop even though b2 hangs — the main reply (64%).",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Qxb2",
+          "note": "Take the pawn — 71% of Nc3 games; the queen is greedy but White gets activity.",
+          "from": "b6",
+          "to": "b2"
+        },
+        {
+          "san": "Bd2",
+          "note": "Retreat the bishop so the rook can use the open b-file — nearly forced (99%).",
+          "from": "g5",
+          "to": "d2"
+        },
+        {
+          "san": "Qb6",
+          "note": "Hold the extra pawn and stay active — ...Qb6 (86%).",
+          "from": "b2",
+          "to": "b6"
+        },
+        {
+          "san": "e4",
+          "note": "Claim space — e4/f4 build the center against the loose queen.",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "d6",
+          "note": "Brace c5 — the engine's main reply after e4.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Rb1",
+          "note": "Attack the queen with tempo and activate the rook — the b-file pays.",
+          "from": "a1",
+          "to": "b1"
+        },
+        {
+          "san": "Qc7",
+          "note": "Keep the pawn and eye e4 — ...Qc7 (the engine's retreat).",
+          "from": "b6",
+          "to": "c7"
+        },
+        {
+          "san": "Nf3",
+          "note": "Nf3 completes development — Rb1 eyes b7 and the d5/e4 center presses; keep f4 ready.",
+          "from": "g1",
+          "to": "f3"
+        }
       ]
     },
     {
@@ -90,19 +350,84 @@
       "name": "Borg Variation",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "Ne4"},
-        {"san": "Bf4", "note": "Use f4 as the active retreat against the knight."},
-        {"san": "g5"},
-        {"san": "Be5", "note": "Save the bishop and provoke another weakening pawn move."},
-        {"san": "f6"},
-        {"san": "Bg3"},
-        {"san": "h5"},
-        {"san": "h4", "note": "Challenge the kingside pawn advance before Black can close the file."},
-        {"san": "Nxg3"},
-        {"san": "fxg3"}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Ne4",
+          "note": "Occupy e4 before White kicks it — the knight invites Bf4/Bh4/h4 and gains tempo when White retreats carelessly.",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "Bf4",
+          "note": "Keep the bishop centralized on f4, covering e5 and d6, while the e4 knight loses its best outpost.",
+          "from": "g5",
+          "to": "f4"
+        },
+        {
+          "san": "g5",
+          "note": "Kick the bishop — the Borg storm; Be5/Bc1/Bg3 all answer.",
+          "from": "g7",
+          "to": "g5"
+        },
+        {
+          "san": "Be5",
+          "note": "Keep the bishop active on e5 — it provokes ...f6 and loosens Black's kingside.",
+          "from": "f4",
+          "to": "e5"
+        },
+        {
+          "san": "f6",
+          "note": "Knock the e5 bishop away — 83% — at the cost of loose pawns.",
+          "from": "f7",
+          "to": "f6"
+        },
+        {
+          "san": "Bg3",
+          "note": "Retreat to g3 — the bishop stays alive; e3 (68%) is the other main retreat.",
+          "from": "e5",
+          "to": "g3"
+        },
+        {
+          "san": "h5",
+          "note": "Push the storm forward — ...h5 keeps White's king side under pressure.",
+          "from": "h7",
+          "to": "h5"
+        },
+        {
+          "san": "h4",
+          "note": "Fix the kingside — h4 stops Black's ...h4 push and locks the wing before it opens.",
+          "from": "h2",
+          "to": "h4"
+        },
+        {
+          "san": "Nxg3",
+          "note": "Trade on g3 — open the f-file for Black's rook.",
+          "from": "e4",
+          "to": "g3"
+        },
+        {
+          "san": "fxg3",
+          "note": "Recapture centrally — White's d4/e2 center stands against Black's loose kingside; develop with Nf3/Bd3 and press.",
+          "from": "f2",
+          "to": "g3"
+        }
       ]
     },
     {
@@ -110,19 +435,84 @@
       "name": "Fianchetto Defense — Exchange on f6",
       "tag": "Sideline",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "g6"},
-        {"san": "Bxf6", "note": "Double the f-pawns and clear the way for your central setup."},
-        {"san": "exf6"},
-        {"san": "e3"},
-        {"san": "Bg7"},
-        {"san": "c4", "note": "Build a broad center before Black organizes counterplay."},
-        {"san": "O-O"},
-        {"san": "Nc3"},
-        {"san": "d6"},
-        {"san": "Bd3"}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "g6",
+          "note": "Prepare the ...Bg7 fianchetto — but Bxf6 follows at once.",
+          "from": "g7",
+          "to": "g6"
+        },
+        {
+          "san": "Bxf6",
+          "note": "Take on f6 — exf6 (97%) doubles Black's pawns and opens the e-file.",
+          "from": "g5",
+          "to": "f6"
+        },
+        {
+          "san": "exf6",
+          "note": "Recapture toward the center — the doubled f-pains stay; White plans e3/c4.",
+          "from": "e7",
+          "to": "f6"
+        },
+        {
+          "san": "e3",
+          "note": "Brace d4 — a solid center before Black completes ...Bg7.",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Bg7",
+          "note": "Complete the fianchetto — the bishop eyes d4 through the doubled pawns.",
+          "from": "f8",
+          "to": "g7"
+        },
+        {
+          "san": "c4",
+          "note": "Build a broad center before Black organizes counterplay.",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "O-O",
+          "note": "Get the king safe — ...d5 is Black's main break.",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop with pressure on d5.",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "d6",
+          "note": "Brace the center — d6 holds c5 and frees the c8 bishop.",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Bd3 develops with pressure on h7 — White's broad center (c4/d4) stands and the center stays fixed.",
+          "from": "f1",
+          "to": "d3"
+        }
       ]
     },
     {
@@ -130,19 +520,84 @@
       "name": "Alternate repertoire — Edge Variation",
       "tag": "Alternate",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "Ne4"},
-        {"san": "Bh4", "note": "Keep the bishop on the h4–d8 diagonal instead of using the f4 retreat."},
-        {"san": "d5"},
-        {"san": "f3", "note": "Make the e4 knight retreat so you can claim the center."},
-        {"san": "Nf6"},
-        {"san": "Nc3"},
-        {"san": "Bf5"},
-        {"san": "e4"},
-        {"san": "dxe4"},
-        {"san": "fxe4", "note": "Recapture toward the center and attack the bishop on f5."}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Ne4",
+          "note": "Occupy e4 before White kicks it — the knight invites Bf4/Bh4/h4 and gains tempo when White retreats carelessly.",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "Bh4",
+          "note": "Keep the bishop on the h4–d8 diagonal instead of the f4 retreat; ...g5/...d5 follow.",
+          "from": "g5",
+          "to": "h4"
+        },
+        {
+          "san": "d5",
+          "note": "Claim space — ...d5 closes the center and frees Black's bishop.",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "f3",
+          "note": "Make the e4 knight retreat so you can claim the center.",
+          "from": "f2",
+          "to": "f3"
+        },
+        {
+          "san": "Nf6",
+          "note": "The knight returns home — ...Nd6 (55%) is the other retreat.",
+          "from": "e4",
+          "to": "f6"
+        },
+        {
+          "san": "Nc3",
+          "note": "Develop with pressure on d5 and e4.",
+          "from": "b1",
+          "to": "c3"
+        },
+        {
+          "san": "Bf5",
+          "note": "Develop the bishop outside the pawn chain — active but exposed to e4.",
+          "from": "c8",
+          "to": "f5"
+        },
+        {
+          "san": "e4",
+          "note": "Kick the f5 bishop — e4 challenges it and opens the center.",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "dxe4",
+          "note": "Capture toward the center — ...dxe4 opens the d-file.",
+          "from": "d5",
+          "to": "e4"
+        },
+        {
+          "san": "fxe4",
+          "note": "Recapture toward the center and attack the bishop on f5 — fxe4 recaptures centrally and hits Bf5.",
+          "from": "f3",
+          "to": "e4"
+        }
       ]
     },
     {
@@ -150,19 +605,339 @@
       "name": "Alternate repertoire — Raptor Variation",
       "tag": "Alternate",
       "plies": [
-        {"san": "d4", "note": "Claim a central square and open a diagonal for the c1 bishop."},
-        {"san": "Nf6"},
-        {"san": "Bg5", "note": "Develop the bishop where it can exchange for the f6 knight."},
-        {"san": "Ne4"},
-        {"san": "h4", "note": "Let Black trade the knight for the bishop so your rook can use the h-file."},
-        {"san": "Nxg5"},
-        {"san": "hxg5", "note": "Open the h-file and use the g-pawn to control f6 and h6."},
-        {"san": "e5"},
-        {"san": "dxe5"},
-        {"san": "Nc6"},
-        {"san": "Nf3"},
-        {"san": "Qe7"},
-        {"san": "Nc3", "note": "Develop while keeping options for queenside castling."}
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Ne4",
+          "note": "Occupy e4 before White kicks it — the knight invites Bf4/Bh4/h4 and gains tempo when White retreats carelessly.",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "h4",
+          "note": "Let Black trade the knight for the bishop so your rook can use the h-file.",
+          "from": "h2",
+          "to": "h4"
+        },
+        {
+          "san": "Nxg5",
+          "note": "Take on g5 — open the h-file; ...d5 (20%) is the engine's preference.",
+          "from": "e4",
+          "to": "g5"
+        },
+        {
+          "san": "hxg5",
+          "note": "Open the h-file and use the g-pawn to control f6 and h6.",
+          "from": "h4",
+          "to": "g5"
+        },
+        {
+          "san": "e5",
+          "note": "Grab the center — ...e5; g6 (50%) and dxe5 (35%) answer.",
+          "from": "e7",
+          "to": "e5"
+        },
+        {
+          "san": "dxe5",
+          "note": "Capture toward the center — dxe5 takes and opens lines for both rooks.",
+          "from": "d4",
+          "to": "e5"
+        },
+        {
+          "san": "Nc6",
+          "note": "Develop with pressure on e5.",
+          "from": "b8",
+          "to": "c6"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop and complete castling plans.",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "Qe7",
+          "note": "Develop the queen — Qe7 supports e5 and prepares ...O-O-O.",
+          "from": "d8",
+          "to": "e7"
+        },
+        {
+          "san": "Nc3",
+          "note": "Nc3 develops while keeping options for queenside castling.",
+          "from": "b1",
+          "to": "c3"
+        }
+      ]
+    },
+    {
+      "id": "tromp-big-center",
+      "name": "Classical Defense — Big Center Variation",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "e6",
+          "note": "The most common answer (26%): prepare ...d5 and free the c8 bishop — but the f6 knight stays pinned.",
+          "from": "e7",
+          "to": "e6"
+        },
+        {
+          "san": "e4",
+          "note": "Claim space at once — the Big Center; ...Be7 (56%) and ...h6 (27%) answer.",
+          "from": "e2",
+          "to": "e4"
+        },
+        {
+          "san": "Be7",
+          "note": "Develop solidly — ...Be7 prepares castling and keeps ...d5 alive.",
+          "from": "f8",
+          "to": "e7"
+        },
+        {
+          "san": "e5",
+          "note": "Kick the f6 knight — e5 gains space; Nd5 (91%) is the main retreat.",
+          "from": "e4",
+          "to": "e5"
+        },
+        {
+          "san": "Nd5",
+          "note": "Centralize the knight — ...Nd5; Bxe7 (64%) and Bd2 (30%) answer.",
+          "from": "f6",
+          "to": "d5"
+        },
+        {
+          "san": "Bxe7",
+          "note": "Trade on e7 — the queen (53%) or knight (47%) recaptures.",
+          "from": "g5",
+          "to": "e7"
+        },
+        {
+          "san": "Nxe7",
+          "note": "Recapture with the knight — keeps the structure; Nf3/c4/Bd3 answer.",
+          "from": "d5",
+          "to": "e7"
+        },
+        {
+          "san": "Nf3",
+          "note": "Develop — ...Nf3; O-O (26%), d6 (24%) and d5 (22%) answer.",
+          "from": "g1",
+          "to": "f3"
+        },
+        {
+          "san": "d6",
+          "note": "Challenge e5 — ...d6 hits the e5 pawn (the engine's main reply).",
+          "from": "d7",
+          "to": "d6"
+        },
+        {
+          "san": "Bd3",
+          "note": "Bd3 completes development — White keeps the big d4/e5 pawn center and eyes the kingside.",
+          "from": "f1",
+          "to": "d3"
+        }
+      ]
+    },
+    {
+      "id": "tromp-d5-exchange",
+      "name": "2...d5 — Exchange on f6 (exf6)",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "d5",
+          "note": "Challenge the center at once — the engine's top reply to 2.Bg5 (eval 0).",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "Bxf6",
+          "note": "Trade on f6 — exf6 (68%) doubles the pawns; gxf6 (31%) opens the g-file.",
+          "from": "g5",
+          "to": "f6"
+        },
+        {
+          "san": "exf6",
+          "note": "Recapture toward the center — the doubled f-pains stay; e3 (58%) is White's main follow-up.",
+          "from": "e7",
+          "to": "f6"
+        },
+        {
+          "san": "e3",
+          "note": "Brace d4 — a solid center; Bd6 (39%) is Black's main develop.",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "san": "Bd6",
+          "note": "Develop the bishop outside the pawn chain — Bd6 develops actively and eyes the h2–g1 kingside.",
+          "from": "f8",
+          "to": "d6"
+        },
+        {
+          "san": "c4",
+          "note": "Strike d5 — c4 challenges the d5 pawn; dxc4 (49%) and c6 (35%) answer.",
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "san": "dxc4",
+          "note": "Capture on c4 — Bxc4 (94%) recaptures.",
+          "from": "d5",
+          "to": "c4"
+        },
+        {
+          "san": "Bxc4",
+          "note": "Recapture and develop — ...Bxc4; O-O (78%) is Black's main follow-up.",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "O-O",
+          "note": "Get the king safe — ...O-O; Nc3 (65%) and Nf3 (21%) answer.",
+          "from": "e8",
+          "to": "g8"
+        },
+        {
+          "san": "Nc3",
+          "note": "Nc3 completes development in a balanced game — it pressures d5/e4 while White's king is already safe.",
+          "from": "b1",
+          "to": "c3"
+        }
+      ]
+    },
+    {
+      "id": "tromp-edge-hergert",
+      "name": "Edge Variation — Hergert Gambit (4.Nd2 ...c6)",
+      "tag": "Sideline",
+      "plies": [
+        {
+          "san": "d4",
+          "note": "Take d4 and open the c1–h6 diagonal — the Trompowsky meets 1...Nf6 with an immediate pin instead of mainline theory.",
+          "from": "d2",
+          "to": "d4"
+        },
+        {
+          "san": "Nf6",
+          "note": "The most flexible knight move — ...d5, ...e6, ...c5 and ...g6 all stay available.",
+          "from": "g8",
+          "to": "f6"
+        },
+        {
+          "san": "Bg5",
+          "note": "Pin the f6 knight and threaten doubled pawns — every Black reply now walks into a concrete plan.",
+          "from": "c1",
+          "to": "g5"
+        },
+        {
+          "san": "Ne4",
+          "note": "Occupy e4 before White kicks it — the knight invites Bf4/Bh4/h4 and gains tempo when White retreats carelessly.",
+          "from": "f6",
+          "to": "e4"
+        },
+        {
+          "san": "Bh4",
+          "note": "Keep the bishop on the h4–d8 diagonal instead of the f4 retreat; ...g5/...d5 follow.",
+          "from": "g5",
+          "to": "h4"
+        },
+        {
+          "san": "c6",
+          "note": "Brace the center — c6 supports ...d5 and takes the b5 square away.",
+          "from": "c7",
+          "to": "c6"
+        },
+        {
+          "san": "Nd2",
+          "note": "Reroute the knight via d2 — it backs e4/f3 instead of committing to c3.",
+          "from": "b1",
+          "to": "d2"
+        },
+        {
+          "san": "Qa5",
+          "note": "The queen attacks the h4 bishop and eyes d2 — ...Qa5 gains tempo.",
+          "from": "d8",
+          "to": "a5"
+        },
+        {
+          "san": "c3",
+          "note": "Block the queen and reinforce d4 — c3 is the main answer (86%).",
+          "from": "c2",
+          "to": "c3"
+        },
+        {
+          "san": "Nxd2",
+          "note": "Trade on d2 — Qxd2 (100%) recaptures; ...Qh5 (67%) is the engine's alternative.",
+          "from": "e4",
+          "to": "d2"
+        },
+        {
+          "san": "Qxd2",
+          "note": "Recapture with the queen — ...Qxd2; d5 (-44, engine) is Black's main reply.",
+          "from": "d1",
+          "to": "d2"
+        },
+        {
+          "san": "d5",
+          "note": "Claim space — d5 closes the center and frees Black's light-squared bishop.",
+          "from": "d7",
+          "to": "d5"
+        },
+        {
+          "san": "e4",
+          "note": "Challenge d5 — e4 hits the d5 pawn; dxe4 is the main capture (engine eval +4).",
+          "from": "e2",
+          "to": "e4"
+        }
       ]
     }
   ]
