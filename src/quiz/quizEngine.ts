@@ -2,7 +2,7 @@
 // streak. Selection and scoring are pure; the streak lives in localStorage
 // behind guarded reads (the same pattern as courses/srs.ts — one key, tolerant).
 
-import { dayNumber, fromDayOfYear } from '../calendar/dayNumber';
+import { dayNumber, fromUtcDayOfYear } from '../calendar/dayNumber';
 import { QUIZ_QUESTIONS, type QuizQuestion } from '../data/quizQuestions';
 
 /** Questions per daily set (the queue asks for a short 3–5 quiz). */
@@ -44,7 +44,7 @@ export function loadStreak(): QuizStreak {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as QuizStreak | null;
     if (raw && typeof raw.streak === 'number' && typeof raw.best === 'number') {
-      const lastDay = typeof raw.lastDay !== 'number' ? null : raw.lastDay <= 366 ? fromDayOfYear(raw.lastDay) : raw.lastDay;
+      const lastDay = typeof raw.lastDay !== 'number' ? null : raw.lastDay <= 366 ? fromUtcDayOfYear(raw.lastDay) : raw.lastDay;
       return { lastDay, streak: raw.streak, best: raw.best };
     }
     return { lastDay: null, streak: 0, best: 0 };

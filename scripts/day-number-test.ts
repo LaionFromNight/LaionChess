@@ -2,7 +2,7 @@
 // Run: npx tsx scripts/day-number-test.ts
 process.env.TZ = 'Europe/Warsaw'; // a zone with a clock change
 
-import { dayNumber, fromDayOfYear } from '../src/calendar/dayNumber';
+import { dayNumber, fromUtcDayOfYear } from '../src/calendar/dayNumber';
 import { loadPuzzles, dailyPuzzle } from '../src/puzzles/puzzlePool';
 import { recordResult } from '../src/quiz/quizEngine';
 
@@ -21,8 +21,11 @@ for (let d = 0; d < 800; d++) {
 check('the day changes at local midnight on each of 800 days', wrongDays === 0, `wrong: ${wrongDays}`);
 
 const newYear = new Date(2027, 0, 1, 9);
-check('an old day-of-year from December belongs to last year', fromDayOfYear(365, newYear) === dayNumber(newYear) - 1);
-check('an old day-of-year from today stays today', fromDayOfYear(1, newYear) === dayNumber(newYear));
+const gapOf = (savedDayOfYear: number) => dayNumber(newYear) - fromUtcDayOfYear(savedDayOfYear, newYear);
+check('an old day from December belongs to last year', gapOf(365) === 1);
+check('an old day from today or, in UTC, tomorrow counts as today', gapOf(1) === 0 && gapOf(2) === 0);
+check('an old day that UTC put one day earlier counts as yesterday', gapOf(364) === 1);
+check('an older day stays a break', gapOf(363) === 3 && gapOf(300) === 66);
 
 const store = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } });
