@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import MiniBoard from '../components/MiniBoard';
+import msgs from '../locales/blunders/en.json';
 import {
   clearBlunderEvents,
   getBlunderStats,
@@ -12,7 +14,7 @@ const SEVERITY_COLORS: Record<BlunderSeverity, string> = {
   inaccuracy: '#ffee58',
 };
 
-export const BlunderTrackerView: React.FC = () => {
+export const BlunderTrackerView: React.FC<{ onReview: () => void }> = ({ onReview }) => {
   const [events, setEvents] = useState(() => loadBlunderEvents());
   const [filter, setFilter] = useState<'all' | BlunderSeverity>('all');
 
@@ -31,34 +33,34 @@ export const BlunderTrackerView: React.FC = () => {
     <div style={{ maxWidth: 960, margin: '0 auto', padding: '24px 16px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 20 }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: 26 }}>Blunder Tracker</h2>
+          <h2 style={{ margin: 0, fontSize: 26 }}>{msgs.title}</h2>
           <p style={{ margin: '4px 0 0', opacity: 0.75 }}>
-            Review big evaluation drops from sparring and analysis.
+            {msgs.subtitle}
           </p>
         </div>
         {events.length > 0 && (
           <button type="button" className="btn" onClick={handleClear}>
-            Clear history
+            {msgs.clear}
           </button>
         )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12, marginBottom: 20 }}>
         <div style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.03)' }}>
-          <div style={{ fontSize: 12, opacity: 0.7 }}>Total Tracked</div>
+          <div style={{ fontSize: 12, opacity: 0.7 }}>{msgs.total}</div>
           <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{stats.total}</div>
         </div>
         <div style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(239,83,80,0.35)', background: 'rgba(239,83,80,0.08)' }}>
-          <div style={{ fontSize: 12, opacity: 0.8 }}>Blunders (≥300 cp)</div>
+          <div style={{ fontSize: 12, opacity: 0.8 }}>{msgs.blunders}</div>
           <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4, color: '#ef5350' }}>{stats.blunders}</div>
         </div>
         <div style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(255,167,38,0.35)', background: 'rgba(255,167,38,0.08)' }}>
-          <div style={{ fontSize: 12, opacity: 0.8 }}>Mistakes (≥180 cp)</div>
+          <div style={{ fontSize: 12, opacity: 0.8 }}>{msgs.mistakes}</div>
           <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4, color: '#ffa726' }}>{stats.mistakes}</div>
         </div>
         <div style={{ padding: 14, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.03)' }}>
-          <div style={{ fontSize: 12, opacity: 0.7 }}>Avg Eval Drop</div>
-          <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{stats.avgDropCp} cp</div>
+          <div style={{ fontSize: 12, opacity: 0.7 }}>{msgs.avgDrop}</div>
+          <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{msgs.cp.replace('{n}', String(stats.avgDropCp))}</div>
         </div>
       </div>
 
@@ -70,14 +72,15 @@ export const BlunderTrackerView: React.FC = () => {
             className={`btn ${filter === tab ? 'btn-primary' : ''}`}
             onClick={() => setFilter(tab)}
           >
-            {tab === 'all' ? 'All' : tab.charAt(0).toUpperCase() + tab.slice(1)}
+            {msgs[tab]}
           </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
         <div style={{ padding: 24, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', textAlign: 'center', opacity: 0.75 }}>
-          No tracked blunders yet. Play sparring or analyze games to log evaluation drops.
+          <p style={{ margin: events.length === 0 ? '0 0 14px' : 0 }}>{events.length === 0 ? msgs.empty : msgs.emptyFilter}</p>
+          {events.length === 0 && <button type="button" className="btn btn-primary btn-sm" onClick={onReview}>{msgs.toReview}</button>}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -96,19 +99,20 @@ export const BlunderTrackerView: React.FC = () => {
                 flexWrap: 'wrap',
               }}
             >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ width: 96, flex: '0 0 96px' }}><MiniBoard fen={ev.fen} flipped={ev.player === 'black'} /></div>
+              <div style={{ flex: 1, minWidth: 140 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ color: SEVERITY_COLORS[ev.severity], fontWeight: 700, textTransform: 'uppercase', fontSize: 12 }}>
-                    {ev.severity}
+                    {msgs[ev.severity]}
                   </span>
-                  <strong>{ev.moveSan}</strong>
-                  {ev.bestMoveSan && <span style={{ opacity: 0.75, fontSize: 13 }}>Best: {ev.bestMoveSan}</span>}
+                  <strong>{ev.moveNumber} {ev.moveSan}</strong>
+                  {ev.bestMoveSan && <span style={{ opacity: 0.75, fontSize: 13 }}>{msgs.best.replace('{san}', ev.bestMoveSan)}</span>}
                 </div>
                 <div style={{ fontSize: 12, opacity: 0.65, marginTop: 4 }}>
-                  {ev.source} • {new Date(ev.createdAt).toLocaleString()}
+                  {new Date(ev.createdAt).toLocaleString()}
                 </div>
               </div>
-              <div style={{ fontWeight: 700, color: SEVERITY_COLORS[ev.severity] }}>-{ev.evalDropCp} cp</div>
+              <div style={{ fontWeight: 700, color: SEVERITY_COLORS[ev.severity] }}>{msgs.cp.replace('{n}', `−${ev.evalDropCp}`)}</div>
             </div>
           ))}
         </div>

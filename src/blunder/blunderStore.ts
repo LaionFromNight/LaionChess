@@ -1,4 +1,3 @@
-import { classifyEvalDrop } from './blunderDetector';
 import type { BlunderEvent, BlunderStats } from './types';
 
 const STORAGE_KEY = 'laionchess_blunders_v1';
@@ -23,30 +22,10 @@ function saveBlunderEvents(events: BlunderEvent[]): void {
   }
 }
 
-export function recordBlunderIfSignificant(input: {
-  moveSan: string;
-  bestMoveSan?: string;
-  evalDropCp: number;
-  fen: string;
-  source: BlunderEvent['source'];
-}): BlunderEvent | null {
-  const severity = classifyEvalDrop(input.evalDropCp);
-  if (!severity) return null;
-
-  const event: BlunderEvent = {
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    moveSan: input.moveSan,
-    bestMoveSan: input.bestMoveSan,
-    evalDropCp: Math.round(input.evalDropCp),
-    severity,
-    fen: input.fen,
-    source: input.source,
-    createdAt: new Date().toISOString(),
-  };
-
-  const existing = loadBlunderEvents();
-  saveBlunderEvents([event, ...existing]);
-  return event;
+/** Store the events of one game, newest game first, in place of what was stored for it before. */
+export function replaceGameEvents(gameId: string, events: BlunderEvent[]): void {
+  const others = loadBlunderEvents().filter((e) => e.gameId !== gameId);
+  saveBlunderEvents([...events, ...others].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
 }
 
 export function clearBlunderEvents(): void {

@@ -1,0 +1,18 @@
+{
+  "title": "Blunder Tracker",
+  "subtitle": "Your own mistakes from the games you have reviewed.",
+  "clear": "Clear history",
+  "total": "Total tracked",
+  "blunders": "Blunders (≥300 cp)",
+  "mistakes": "Mistakes (≥180 cp)",
+  "avgDrop": "Average drop",
+  "cp": "{n} cp",
+  "all": "All",
+  "blunder": "Blunder",
+  "mistake": "Mistake",
+  "inaccuracy": "Inaccuracy",
+  "best": "Better: {san}",
+  "empty": "No mistakes tracked yet. Play an engine game, then open it in Review: your inaccuracies, mistakes and blunders appear here.",
+  "emptyFilter": "Nothing in this group.",
+  "toReview": "Open Review"
+}

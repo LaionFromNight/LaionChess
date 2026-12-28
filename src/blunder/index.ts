@@ -4,5 +4,5 @@ export {
   clearBlunderEvents,
   getBlunderStats,
   loadBlunderEvents,
-  recordBlunderIfSignificant,
+  replaceGameEvents,
 } from './blunderStore';

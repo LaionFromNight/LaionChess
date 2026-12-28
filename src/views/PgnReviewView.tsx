@@ -7,7 +7,8 @@ import { detectOpening } from '../openings/detectOpening';
 import { toFen } from '../chess/fen';
 import { moveToSan } from '../chess/san';
 import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
-import { loadPlayedGames } from '../review/playedGamesState';
+import { isPlayedGame, loadPlayedGames, type SavedGame } from '../review/playedGamesState';
+import { recordMistakes } from '../review/recordMistakes';
 import type { ReviewedPly } from '../review/reviewAnalysis';
 import Board from '../components/Board';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
@@ -66,6 +67,8 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const [viewIdx, setViewIdx] = useState<number | null>(null);
   const [suggestions, setSuggestions] = useState<Record<number, string>>({});
   const [saved] = useState(() => loadPlayedGames());
+  /** The saved game under review; null for a pasted PGN. */
+  const [savedGame, setSavedGame] = useState<SavedGame | null>(null);
   const [flipped, setFlipped] = useState(false);
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
@@ -99,9 +102,16 @@ export default function PgnReviewView({ onNavigate }: Props) {
     // `review` no longer changes once `done` is true.
   }, [done, review]);
 
-  const load = (text: string) => {
+  // The user's own mistakes go to the blunder tracker; again when a better move is found.
+  useEffect(() => {
+    if (done && review && savedGame && isPlayedGame(savedGame)) recordMistakes(review, savedGame, suggestions);
+  }, [done, review, savedGame, suggestions]);
+
+  const load = (text: string, game: SavedGame | null = null) => {
     setSuggestions({});
     setViewIdx(null);
+    setSavedGame(game);
+    setFlipped(game?.player === 'black');
     loadReview(text);
   };
 
@@ -144,7 +154,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
           <span style={{ opacity: 0.7 }}>{msgs.saved}:</span>
           {saved.map((g, i) => (
-            <button key={i} type="button" className="btn btn-sm" onClick={() => load(g.pgn)}>
+            <button key={i} type="button" className="btn btn-sm" onClick={() => load(g.pgn, g)}>
               {g.date.slice(0, 10)} · {g.result}
             </button>
           ))}

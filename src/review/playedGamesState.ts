@@ -2,6 +2,8 @@
 // under one key, newest first, capped. Mirrors the themeStatsState pattern: one
 // key, guarded read/write, tolerant load that survives corrupt or partial data.
 
+import type { PieceColor } from '../chess/types';
+
 const KEY = 'laionchess-played-games';
 const LIMIT = 20;
 
@@ -9,7 +11,14 @@ export interface SavedGame {
   pgn: string;
   date: string;
   result: string;
+  /** The side the user played; games saved by older versions do not have it. */
+  player?: PieceColor;
 }
+
+/** A saved game that says which moves were the user's. */
+export type PlayedGame = SavedGame & { player: PieceColor };
+
+export const isPlayedGame = (g: SavedGame): g is PlayedGame => g.player === 'white' || g.player === 'black';
 
 export function loadPlayedGames(): SavedGame[] {
   try {
