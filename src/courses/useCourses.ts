@@ -31,6 +31,8 @@ export interface CourseCardMeta {
   tagClass?: string;
   desc: string;
   fen: string;
+  /** The opening's name in public/openings/names.json, when it differs from `name`. */
+  opening?: string;
   /** M1.6 draft label: 'draft' until the opening passes its audit cycle. */
   status?: 'draft' | 'ready';
   /** M1.7: repertoire material from Levy's chessly — labelled LaionVariant. */

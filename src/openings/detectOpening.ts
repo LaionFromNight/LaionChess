@@ -1,20 +1,18 @@
-// Opening recognition for the game review (LC-79): pure SAN-prefix matching
-// over the opening data. The longest matching line wins, so a game starting
-// 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 reports the Najdorf, not the
-// generic Sicilian.
+// Opening recognition: play the game backwards until a named position is found.
+// Names belong to positions, so a transposition gets the right name too.
 
-import { OPENINGS, type OpeningLine } from '../data/openings';
+import type { GameState } from '../chess/types';
+import { familyOf, type OpeningCatalog, type OpeningName } from './openingCatalog';
+import { positionKey } from './positionKey';
 
-/**
- * The longest opening whose SAN sequence is a prefix of the played moves.
- * Null when nothing matches (a quiet first move, or unusual play).
- */
-export function detectOpening(sanMoves: string[]): OpeningLine | null {
-  let best: OpeningLine | null = null;
-  for (const o of OPENINGS) {
-    if (o.moves.length > sanMoves.length) continue;
-    const matches = o.moves.every((m, i) => sanMoves[i] === m);
-    if (matches && (best === null || o.moves.length > best.moves.length)) best = o;
+/** Named positions are all within the opening; later ones need no look-up. */
+export const LAST_NAMED_PLY = 36;
+
+/** `states` starts with the initial position. Null when no position has a name. */
+export function detectOpening(catalog: OpeningCatalog, states: GameState[]): OpeningName | null {
+  for (let i = Math.min(states.length - 1, LAST_NAMED_PLY); i > 0; i--) {
+    const entry = catalog[positionKey(states[i])];
+    if (entry) return { eco: entry[0], name: entry[1], family: familyOf(entry[1]) };
   }
-  return best;
+  return null;
 }

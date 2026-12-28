@@ -199,7 +199,7 @@ export default function App() {
   // ── course catalog ──────────────────────────────────────────────────────────
   // M1.3 publish filter: internal courses stay out of the catalog until the
   // tag list is approved (see src/courses/publishFilter.ts).
-  const publishedCatalog = catalog.filter(m => isPublished(m.id));
+  const publishedCatalog = useMemo(() => catalog.filter(m => isPublished(m.id)), [catalog]);
   const allCards: DisplayCard[] = publishedCatalog.map((meta: CourseCardMeta) => {
     const c = courses[meta.id];
     const total = c?.lines.length ?? 0;
@@ -349,7 +349,7 @@ export default function App() {
         {activeView === 'learning-path' && <LearningPathView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'pgn-review' && <PgnReviewView onNavigate={(v) => setActiveView(v as ActiveView)} />}
         {activeView === 'masters' && <MasterGamesView />}
-        {activeView === 'explorer' && <OpeningExplorerView onTrain={openTrainerCourse} />}
+        {activeView === 'explorer' && <OpeningExplorerView courses={publishedCatalog} onTrain={openTrainerCourse} />}
         {activeView === 'quiz' && <DailyQuizView />}
         {activeView === 'lessons' && <LessonsView />}
         {activeView === 'videos' && <VideosView />}
