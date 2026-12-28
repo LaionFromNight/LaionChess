@@ -14,7 +14,8 @@ import { useSettings } from '../settings/useSettings';
 import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
-import type { Puzzle } from './DailyPuzzleView';
+import { lengthLabel } from '../puzzles/solutionLength';
+import type { Puzzle } from '../puzzles/types';
 import { selectAdaptivePuzzle, applyResult, DEFAULT_RATING, type PuzzleRatingState } from '../puzzles/puzzleRating';
 import { loadPuzzleRating, savePuzzleRating } from '../puzzles/puzzleRatingState';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
@@ -309,7 +310,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
           {/* Puzzle header */}
           <div style={{ textAlign: 'center', marginBottom: 12 }}>
             <h3 style={{ margin: '0 0 4px', fontSize: 'clamp(18px, 3vw, 22px)' }}>
-              {puzzle.theme} · {ratedMessages.mateInBadge.replace('{n}', String(puzzle.mateIn))}
+              {puzzle.theme} · {lengthLabel(puzzle, ratedMessages)}
             </h3>
             <p style={{ color: 'var(--text-faint)', margin: 0, fontSize: 14 }}>
               {ratedMessages.findBestMove

@@ -5,7 +5,7 @@ import { pieceSrc } from '../board/pieceSrc';
 import { getPieceLabel } from '../chess/logic';
 import { deriveThemes } from '../puzzles/puzzleFilters';
 import { MOTIFS } from '../data/tacticMotifs';
-import type { Puzzle } from './DailyPuzzleView';
+import type { Puzzle } from '../puzzles/types';
 import msgs from '../locales/puzzleMotifs/en.json';
 
 // Tactical-motif library (LC-69): a browsable, data-driven reference that

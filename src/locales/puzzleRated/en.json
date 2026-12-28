@@ -21,6 +21,8 @@
   "black": "Black",
   "findBestMove": "Find the best move{plural}. {description}",
   "mateInBadge": "{n}-move mate",
+  "movesBadge": "{n} moves",
+  "oneMoveBadge": "1 move",
   "clickHint": "Click piece, then destination square",
   "loading": "Loading puzzles…",
   "hint": "Hint",

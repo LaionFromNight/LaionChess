@@ -9,6 +9,8 @@ import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { recordPuzzleSolved } from '../achievements/achievementStore';
 import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puzzles/dailyState';
+import { dailyPuzzle, loadPuzzles } from '../puzzles/puzzlePool';
+import type { Puzzle } from '../puzzles/types';
 import dailyMessages from '../locales/dailyPuzzle/en.json';
 import PuzzleStormView from './PuzzleStormView';
 import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
@@ -17,49 +19,6 @@ import PuzzleThemeStatsView from './PuzzleThemeStatsView';
 import PuzzleMotifsView from './PuzzleMotifsView';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 import MotifExplanation from '../components/MotifExplanation';
-
-export interface Puzzle {
-  id: string;
-  fen: string;
-  solution: string[];
-  theme: string;
-  rating: number;
-  mateIn: number;
-  description: string;
-  color: PieceColor;
-}
-
-let puzzleCache: Puzzle[] | null = null;
-let fetchPromise: Promise<Puzzle[]> | null = null;
-
-async function loadPuzzles(): Promise<Puzzle[]> {
-  if (puzzleCache) return puzzleCache;
-  if (!fetchPromise) {
-    fetchPromise = (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (res.ok) {
-          const raw = await res.json();
-          puzzleCache = (raw as any[]).map((p: any) => ({
-            ...p,
-            color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-          } as Puzzle));
-          return puzzleCache;
-        }
-      } catch {}
-      return [];
-    })();
-  }
-  return fetchPromise;
-}
-
-export async function fetchRandomPuzzle(): Promise<Puzzle | null> {
-  const puzzles = await loadPuzzles();
-  if (!puzzles.length) return null;
-  const today = new Date();
-  const dayOfYear = Math.floor((today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / 86400000);
-  return puzzles[dayOfYear % puzzles.length];
-}
 
 export default function DailyPuzzleView() {
   const { settings, setSetting } = useSettings();
@@ -70,6 +29,7 @@ export default function DailyPuzzleView() {
   // bottom slip 6–9 px past the viewport on 375×667 and 834×1111.
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 340 });
 
+  const [pool, setPool] = useState<Puzzle[]>([]);
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -89,7 +49,6 @@ export default function DailyPuzzleView() {
   // shows the daily as already done and "practice" stays separate from it.
   const [dailyPuzzleId, setDailyPuzzleId] = useState<string | null>(null);
   const [restoredRecord, setRestoredRecord] = useState<DailyPuzzleRecord | null>(null);
-  const wasRestoredRef = useRef(false);
   const [stormMode, setStormMode] = useState(false);
   const [trainerMode, setTrainerMode] = useState(false);
   const [ratedMode, setRatedMode] = useState(false);
@@ -119,8 +78,10 @@ export default function DailyPuzzleView() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    fetchRandomPuzzle()
-      .then(p => {
+    loadPuzzles()
+      .then(puzzles => {
+        setPool(puzzles);
+        const p = dailyPuzzle(puzzles);
         if (p) {
           setDailyPuzzleId(p.id);
           const record = loadDailyRecord();
@@ -128,7 +89,6 @@ export default function DailyPuzzleView() {
             applyPuzzle(p);
             setSolved(true);
             setRestoredRecord(record);
-            wasRestoredRef.current = true;
           } else {
             applyPuzzle(p);
           }
@@ -246,8 +206,7 @@ export default function DailyPuzzleView() {
       setFeedback('correct');
       setFeedbackMsg('Puzzle Solved!');
       if (puzzle) {
-        // A restored daily re-play must not double-count the achievement.
-        if (!wasRestoredRef.current) recordPuzzleSolved(puzzle.id, puzzle.theme);
+        recordPuzzleSolved(puzzle.id, puzzle.theme); // counts each puzzle once
         if (puzzle.id === dailyPuzzleId) saveDailySolved(puzzle.id, newUserSolutions.length);
       }
       return;
@@ -282,17 +241,16 @@ export default function DailyPuzzleView() {
   };
 
   const handleNextPuzzle = () => {
-    const list = puzzleCache ?? [];
-    if (!list.length || !puzzle) return;
-    const idx = list.findIndex(p => p.id === puzzle.id);
-    const next = list[(idx + 1) % list.length];
+    if (!pool.length || !puzzle) return;
+    const idx = pool.findIndex(p => p.id === puzzle.id);
+    const next = pool[(idx + 1) % pool.length];
     applyPuzzle(next);
     setRestoredRecord(null); // extra practice is never "today's" puzzle
   };
 
   const handleBackToToday = () => {
     if (!dailyPuzzleId) return;
-    const daily = (puzzleCache ?? []).find(p => p.id === dailyPuzzleId);
+    const daily = pool.find(p => p.id === dailyPuzzleId);
     if (!daily) return;
     applyPuzzle(daily);
     const record = loadDailyRecord();

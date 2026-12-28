@@ -8,7 +8,7 @@ import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { loadStormBest, saveStormBest, type StormBest } from '../puzzles/stormState';
-import type { Puzzle } from './DailyPuzzleView';
+import type { Puzzle } from '../puzzles/types';
 import stormMessages from '../locales/puzzleStorm/en.json';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 

@@ -2,16 +2,11 @@
 // streak. Selection and scoring are pure; the streak lives in localStorage
 // behind guarded reads (the same pattern as courses/srs.ts — one key, tolerant).
 
+import { dayNumber, fromDayOfYear } from '../calendar/dayNumber';
 import { QUIZ_QUESTIONS, type QuizQuestion } from '../data/quizQuestions';
 
 /** Questions per daily set (the queue asks for a short 3–5 quiz). */
 export const DAILY_SIZE = 4;
-
-/** Deterministic UTC day number — everyone gets the same set on the same day. */
-export function dayNumber(now = new Date()): number {
-  const start = Date.UTC(now.getUTCFullYear(), 0, 0);
-  return Math.floor((now.getTime() - start) / 86_400_000);
-}
 
 /** The daily set: DAILY_SIZE questions rotating through the pool by day. */
 export function dailyQuestions(now = new Date()): QuizQuestion[] {
@@ -37,7 +32,7 @@ export function grade(answers: Array<number | null>, qs: QuizQuestion[]): QuizRe
 }
 
 export interface QuizStreak {
-  /** UTC day number of the last completed quiz, null = never played. */
+  /** Calendar day number of the last completed quiz, null = never played. */
   lastDay: number | null;
   streak: number;
   best: number;
@@ -49,7 +44,8 @@ export function loadStreak(): QuizStreak {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as QuizStreak | null;
     if (raw && typeof raw.streak === 'number' && typeof raw.best === 'number') {
-      return { lastDay: typeof raw.lastDay === 'number' ? raw.lastDay : null, streak: raw.streak, best: raw.best };
+      const lastDay = typeof raw.lastDay !== 'number' ? null : raw.lastDay <= 366 ? fromDayOfYear(raw.lastDay) : raw.lastDay;
+      return { lastDay, streak: raw.streak, best: raw.best };
     }
     return { lastDay: null, streak: 0, best: 0 };
   } catch {
