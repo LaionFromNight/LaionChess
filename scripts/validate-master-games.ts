@@ -15,12 +15,19 @@ interface Library { players: Array<{ games: Game[] }> }
 const library = JSON.parse(readFileSync(join(process.cwd(), 'public', 'games', 'master-games.json'), 'utf8')) as Library;
 const games = library.players.flatMap(p => p.games);
 
+/** A cut-off game still replays without an error, so the raw text must run to its result marker. */
+function isComplete(g: Game): boolean {
+  const movetext = g.pgn.replace(/^\s*(\[[^\n]*\]\s*)+/, '').replace(/\{[^}]*\}/g, '');
+  return !/[{}]/.test(movetext) && movetext.trimEnd().endsWith(` ${g.result}`);
+}
+
 function problemsOf(g: Game): string[] {
   const parsed = parsePgn(g.pgn).games;
   if (parsed.length !== 1) return [`the PGN holds ${parsed.length} games instead of one`];
   const problems: string[] = [];
   const { plies, error } = replayGame(parsed[0]);
   if (plies.length === 0) problems.push('no moves');
+  if (!isComplete(g)) problems.push('the moves do not run to the result marker');
   if (error) problems.push(`half-move ${plies.length + 1} (${parsed[0].moves[plies.length]?.san}) does not fit the position`);
   for (const n of g.notes) {
     if (n.ply < 1 || n.ply > plies.length) problems.push(`note on half-move ${n.ply}, but the game replays ${plies.length}`);
