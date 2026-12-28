@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { GameState, Move, PieceType } from '../chess/types';
 import { findKing } from '../chess/logic';
 import { moveNumberLabel } from '../chess/moveNumber';
 import { useGameReview } from '../review/useGameReview';
 import { detectOpening } from '../openings/detectOpening';
+import { useOpeningCatalog } from '../openings/useOpeningCatalog';
 import { toFen } from '../chess/fen';
 import { moveToSan } from '../chess/san';
 import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
@@ -72,7 +73,8 @@ export default function PgnReviewView({ onNavigate }: Props) {
   const [flipped, setFlipped] = useState(false);
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
-  const opening = reviewed ? detectOpening(reviewed.map((p) => p.san)) : null;
+  const catalog = useOpeningCatalog();
+  const opening = useMemo(() => (catalog ? detectOpening(catalog, states) : null), [catalog, states]);
   // Last-move highlight (LC-85): the move that led to the viewed position.
   const prevPly = reviewed?.[(viewIdx ?? states.length - 1) - 1] ?? null;
   const lastMove = prevPly?.from && prevPly?.to ? { from: prevPly.from, to: prevPly.to } : null;
