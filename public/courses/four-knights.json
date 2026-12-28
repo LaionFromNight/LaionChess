@@ -27,7 +27,7 @@
         {"san": "Bxc3", "from": "b4", "to": "c3", "note": "7...Bxc3 — Metger Unpin: trade before the pin bites; Lasker–Janowski played this — the favourite continuation for years."},
         {"san": "bxc3", "from": "b2", "to": "c3", "note": "8.bxc3 — recapture toward the center and open the b-file for the rooks; the doubled c-pawns are White's long-term weakness."},
         {"san": "Qe7", "from": "d8", "to": "e7", "note": "8...Qe7 — the old defence from Lasker–Janowski: eye the g5 bishop and prepare the ...Nd8 regrouping."},
-        {"san": "Re1", "from": "f1", "to": "e1", "note": "9.Re1 — support e4 and prepare the timely d4 break; the engine prefers ...a6 kicking the bishop (-0.11)."},
+        {"san": "Re1", "from": "f1", "to": "e1", "note": "9.Re1 — support e4 and prepare the timely d4 break; the engine prefers ...a6 kicking the bishop (+0.3)."},
         {"san": "Nd8", "from": "c6", "to": "d8", "note": "9...Nd8 — book continuation (catalog): the knight retreats to free the c8 bishop for ...Bg4."},
         {"san": "d4", "from": "d3", "to": "d4", "note": "10.d4 — the central break the whole setup prepares; Lasker: Re1 + d4 forces the exchange of Black's centre pawn."},
         {"san": "Bg4", "from": "c8", "to": "g4", "note": "10...Bg4 — pin the f3 knight; Black completes development and challenges e4. Final hint: White is slightly better (+0.24) — the plan is h3 striking the g4 bishop and rolling with the d4–e4 center; watch ...Nh5-f3 trading the defender and ...a6 kicking Bb5; the plan fails if the doubled c-pawns stay passive and d4 drops after ...exd4."}
@@ -52,7 +52,7 @@
         {"san": "Bxc3", "from": "b4", "to": "c3", "note": "6...Bxc3 — Janowski's idea: trade on c3 early, before ...d6, to double White's pawns."},
         {"san": "bxc3", "from": "b2", "to": "c3", "note": "7.bxc3 — recapture toward the center; the doubled c-pawns are White's long-term weakness."},
         {"san": "d6", "from": "d7", "to": "d6", "note": "7...d6 — the book order (catalog): strike the center only after the c3 trade."},
-        {"san": "Re1", "from": "f1", "to": "e1", "note": "8.Re1 — the catalog line ends here (C49); the rook supports e4. Engine answer: ...a6 kicking the bishop (-0.14)."},
+        {"san": "Re1", "from": "f1", "to": "e1", "note": "8.Re1 — the catalog line ends here (C49); the rook supports e4. Engine answer: ...a6 kicking the bishop (+0.1)."},
         {"san": "a6", "from": "a7", "to": "a6", "note": "8...a6 — engine choice after Re1: kick the bishop before it settles."},
         {"san": "Bxc6", "from": "b5", "to": "c6", "note": "9.Bxc6 — take on c6 and double Black's pawns again."},
         {"san": "bxc6", "from": "b7", "to": "c6", "note": "9...bxc6 — recapture toward the center; Black's c-pawns double (c6/c7). Final hint: White is slightly better (+0.16) — the plan is h3 preventing ...Bg4 and building on the center; watch ...Ne7-f5 hitting e4 and ...Nf6-g4; the plan fails if White's own doubled c-pawns (c2/c3) block the development."}
@@ -361,7 +361,7 @@
         {"san": "Nxc3", "from": "d5", "to": "c3", "note": "6...Nxc3 — trade on c3 to double White's pawns."},
         {"san": "bxc3", "from": "b2", "to": "c3", "note": "7.bxc3 — recapture with the b-pawn and keep the d-pawn available for d4."},
         {"san": "Bd6", "from": "f8", "to": "d6", "note": "7...Bd6 — develop toward the castled king."},
-        {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — castle. Final hint: level (-0.03) — the plan is d4 opening the Bg2 diagonal and Re1 pressing e4; watch ...Nxd4 trading on d4 and ...Be6 hitting d5; the plan fails if the doubled c-pawns (c2/c3) block the rooks and d4 hangs after ...exd4."}
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — castle. Final hint: level (+0.1) — the plan is d4 opening the Bg2 diagonal and Re1 pressing e4; watch ...Nxd4 trading on d4 and ...Be6 hitting d5; the plan fails if the doubled c-pawns (c2/c3) block the rooks and d4 hangs after ...exd4."}
       ]
     },
     {
@@ -402,7 +402,7 @@
         {"san": "Nxf6+", "from": "d5", "to": "f6", "note": "5.Nxf6+ — trade with check; gain time on the development."},
         {"san": "Qxf6", "from": "d8", "to": "f6", "note": "5...Qxf6 — recapture with the queen."},
         {"san": "c3", "from": "c2", "to": "c3", "note": "6.c3 — kick the bishop; the engine evaluates +0.08 after c3 — Black is fine."},
-        {"san": "Be7", "from": "b4", "to": "e7", "note": "6...Be7 — the engine's choice: retreat the bishop and prepare castling. Final hint: level (-0.03) — the plan is d4 exd4 cxd4 opening the center, then O-O/Be2 development and e5 pushing; watch ...Qg6 hitting g2 and ...d5 breaks; the plan fails if ...d5-e5 closes the center before Be2 is ready."}
+        {"san": "Be7", "from": "b4", "to": "e7", "note": "6...Be7 — the engine's choice: retreat the bishop and prepare castling. Final hint: level (+0.2) — the plan is d4 exd4 cxd4 opening the center, then O-O/Be2 development and e5 pushing; watch ...Qg6 hitting g2 and ...d5 breaks; the plan fails if ...d5-e5 closes the center before Be2 is ready."}
       ]
     }
   ]

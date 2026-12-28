@@ -158,7 +158,7 @@
         {"san": "Nc3", "from": "b1", "to": "c3", "note": "3.Nc3 — attack e4 and prepare rapid development (the Staunton Accepted, A82)."},
         {"san": "Nf6", "from": "g8", "to": "f6", "note": "3...Nf6 — support e4 and develop the kingside knight."},
         {"san": "Bg5", "from": "c1", "to": "g5", "note": "4.Bg5 — pin the knight — the main Staunton position (A83)."},
-        {"san": "g6", "from": "g7", "to": "g6", "note": "4...g6 — engine-verified (−0.10): hold e4 with a pawn and prepare the fianchetto."},
+        {"san": "g6", "from": "g7", "to": "g6", "note": "4...g6 — engine-verified (0.0): hold e4 with a pawn and prepare the fianchetto."},
         {"san": "h4", "from": "h2", "to": "h4", "note": "5.h4 — Alekhine's attack (A83): storm the h-file before Black completes the fianchetto."},
         {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — engine-verified (±0.01): support e4 with the d-pawn instead of the pinned knight."},
         {"san": "h5", "from": "h4", "to": "h5", "note": "6.h5 — keep the h-file closed — White's pawn storm is blunted."},
@@ -184,7 +184,7 @@
         {"san": "Bg5", "from": "c1", "to": "g5", "note": "4.Bg5 — pin the knight — the main Staunton position (A83)."},
         {"san": "Nc6", "from": "b8", "to": "c6", "note": "4...Nc6 — a rare but sound treatment: develop with pressure on d4 instead of the book ...g6/...d5/...c6 responses."},
         {"san": "f3", "from": "f2", "to": "f3", "note": "5.f3 — attack e4 directly; White wants to open the center (the Blackmar idea)."},
-        {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — engine-verified (+0.11): support e4 with a central pawn instead of the pinned knight."},
+        {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — engine-verified (−0.1): support e4 with a central pawn instead of the pinned knight."},
         {"san": "fxe4", "from": "f3", "to": "e4", "note": "6.fxe4 — take on e4."},
         {"san": "Nxe4", "from": "f6", "to": "e4", "note": "6...Nxe4 — recapture with the knight — centralize."},
         {"san": "Nxe4", "from": "c3", "to": "e4", "note": "7.Nxe4 — recapture with the knight."},
@@ -213,7 +213,7 @@
         {"san": "Nc3", "from": "b1", "to": "c3", "note": "7.Nc3 — develop the queen's knight."},
         {"san": "e5", "from": "e7", "to": "e5", "note": "7...e5 — engine-verified (+0.48): challenge d4 before White's c4 and d4 pawns can restrict you further."},
         {"san": "b3", "from": "b2", "to": "b3", "note": "8.b3 — engine's continuation: prepare Bb2 against the e5 stone."},
-        {"san": "Nc6", "from": "b8", "to": "c6", "note": "8...Nc6 — develop with pressure on d4 (engine-verified, +0.4). Final hint: White is slightly better (+0.4). The plan is to hold the e5 and f5 pawns side by side and to answer e3 with ...Ne4; watch dxe5, after which a white knight on d5 becomes strong. The plan fails if the h3 knight gets to f4 for free."}
+        {"san": "Nc6", "from": "b8", "to": "c6", "note": "8...Nc6 — develop with pressure on d4 (engine-verified, +0.5). Final hint: White is slightly better (+0.5). The plan is to hold the e5 and f5 pawns side by side and to answer e3 with ...Ne4; watch dxe5, after which a white knight on d5 becomes strong. The plan fails if the h3 knight gets to f4 for free."}
       ]
     },
     {
@@ -251,11 +251,11 @@
         {"san": "h3", "from": "h2", "to": "h3", "note": "4.h3 — attack g4 — White wants to reopen the h4 diagonal."},
         {"san": "gxh3", "from": "g4", "to": "h3", "note": "4...gxh3 — take on h3 while the h-file can still be defended."},
         {"san": "Bxh3", "from": "f1", "to": "h3", "note": "5.Bxh3 — recapture with the bishop — the h4–e1 diagonal opens."},
-        {"san": "Nc6", "from": "b8", "to": "c6", "note": "5...Nc6 — engine-verified (−0.03): develop with pressure on d4 — the engine prefers this over ...Nf6."},
+        {"san": "Nc6", "from": "b8", "to": "c6", "note": "5...Nc6 — engine-verified (+0.1): develop with pressure on d4 — the engine prefers this over ...Nf6."},
         {"san": "Bxc8", "from": "h3", "to": "c8", "note": "6.Bxc8 — trade the bishop for the knight — Black recaptures with the queen."},
         {"san": "Qxc8", "from": "d8", "to": "c8", "note": "6...Qxc8 — recapture; the queen eyes the h8–a1 diagonal and c2–e4 squares."},
         {"san": "Nf3", "from": "g1", "to": "f3", "note": "7.Nf3 — engine's continuation (+0.09): develop — White completes development."},
-        {"san": "Nf6", "from": "g8", "to": "f6", "note": "7...Nf6 — engine-verified (−0.06): develop and keep e4 covered — the Manhattan material is balanced. Final hint: balanced (−0.06) — White's plan is the e4 break with Qd3 support; watch ...e5 challenging d4 and ...Nb4 hitting the d3 queen. The plan fails if e4 drops after ...e5 and the queen loses the d3 square."}
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "7...Nf6 — engine-verified (0.0): develop and keep e4 covered — the Manhattan material is balanced. Final hint: balanced (0.0) — White's plan is the e4 break with Qd3 support; watch ...e5 challenging d4 and ...Nb4 hitting the d3 queen. The plan fails if e4 drops after ...e5 and the queen loses the d3 square."}
       ]
     },
     {
@@ -411,9 +411,9 @@
         {"san": "Bg5", "from": "c1", "to": "g5", "note": "4.Bg5 — pin the knight (A83)."},
         {"san": "g6", "from": "g7", "to": "g6", "note": "4...g6 — the Lasker setup base (A83): hold e4 with a pawn and prepare the fianchetto."},
         {"san": "f3", "from": "f2", "to": "f3", "note": "5.f3 — the Lasker idea (A83): reopen the center immediately — attack e4 before Black consolidates."},
-        {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — engine-verified (+0.14): support e4 with a central pawn."},
+        {"san": "d5", "from": "d7", "to": "d5", "note": "5...d5 — engine-verified (0.0): support e4 with a central pawn."},
         {"san": "Qd2", "from": "d1", "to": "d2", "note": "6.Qd2 — engine's continuation (−0.09): the queen leaves d1, preparing long castling and the h-storm."},
-        {"san": "Bg7", "from": "f8", "to": "g7", "note": "6...Bg7 — engine's continuation (+0.11): complete the fianchetto — the Lasker structure is set."},
+        {"san": "Bg7", "from": "f8", "to": "g7", "note": "6...Bg7 — engine's continuation (−0.1): complete the fianchetto — the Lasker structure is set."},
         {"san": "O-O-O", "from": "e1", "to": "c1", "note": "7.O-O-O — engine's continuation (±0.00): castle long — the h2–h4–h5 storm aims at the g6 stone. Final hint: balanced (±0.00) — watch ...Nc6 pressing d4; White's plan is the h4–h5 storm against g6 with Be3 active; the plan fails if the storm loses momentum after ...gxh5."}
       ]
     }

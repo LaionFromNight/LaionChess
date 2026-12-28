@@ -23,7 +23,7 @@
         {"san": "Qf6", "from": "d8", "to": "f6", "note": "5...Qf6 — attack d4 immediately (5%); press the knight before finishing development."},
         {"san": "c3", "from": "c2", "to": "c3", "note": "6.c3 — calm defense: the pawn supports d4 and prepares the bishop's exit. The queen on f6 now bites on granite."},
         {"san": "Nge7", "from": "g8", "to": "e7", "note": "6...Nge7 — the engine's choice here: develop without ...Nf6, which would let Bb5/Nb5 trade pieces and ease Black's life."},
-        {"san": "Bc4", "from": "f1", "to": "c4", "note": "7.Bc4 — develop with pressure on f7, the weakest square in Black's camp. The named alternative is 7.Qd2 (Blackburne Attack, catalog C45, engine +0.11)."},
+        {"san": "Bc4", "from": "f1", "to": "c4", "note": "7.Bc4 — develop with pressure on f7, the weakest square in Black's camp. The named alternative is 7.Qd2 (Blackburne Attack, catalog C45, engine +0.1)."},
         {"san": "Bb6", "from": "c5", "to": "b6", "note": "7...Bb6 — the engine's reply: slip off the c4 attack and keep the a6–f1 diagonal alive."},
         {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — finish development and castle. Final hint: White is slightly better (+0.4) — the d4 knight and the e3 bishop hold the center. The plan is Bb3 and c4 to gain space; watch ...Nxd4 followed by ...d5, which opens the center. The plan fails if Black gets ...d5 in and equalizes."}
       ]
@@ -51,7 +51,7 @@
         {"san": "Ba6", "from": "c8", "to": "a6", "note": "8...Ba6 — the bishop eyes c4 along a6–b5–c4–d3–e2: the pawn is pinned to the queen on e2, so 9.cxd5? allows ...Bxe2. It also challenges the b3–c4 diagonal before White locks it down. Drill hint: trace the diagonal from a6 — what do you uncover by moving the c4 pawn?"},
         {"san": "b3", "from": "b2", "to": "b3", "note": "9.b3 — the engine's best here (+0.2): solidify c4 and enable Bb2 on the a1–h8 diagonal; the a6–e2 pin remains, so c4 stays under fire. 9.Nc3 looks natural, but after 9...Nxc3 10.bxc3 White is left with weak doubled pawns (−0.9). Kasparov–Karpov (Lyon 1990, game 14) continued 9...O-O-O 10.g3 Re8 11.Bb2 f6 12.Bg2 — ...f6 attacks the e5 pawn."},
         {"san": "Qh4", "from": "e7", "to": "h4", "note": "9...Qh4 — Black's best try; the queen sprints to h4 aiming at h2 and ...Bc5 ideas."},
-        {"san": "a3", "from": "a2", "to": "a3", "note": "10.a3 — prophylaxis: stop ...Bc5 from hitting d4 and prepare b4 to chase the a6 bishop (+0.11). Final hint: keep the e5 pawn standing — it cramps Black; develop Be2/O-O and press with Rad1; the plan dies if Black gets ...d6–d5 in unchallenged."}
+        {"san": "a3", "from": "a2", "to": "a3", "note": "10.a3 — prophylaxis: stop ...Bc5 from hitting d4 and prepare b4 to chase the a6 bishop (+0.3). Final hint: keep the e5 pawn standing — it cramps Black; develop Be2/O-O and press with Rad1; the plan dies if Black gets ...d6–d5 in unchallenged."}
       ]
     },
     {
@@ -99,7 +99,7 @@
         {"san": "Kd8", "from": "e8", "to": "d8", "note": "7...Kd8 — the king moves again; Black has spent two moves on the king while White develops."},
         {"san": "O-O", "from": "e1", "to": "g1", "note": "8.O-O — castle with both rooks connected; the lead in development is real."},
         {"san": "Bxd2", "from": "b4", "to": "d2", "note": "8...Bxd2 — trade the last minor piece touching your king; acceptable, but it concedes the bishop-pair shadow."},
-        {"san": "Qxd2", "from": "d1", "to": "d2", "note": "9.Qxd2 — recapture with the queen. Final hint: Black is slightly better (−0.3) with an extra pawn, but the king on d8 is stuck in the center. The plan is Bf3 or N1c3 to chase the queen, then Re1; watch ...a6, which hits the b5 knight. The plan fails if Black finishes development and keeps the pawn."}
+        {"san": "Qxd2", "from": "d1", "to": "d2", "note": "9.Qxd2 — recapture with the queen. Final hint: the game is level (−0.1) — Black has an extra pawn, but the king on d8 is stuck in the center. The plan is Bf3 or N1c3 to chase the queen, then Re1; watch ...a6, which hits the b5 knight. The plan fails if Black finishes development and keeps the pawn."}
       ]
     },
     {

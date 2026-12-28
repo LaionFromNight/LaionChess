@@ -65,16 +65,16 @@
         {"san": "f4", "from": "f2", "to": "f4", "note": "2.f4 — the King's Gambit (6%)."},
         {"san": "d5", "from": "d7", "to": "d5", "note": "2...d5 — the Falkbeer Countergambit."},
         {"san": "exd5", "from": "e4", "to": "d5", "note": "3.exd5 — take the central pawn."},
-        {"san": "exf4", "from": "e5", "to": "f4", "note": "3...exf4 — the Modern Transfer (catalog): recapture the pawn instead of the queen — the engine's best here (+0.13)."},
-        {"san": "Nf3", "from": "g1", "to": "f3", "note": "4.Nf3 — develop and eye the f4 pawn; the engine answers ...Nf6 (+0.08)."},
+        {"san": "exf4", "from": "e5", "to": "f4", "note": "3...exf4 — the Modern Transfer (catalog): recapture the pawn instead of the queen — the engine's best here (−0.1)."},
+        {"san": "Nf3", "from": "g1", "to": "f3", "note": "4.Nf3 — develop and eye the f4 pawn; the engine answers ...Nf6 (−0.2)."},
         {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — develop; Black keeps the extra pawn but White's activity grows."},
         {"san": "c4", "from": "c2", "to": "c4", "note": "5.c4 — seize center space; the d5 pawn is attacked and the c1 bishop opens."},
         {"san": "c6", "from": "c7", "to": "c6", "note": "5...c6 — support d5; the c-file battle begins."},
         {"san": "d4", "from": "d2", "to": "d4", "note": "6.d4 — build the full center; ...Bb4+ will pin the knight."},
         {"san": "Bb4+", "from": "f8", "to": "b4", "note": "6...Bb4+ — check and pin; development with activity."},
-        {"san": "Nc3", "from": "b1", "to": "c3", "note": "7.Nc3 — block and develop; the engine answers ...cxd5 (+0.11)."},
+        {"san": "Nc3", "from": "b1", "to": "c3", "note": "7.Nc3 — block and develop; the engine answers ...cxd5 (−0.1)."},
         {"san": "cxd5", "from": "c6", "to": "d5", "note": "7...cxd5 — exchange in the center; the d5 pawn falls."},
-        {"san": "Be2", "from": "f1", "to": "e2", "note": "8.Be2 — finish development. Final hint: nearly equal (−0.1) — Black plays ...dxc4 and White recaptures with the bishop (Bxc4) keeping an active piece; the plan fails if White's center is allowed to roll with ...d5 breaks."}
+        {"san": "Be2", "from": "f1", "to": "e2", "note": "8.Be2 — finish development. Final hint: nearly equal (−0.3) — Black plays ...dxc4 and White recaptures with the bishop (Bxc4) keeping an active piece; the plan fails if White's center is allowed to roll with ...d5 breaks."}
       ]
     },
     {
@@ -175,13 +175,13 @@
         {"san": "d6", "from": "d7", "to": "d6", "note": "4...d6 — the Cozio Variation (catalog: 4...d6 after Kf1): solid defense; the king stays exposed."},
         {"san": "Nf3", "from": "g1", "to": "f3", "note": "5.Nf3 — natural development; the queen keeps active squares."},
         {"san": "Qh5", "from": "h4", "to": "h5", "note": "5...Qh5 — the queen keeps the pressure on the kingside."},
-        {"san": "d4", "from": "d2", "to": "d4", "note": "6.d4 — take central space and open the c1 bishop's diagonal; the engine answers ...Be6 (+0.20)."},
-        {"san": "Be6", "from": "c8", "to": "e6", "note": "6...Be6 — challenge the c4 bishop; the engine answers d5 (−0.28)."},
+        {"san": "d4", "from": "d2", "to": "d4", "note": "6.d4 — take central space and open the c1 bishop's diagonal; the engine answers ...Be6 (−0.1)."},
+        {"san": "Be6", "from": "c8", "to": "e6", "note": "6...Be6 — challenge the c4 bishop; the engine answers d5 (−0.1)."},
         {"san": "d5", "from": "d4", "to": "d5", "note": "7.d5 — gain space and chase the e6 bishop."},
         {"san": "Bg4", "from": "e6", "to": "g4", "note": "7...Bg4 — pin the f3 knight; the engine answers Bf4 (−0.24)."},
         {"san": "Bf4", "from": "c1", "to": "f4", "note": "8.Bf4 — block the pin and develop with pressure on c7."},
         {"san": "Nd7", "from": "b8", "to": "d7", "note": "8...Nd7 — reroute the knight; the engine answers h3 (−0.22)."},
-        {"san": "h3", "from": "h2", "to": "h3", "note": "9.h3 — chase the pinning bishop; the engine answers ...g6 (+0.22)."},
+        {"san": "h3", "from": "h2", "to": "h3", "note": "9.h3 — chase the pinning bishop; the engine answers ...g6 (−0.3)."},
         {"san": "g6", "from": "g7", "to": "g6", "note": "9...g6 — challenge the f4 bishop. Final hint: the game is level (−0.1) — White has a big center, but the king on f1 cannot castle. The plan is Kf2 and Nc3 to connect the rooks; the plan fails if Black opens the e-file against the king."}
       ]
     },
