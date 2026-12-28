@@ -205,7 +205,7 @@ export default function MasterGamesView() {
             <h4>{msgs.curatedNotes}</h4>
             {game.notes.map(n => (
               <button key={n.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(n.ply, lastIdx))}>
-                <span className="ttl" style={n.ply === idx ? { color: 'var(--accent)' } : undefined}>{msgs.moveWord} {states[n.ply - 1] ? moveNumberLabel(states[n.ply - 1]) : ''}</span>
+                <span className="ttl" style={n.ply === idx ? { color: 'var(--accent)' } : undefined}>{states[n.ply - 1] && `${msgs.moveWord} ${moveNumberLabel(states[n.ply - 1])}`}</span>
                 <span className="muted">{n.note}</span>
               </button>
             ))}
