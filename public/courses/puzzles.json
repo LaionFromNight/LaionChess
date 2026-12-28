@@ -22,34 +22,6 @@
     "description": "Another Scholar's mate — Qxf7 is checkmate."
   },
   {
-    "id": "puzzle-003",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "solution": [
-      "Bc5",
-      "c3",
-      "Nf6"
-    ],
-    "theme": "opening",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Giuoco Piano — develop the bishop to c5 and prepare Nf6."
-  },
-  {
-    "id": "puzzle-004",
-    "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
-    "solution": [
-      "Nf3",
-      "Bg4",
-      "h3",
-      "Bxf3",
-      "Qxf3"
-    ],
-    "theme": "tactics",
-    "rating": 1200,
-    "mateIn": 3,
-    "description": "Win the bishop on g4 after ...Bg4."
-  },
-  {
     "id": "puzzle-005",
     "fen": "6k1/5ppp/8/8/8/5N2/5PPP/4R1K1 w - - 0 1",
     "solution": [
@@ -59,45 +31,6 @@
     "rating": 850,
     "mateIn": 1,
     "description": "Back-rank mate with the rook on e8."
-  },
-  {
-    "id": "puzzle-007",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
-    "solution": [
-      "exd5",
-      "Qxd5",
-      "Nc3"
-    ],
-    "theme": "opening",
-    "rating": 900,
-    "mateIn": 2,
-    "description": "Scandinavian Defense — capture on d5 and develop Nc3 with tempo."
-  },
-  {
-    "id": "puzzle-008",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-    "solution": [
-      "a6",
-      "Ba4",
-      "Nf6"
-    ],
-    "theme": "opening",
-    "rating": 950,
-    "mateIn": 2,
-    "description": "Morphy Defense — challenge the bishop with a6 and develop Nf6."
-  },
-  {
-    "id": "puzzle-009",
-    "fen": "r2qk2r/ppp2ppp/2n1bn2/2b1p3/4P3/2NP1N2/PPP2PPP/R1BQKB1R w KQkq - 0 7",
-    "solution": [
-      "Be2",
-      "O-O",
-      "O-O"
-    ],
-    "theme": "development",
-    "rating": 950,
-    "mateIn": 2,
-    "description": "Complete kingside development and castle to safety."
   },
   {
     "id": "puzzle-010",
@@ -122,71 +55,6 @@
     "description": "Queen and bishop battery delivers checkmate on f7."
   },
   {
-    "id": "puzzle-012",
-    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
-    "solution": [
-      "e6",
-      "Nc3",
-      "Nf6"
-    ],
-    "theme": "opening",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Queen's Gambit Declined — solid central setup."
-  },
-  {
-    "id": "puzzle-013",
-    "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
-    "solution": [
-      "Nf3",
-      "e6",
-      "Bg5"
-    ],
-    "theme": "pin",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Develop the knight and pin f6 with Bg5."
-  },
-  {
-    "id": "puzzle-014",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-    "solution": [
-      "f5",
-      "exf5",
-      "Bc5+"
-    ],
-    "theme": "gambit",
-    "rating": 1200,
-    "mateIn": 2,
-    "description": "King's Gambit — Black accepts the gambit with ...f5."
-  },
-  {
-    "id": "puzzle-015",
-    "fen": "rnbqkb1r/ppp2ppp/3p1n2/4p2Q/4P3/8/PPPP1PPP/RNB1KB1R b KQkq - 0 4",
-    "solution": [
-      "Qe7",
-      "Bc4",
-      "Qd8"
-    ],
-    "theme": "defensive",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Defend against Scholar's mate with ...Qe7."
-  },
-  {
-    "id": "puzzle-016",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 4 5",
-    "solution": [
-      "Nc3",
-      "Bb4",
-      "Bd3"
-    ],
-    "theme": "development",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Four Knights — develop with Nc3 and Bd3."
-  },
-  {
     "id": "puzzle-017",
     "fen": "4r1k1/5ppp/8/8/8/8/4QPPP/6K1 w - - 0 1",
     "solution": [
@@ -196,112 +64,6 @@
     "rating": 800,
     "mateIn": 1,
     "description": "Capture the rook on e8 with back-rank checkmate."
-  },
-  {
-    "id": "puzzle-018",
-    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 5",
-    "solution": [
-      "O-O",
-      "O-O",
-      "d6"
-    ],
-    "theme": "development",
-    "rating": 1050,
-    "mateIn": 2,
-    "description": "Castle to safety and reinforce e5 with d6."
-  },
-  {
-    "id": "puzzle-019",
-    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-    "solution": [
-      "d6",
-      "d4",
-      "cxd4"
-    ],
-    "theme": "opening",
-    "rating": 1050,
-    "mateIn": 2,
-    "description": "Sicilian Defense — prepare to trade the c-pawn for d4."
-  },
-  {
-    "id": "puzzle-020",
-    "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
-    "solution": [
-      "Nc3",
-      "Bg7",
-      "Be3"
-    ],
-    "theme": "development",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Sicilian Dragon setup — reinforce the d4 knight."
-  },
-  {
-    "id": "puzzle-021",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-    "solution": [
-      "Nf6",
-      "Bc4",
-      "Nxe4"
-    ],
-    "theme": "tactics",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Reynolds Attack — Black wins the d4 pawn."
-  },
-  {
-    "id": "puzzle-022",
-    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
-    "solution": [
-      "Bg5",
-      "h6",
-      "Bh4"
-    ],
-    "theme": "pin",
-    "rating": 1150,
-    "mateIn": 2,
-    "description": "Pin the f6 knight and keep tension on the kingside."
-  },
-  {
-    "id": "puzzle-023",
-    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "solution": [
-      "Nxe5",
-      "d6",
-      "Nf3"
-    ],
-    "theme": "tactics",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Petrov Defense — win the e5 pawn and retreat safely."
-  },
-  {
-    "id": "puzzle-024",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3NP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 2 4",
-    "solution": [
-      "f5",
-      "exf5",
-      "Bc5+"
-    ],
-    "theme": "gambit",
-    "rating": 1200,
-    "mateIn": 2,
-    "description": "King's Gambit — Dutch style response with ...f5."
-  },
-  {
-    "id": "puzzle-025",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
-    "solution": [
-      "f5",
-      "exf5",
-      "Nf6",
-      "Bg5",
-      "Be7"
-    ],
-    "theme": "gambit",
-    "rating": 1300,
-    "mateIn": 3,
-    "description": "King's Gambit — accept and develop normally."
   },
   {
     "id": "puzzle-026",
@@ -315,30 +77,6 @@
     "description": "Classic back-rank checkmate with the rook."
   },
   {
-    "id": "puzzle-027",
-    "fen": "r3k2r/ppp2ppp/2n5/3q4/3P4/2N5/PPP2PPP/R2Q1RK1 b kq - 0 10",
-    "solution": [
-      "Qxd4"
-    ],
-    "theme": "tactics",
-    "rating": 900,
-    "mateIn": 1,
-    "description": "Capture the undefended central pawn."
-  },
-  {
-    "id": "puzzle-028",
-    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
-    "solution": [
-      "Ng5",
-      "d5",
-      "exd5"
-    ],
-    "theme": "attacking-f7",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Fried Liver setup — target f7 and win the center."
-  },
-  {
     "id": "puzzle-029",
     "fen": "6k1/5ppp/8/8/8/5N2/8/R3K3 w - - 0 1",
     "solution": [
@@ -348,58 +86,6 @@
     "rating": 850,
     "mateIn": 1,
     "description": "Deliver back-rank checkmate with the rook."
-  },
-  {
-    "id": "puzzle-030",
-    "fen": "r2qk2r/ppp2ppp/2n1bn2/2b1p3/4P3/2NP1N2/PPP1BPPP/R1BQ1RK1 w kq - 0 8",
-    "solution": [
-      "Na4",
-      "Bb6",
-      "Nxb6"
-    ],
-    "theme": "exchange",
-    "rating": 1150,
-    "mateIn": 2,
-    "description": "Eliminate the active dark-squared bishop."
-  },
-  {
-    "id": "puzzle-031",
-    "fen": "2r3k1/5ppp/8/8/8/4Q3/5PPP/6K1 w - - 0 1",
-    "solution": [
-      "Qe8+",
-      "Rxe8",
-      "Kf1"
-    ],
-    "theme": "defensive",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Trade queens to neutralize the back-rank threat."
-  },
-  {
-    "id": "puzzle-032",
-    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
-    "solution": [
-      "Bg5",
-      "h6",
-      "Bh4"
-    ],
-    "theme": "pin",
-    "rating": 950,
-    "mateIn": 2,
-    "description": "Pin the knight to the queen and maintain pressure."
-  },
-  {
-    "id": "puzzle-033",
-    "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
-    "solution": [
-      "Bg5",
-      "Be6",
-      "Nd5"
-    ],
-    "theme": "pin",
-    "rating": 1250,
-    "mateIn": 2,
-    "description": "Exploit the pin on the f6 knight with Nd5."
   },
   {
     "id": "puzzle-034",
@@ -413,56 +99,6 @@
     "description": "Back-rank mate with the rook on e1."
   },
   {
-    "id": "puzzle-035",
-    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-    "solution": [
-      "Bb5",
-      "a6",
-      "Ba4"
-    ],
-    "theme": "opening",
-    "rating": 900,
-    "mateIn": 2,
-    "description": "Ruy Lopez — maintain the pin on c6."
-  },
-  {
-    "id": "puzzle-036",
-    "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
-    "solution": [
-      "Bg5",
-      "Be7",
-      "e3"
-    ],
-    "theme": "development",
-    "rating": 1050,
-    "mateIn": 2,
-    "description": "Queen's Gambit Declined — develop bishop before e3."
-  },
-  {
-    "id": "puzzle-037",
-    "fen": "6k1/5ppp/8/8/8/2B5/5PPP/6K1 w - - 0 1",
-    "solution": [
-      "Kf1"
-    ],
-    "theme": "endgame",
-    "rating": 850,
-    "mateIn": 1,
-    "description": "Activate the king toward the center in the endgame."
-  },
-  {
-    "id": "puzzle-038",
-    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
-    "solution": [
-      "Nxe5",
-      "Nxe5",
-      "d4"
-    ],
-    "theme": "fork",
-    "rating": 1200,
-    "mateIn": 2,
-    "description": "Center fork trick — win back the piece with d4."
-  },
-  {
     "id": "puzzle-039",
     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 3",
     "solution": [
@@ -474,58 +110,6 @@
     "description": "Early queen and bishop battery mates on f7."
   },
   {
-    "id": "puzzle-040",
-    "fen": "2kr3r/ppp2ppp/2n5/3q4/3P4/2N2Q2/PPP2PPP/R3R1K1 w - - 0 14",
-    "solution": [
-      "Qxd5",
-      "Rxd5",
-      "Nxd5"
-    ],
-    "theme": "tactics",
-    "rating": 1300,
-    "mateIn": 2,
-    "description": "Win a full rook with a queen trade and knight recapture."
-  },
-  {
-    "id": "puzzle-041",
-    "fen": "r2q1rk1/ppp2ppp/2n1bn2/3p4/3P4/2N1PN2/PPP2PPP/R1BQ1RK1 w - - 0 9",
-    "solution": [
-      "Ne5",
-      "Nxe5",
-      "dxe5"
-    ],
-    "theme": "tactics",
-    "rating": 1350,
-    "mateIn": 2,
-    "description": "Plant the knight on e5 and gain central space."
-  },
-  {
-    "id": "puzzle-042",
-    "fen": "5rk1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
-    "solution": [
-      "Re8",
-      "Rxe8",
-      "Kf1"
-    ],
-    "theme": "endgame",
-    "rating": 1100,
-    "mateIn": 2,
-    "description": "Challenge the open file and simplify into a drawn pawn endgame."
-  },
-  {
-    "id": "puzzle-043",
-    "fen": "r1bq1rk1/ppp2ppp/2n2n2/3p4/1b1P4/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 8",
-    "solution": [
-      "a3",
-      "Bxc3",
-      "bxc3"
-    ],
-    "theme": "opening",
-    "rating": 1150,
-    "mateIn": 2,
-    "description": "Force the bishop to declare its intentions."
-  },
-  {
     "id": "puzzle-044",
     "fen": "3r2k1/5ppp/8/8/8/8/3Q1PPP/6K1 w - - 0 1",
     "solution": [
@@ -535,19 +119,6 @@
     "rating": 850,
     "mateIn": 1,
     "description": "Capture the rook with back-rank checkmate."
-  },
-  {
-    "id": "puzzle-045",
-    "fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
-    "solution": [
-      "O-O",
-      "O-O",
-      "d3"
-    ],
-    "theme": "development",
-    "rating": 1000,
-    "mateIn": 2,
-    "description": "Castle to safety and support the center with d3."
   },
   {
     "id": "puzzle-046",
@@ -858,28 +429,6 @@
     "description": "Queen delivers checkmate on e2."
   },
   {
-    "id": "puzzle-074",
-    "fen": "rnbqk3/2pp4/pp2pppr/2bBP3/7P/3P4/PPPKNPP1/RNB4R w q - 1 13",
-    "solution": [
-      "Bxa8"
-    ],
-    "theme": "tactics",
-    "rating": 1000,
-    "mateIn": 1,
-    "description": "Bxa8 wins material."
-  },
-  {
-    "id": "puzzle-075",
-    "fen": "1rb1kbnr/2p1p3/8/pP2np1p/2p2PpP/1P2P1P1/3q2BR/RNBQ1KN1 w k - 0 13",
-    "solution": [
-      "Nxd2"
-    ],
-    "theme": "tactics",
-    "rating": 1600,
-    "mateIn": 1,
-    "description": "Nxd2 wins the queen."
-  },
-  {
     "id": "puzzle-076",
     "fen": "1rb3nr/3p1kp1/2p4p/ppP1ppq1/PP1bP1P1/2QP4/3RB2P/4K1RN b - g3 0 26",
     "solution": [
@@ -902,17 +451,6 @@
     "description": "Rxd1 wins the queen."
   },
   {
-    "id": "puzzle-078",
-    "fen": "1rbq1rQ1/1ppk3p/p6b/n2pPp2/1PP3P1/8/R1N1PPBP/4KR2 b - - 0 23",
-    "solution": [
-      "Rxg8"
-    ],
-    "theme": "tactics",
-    "rating": 1300,
-    "mateIn": 1,
-    "description": "Rxg8 wins a major piece."
-  },
-  {
     "id": "puzzle-079",
     "fen": "rnb1kbnr/1pqp1ppQ/4p3/p3P3/1Pp2P2/3B3N/P1PP2PP/RNB1K2R b KQkq f3 0 8",
     "solution": [
@@ -933,17 +471,6 @@
     "rating": 1300,
     "mateIn": 1,
     "description": "cxd6 wins a major piece."
-  },
-  {
-    "id": "puzzle-081",
-    "fen": "r1r1q1k1/p2n1pb1/bpp3p1/P3p3/2PpPQn1/1P1BNN2/3P2PP/R1B1K2R b - - 4 23",
-    "solution": [
-      "exf4"
-    ],
-    "theme": "tactics",
-    "rating": 1300,
-    "mateIn": 1,
-    "description": "exf4 wins a major piece."
   },
   {
     "id": "puzzle-082",
@@ -979,17 +506,6 @@
     "description": "Rxg8+ wins the queen with check."
   },
   {
-    "id": "puzzle-085",
-    "fen": "2r2bQ1/2p1pp1p/1p1k1q1n/p2p1bpP/PnP1PN2/5P2/1P1P2P1/R1B1KB1R b KQ - 2 17",
-    "solution": [
-      "Nxg8"
-    ],
-    "theme": "tactics",
-    "rating": 1300,
-    "mateIn": 1,
-    "description": "Nxg8 wins a major piece."
-  },
-  {
     "id": "puzzle-086",
     "fen": "1rb2knr/pppn1N2/6pb/1B4P1/6qp/P1PP4/1P3P1P/1RBQ1K1R b - - 2 17",
     "solution": [
@@ -1010,28 +526,6 @@
     "rating": 1600,
     "mateIn": 1,
     "description": "hxg4 wins the queen."
-  },
-  {
-    "id": "puzzle-088",
-    "fen": "rnq1k2r/Rb2b1pp/4Q2n/Ppp2p2/1P1p4/2P2PPP/3PP1B1/1NB1K1NR b Kkq - 4 17",
-    "solution": [
-      "Qxe6"
-    ],
-    "theme": "tactics",
-    "rating": 1000,
-    "mateIn": 1,
-    "description": "Qxe6 wins material."
-  },
-  {
-    "id": "puzzle-089",
-    "fen": "2b2r2/prp1k1b1/2P1P1pp/1p1pPQ2/1n1P2n1/N5pR/P2B2P1/R3KN2 b Q - 3 29",
-    "solution": [
-      "Rxf5"
-    ],
-    "theme": "tactics",
-    "rating": 1000,
-    "mateIn": 1,
-    "description": "Rxf5 wins material."
   },
   {
     "id": "puzzle-090",
@@ -1056,17 +550,6 @@
     "description": "cxb4 wins the queen."
   },
   {
-    "id": "puzzle-092",
-    "fen": "1nbqkbn1/2p1p1p1/3p2r1/P4PN1/p4P2/2PpP2p/P6P/R1BQKB1R w KQ - 0 16",
-    "solution": [
-      "fxg6"
-    ],
-    "theme": "tactics",
-    "rating": 1150,
-    "mateIn": 1,
-    "description": "fxg6 wins a major piece."
-  },
-  {
     "id": "puzzle-093",
     "fen": "rn1q1br1/1bpkp1pp/7n/3pP1p1/p6P/PPP3P1/3P1P2/qQ2KBR1 b - - 1 17",
     "solution": [
@@ -1076,17 +559,6 @@
     "rating": 1750,
     "mateIn": 1,
     "description": "Qxb1+ wins the queen with check."
-  },
-  {
-    "id": "puzzle-094",
-    "fen": "r1bqkb1r/1ppppp1p/8/p3n1Pn/1Q2P2P/N2P4/PPP1K1P1/R1B2BR1 b kq - 1 11",
-    "solution": [
-      "axb4"
-    ],
-    "theme": "tactics",
-    "rating": 1750,
-    "mateIn": 1,
-    "description": "axb4 wins the queen."
   },
   {
     "id": "puzzle-095",
@@ -1812,5 +1284,575 @@
     "rating": 1561,
     "mateIn": 2,
     "description": "Double check — two pieces check at once, so the king must move."
+  },
+  {
+    "id": "puzzle-150",
+    "fen": "7k/p5b1/1p5p/6p1/1Q2p2P/P2PP1P1/qB4K1/8 w - - 0 34",
+    "solution": [
+      "Qf8+",
+      "Qg8",
+      "Bxg7+"
+    ],
+    "theme": "pin",
+    "rating": 1410,
+    "mateIn": 2,
+    "description": "Pin — freeze a piece against the more valuable one behind it."
+  },
+  {
+    "id": "puzzle-151",
+    "fen": "r1b2rk1/pp1nbppp/2pp1n2/3N4/3BP3/5P2/PPPq2PP/1K1R1BNR w - - 0 11",
+    "solution": [
+      "Nxe7+",
+      "Kh8",
+      "Rxd2"
+    ],
+    "theme": "tactics",
+    "rating": 1556,
+    "mateIn": 2,
+    "description": "Hanging piece — take what is not defended."
+  },
+  {
+    "id": "puzzle-152",
+    "fen": "8/7b/4k3/4p1PP/8/4KP2/8/8 w - - 1 57",
+    "solution": [
+      "g6",
+      "Bg8",
+      "h6"
+    ],
+    "theme": "endgame",
+    "rating": 1018,
+    "mateIn": 2,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-153",
+    "fen": "8/4r1p1/2p5/7p/3Pk3/1K6/5R2/8 w - - 2 44",
+    "solution": [
+      "Re2+",
+      "Kxd4",
+      "Rxe7"
+    ],
+    "theme": "skewer",
+    "rating": 867,
+    "mateIn": 2,
+    "description": "Skewer — the attack runs through one valuable piece to win another behind it."
+  },
+  {
+    "id": "puzzle-154",
+    "fen": "r4r2/pppq1p1k/1b1pb2p/8/4P3/2PP2QP/PPB3KN/RN3R2 b - - 0 19",
+    "solution": [
+      "Rg8",
+      "Ng4",
+      "Bxg4",
+      "hxg4",
+      "Rxg4"
+    ],
+    "theme": "pin",
+    "rating": 1578,
+    "mateIn": 3,
+    "description": "Pin — freeze a piece against the more valuable one behind it."
+  },
+  {
+    "id": "puzzle-155",
+    "fen": "rn1qk2r/1p3pp1/p4b1p/3Q1b2/8/2N1PN2/PP3PPP/2R1KB1R b Kkq - 0 13",
+    "solution": [
+      "Bxc3+",
+      "Rxc3",
+      "Qxd5"
+    ],
+    "theme": "opening",
+    "rating": 871,
+    "mateIn": 2,
+    "description": "Queen's Pawn Game — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-156",
+    "fen": "6k1/2r3p1/2pq1n1p/1p1p1R2/4P3/r4PPB/2RQ2KP/8 w - - 4 36",
+    "solution": [
+      "e5",
+      "Qe7",
+      "exf6"
+    ],
+    "theme": "fork",
+    "rating": 1407,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-157",
+    "fen": "rn2k1r1/pbpp3p/1p2pqp1/3nQ3/8/6P1/PPP2PBP/R3K1NR w KQq - 0 13",
+    "solution": [
+      "Qxf6",
+      "Nxf6",
+      "Bxb7"
+    ],
+    "theme": "opening",
+    "rating": 1140,
+    "mateIn": 2,
+    "description": "Owen Defense — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-158",
+    "fen": "5B2/8/pn1P2p1/4kp1p/2p5/5P1P/1bNK2P1/8 w - - 1 41",
+    "solution": [
+      "Bg7+",
+      "Kxd6",
+      "Bxb2"
+    ],
+    "theme": "skewer",
+    "rating": 1540,
+    "mateIn": 2,
+    "description": "Skewer — the attack runs through one valuable piece to win another behind it."
+  },
+  {
+    "id": "puzzle-159",
+    "fen": "r2q1rk1/ppp2ppp/5n2/8/1bBn2b1/2N2N2/PP3PPP/R1BQ1RK1 w - - 0 11",
+    "solution": [
+      "Qxd4",
+      "Qxd4",
+      "Nxd4"
+    ],
+    "theme": "opening",
+    "rating": 1518,
+    "mateIn": 2,
+    "description": "English Opening — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-160",
+    "fen": "8/8/3kP1p1/p2P1p1p/P1PK1P2/6b1/8/8 w - - 2 46",
+    "solution": [
+      "c5+",
+      "Ke7",
+      "Ke5",
+      "Bxf4+",
+      "Kxf4"
+    ],
+    "theme": "endgame",
+    "rating": 1473,
+    "mateIn": 3,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-161",
+    "fen": "r3r1k1/1p3ppp/p4q2/b1pPn3/P3P1b1/2N2N2/1PQ1B1PP/R4RK1 w - - 5 19",
+    "solution": [
+      "Nxe5",
+      "Qxe5",
+      "Bxg4"
+    ],
+    "theme": "tactics",
+    "rating": 843,
+    "mateIn": 2,
+    "description": "Remove the defender — take the piece that guards the target."
+  },
+  {
+    "id": "puzzle-162",
+    "fen": "8/2pK4/8/p2P4/P2k4/8/8/8 b - - 2 48",
+    "solution": [
+      "Kxd5",
+      "Kxc7",
+      "Kc5"
+    ],
+    "theme": "defensive",
+    "rating": 1371,
+    "mateIn": 2,
+    "description": "Defense — find the only move that holds."
+  },
+  {
+    "id": "puzzle-163",
+    "fen": "bQ2q3/P4pk1/4p1p1/4P2p/3P1P1K/R6P/8/8 b - - 8 63",
+    "solution": [
+      "Qe7+",
+      "Kg3",
+      "Qxa3+"
+    ],
+    "theme": "fork",
+    "rating": 1286,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-164",
+    "fen": "8/3K1k2/p3pPpp/1p3r2/7P/1P1R1P2/1P4P1/8 b - - 0 38",
+    "solution": [
+      "Rd5+",
+      "Rxd5",
+      "exd5"
+    ],
+    "theme": "endgame",
+    "rating": 842,
+    "mateIn": 2,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-165",
+    "fen": "6rk/pp5p/2q4r/4pP2/6P1/P4QK1/1P1R1P2/6R1 b - - 0 29",
+    "solution": [
+      "Rh3+",
+      "Kxh3",
+      "Qxf3+"
+    ],
+    "theme": "deflection",
+    "rating": 1435,
+    "mateIn": 2,
+    "description": "Deflection — push a piece onto a bad square or away from its duty."
+  },
+  {
+    "id": "puzzle-166",
+    "fen": "rnbqk1nr/ppp2ppp/8/2b1N3/2P5/8/PP2PPPP/RNBQKB1R b KQkq - 0 5",
+    "solution": [
+      "Bxf2+",
+      "Kxf2",
+      "Qxd1"
+    ],
+    "theme": "gambit",
+    "rating": 1469,
+    "mateIn": 2,
+    "description": "Englund Gambit — find the tactic behind the gambit."
+  },
+  {
+    "id": "puzzle-167",
+    "fen": "2kr2nr/ppp3pp/2n1q3/3pP1b1/8/3B4/PPP3PP/RN1Q1RK1 w - - 0 13",
+    "solution": [
+      "Bf5",
+      "Qxf5",
+      "Rxf5",
+      "Be3+",
+      "Kh1"
+    ],
+    "theme": "gambit",
+    "rating": 1231,
+    "mateIn": 3,
+    "description": "King's Gambit Accepted — find the tactic behind the gambit."
+  },
+  {
+    "id": "puzzle-168",
+    "fen": "r2q1rk1/1ppnppbp/p3b1p1/3n4/1P1P4/PN2PN1P/4BPP1/R1BQ1RK1 b - - 4 12",
+    "solution": [
+      "Nc3",
+      "Qc2",
+      "Nxe2+",
+      "Qxe2",
+      "Bxb3"
+    ],
+    "theme": "gambit",
+    "rating": 1058,
+    "mateIn": 3,
+    "description": "Queen's Gambit Accepted — find the tactic behind the gambit."
+  },
+  {
+    "id": "puzzle-169",
+    "fen": "3rr3/p3q3/6k1/5pp1/2R5/1P2PQPb/P2P3P/2R3K1 w - - 11 32",
+    "solution": [
+      "Rc6+",
+      "Rd6",
+      "Rxd6+",
+      "Qxd6",
+      "Rc6"
+    ],
+    "theme": "pin",
+    "rating": 1211,
+    "mateIn": 3,
+    "description": "Pin — freeze a piece against the more valuable one behind it."
+  },
+  {
+    "id": "puzzle-170",
+    "fen": "5r1k/1p3pp1/7p/2Rb4/5P2/3BQ1R1/rq4PP/6K1 w - - 0 30",
+    "solution": [
+      "Rxd5",
+      "Ra1+",
+      "Bf1"
+    ],
+    "theme": "defensive",
+    "rating": 1182,
+    "mateIn": 2,
+    "description": "Defense — find the only move that holds."
+  },
+  {
+    "id": "puzzle-171",
+    "fen": "2k3rr/p1p2p2/1p6/8/3P1QP1/P1P5/1P2qR2/5RK1 b - - 6 33",
+    "solution": [
+      "Rxg4+",
+      "Qxg4+",
+      "Qxg4+"
+    ],
+    "theme": "fork",
+    "rating": 1150,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-172",
+    "fen": "3k4/2r3q1/6Qp/8/8/3B1P2/P1P2PK1/8 b - - 10 42",
+    "solution": [
+      "Qxg6+",
+      "Bxg6",
+      "Rg7",
+      "Kf1",
+      "Rxg6"
+    ],
+    "theme": "pin",
+    "rating": 1083,
+    "mateIn": 3,
+    "description": "Pin — freeze a piece against the more valuable one behind it."
+  },
+  {
+    "id": "puzzle-173",
+    "fen": "r3kb1r/ppp3pp/2n2p2/8/8/2P3BP/PP2BPn1/RN2K2R w KQkq - 0 17",
+    "solution": [
+      "Kf1",
+      "Ne3+",
+      "fxe3"
+    ],
+    "theme": "tactics",
+    "rating": 985,
+    "mateIn": 2,
+    "description": "Trapped piece — attack a piece that has no safe square."
+  },
+  {
+    "id": "puzzle-174",
+    "fen": "r1bq1rk1/5pbp/p2pp1p1/1pp1n1B1/4P3/3P1N1P/PPP1BPP1/1R1Q1RK1 b - - 1 14",
+    "solution": [
+      "Nxf3+",
+      "Bxf3",
+      "Qxg5"
+    ],
+    "theme": "opening",
+    "rating": 950,
+    "mateIn": 2,
+    "description": "Sicilian Defense — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-175",
+    "fen": "3r3k/6p1/4Pp1p/p2q1Q2/8/5N2/P5P1/7K w - - 0 39",
+    "solution": [
+      "Qxd5",
+      "Rxd5",
+      "e7",
+      "Rh5+",
+      "Kg1"
+    ],
+    "theme": "defensive",
+    "rating": 1584,
+    "mateIn": 3,
+    "description": "Defense — find the only move that holds."
+  },
+  {
+    "id": "puzzle-176",
+    "fen": "r1bqkb1r/pp1nppp1/7p/3QP1B1/2B5/8/PPP2PPP/R3K1NR b KQkq - 1 9",
+    "solution": [
+      "e6",
+      "Bxd8",
+      "exd5",
+      "Bxd5",
+      "Kxd8"
+    ],
+    "theme": "opening",
+    "rating": 1598,
+    "mateIn": 3,
+    "description": "Pirc Defense — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-177",
+    "fen": "2r3k1/p4rpp/5p2/1q1p1Q2/1bnP4/5N2/P2N1PPP/1R3K1R w - - 0 22",
+    "solution": [
+      "Qxc8+",
+      "Rf8",
+      "Qe6+"
+    ],
+    "theme": "tactics",
+    "rating": 1375,
+    "mateIn": 2,
+    "description": "Hanging piece — take what is not defended."
+  },
+  {
+    "id": "puzzle-178",
+    "fen": "8/p3Rpkp/2p2pp1/2N5/5r2/P1P5/1r3PKP/8 w - - 0 26",
+    "solution": [
+      "Ne6+",
+      "Kh6",
+      "Nxf4"
+    ],
+    "theme": "pin",
+    "rating": 850,
+    "mateIn": 2,
+    "description": "Pin — freeze a piece against the more valuable one behind it."
+  },
+  {
+    "id": "puzzle-179",
+    "fen": "rnb1k2r/pp4pp/2pb1n2/3p4/3q1P2/3BN3/PPP3PP/RNBQ1RK1 w kq - 1 12",
+    "solution": [
+      "Bg6+",
+      "hxg6",
+      "Qxd4"
+    ],
+    "theme": "gambit",
+    "rating": 1588,
+    "mateIn": 2,
+    "description": "Latvian Gambit — find the tactic behind the gambit."
+  },
+  {
+    "id": "puzzle-180",
+    "fen": "8/5p1k/6p1/2P4p/4q3/1pQ3PP/5P2/6K1 b - - 1 42",
+    "solution": [
+      "Qb1+",
+      "Kg2",
+      "b2"
+    ],
+    "theme": "endgame",
+    "rating": 1611,
+    "mateIn": 2,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-181",
+    "fen": "r3k2r/1b2bp2/3ppp2/4n3/q2N4/5P2/PPPQ3P/1K1R1B1R w kq - 2 19",
+    "solution": [
+      "Bb5+",
+      "Qxb5",
+      "Nxb5"
+    ],
+    "theme": "fork",
+    "rating": 850,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-182",
+    "fen": "r1bq1rk1/pp1p2pp/2n2n2/2bNpp2/2P5/4PN2/PP3PPP/R1BQKB1R w KQ - 3 9",
+    "solution": [
+      "Nxf6+",
+      "Qxf6",
+      "Qd5+",
+      "Kh8",
+      "Qxc5"
+    ],
+    "theme": "opening",
+    "rating": 1231,
+    "mateIn": 3,
+    "description": "Benoni Defense — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-183",
+    "fen": "r1b1kb1r/1pp2pp1/4p3/1N2P3/1n6/6P1/PBP3KP/R2R4 w kq - 1 19",
+    "solution": [
+      "Nxc7+",
+      "Ke7",
+      "Nxa8"
+    ],
+    "theme": "fork",
+    "rating": 957,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-184",
+    "fen": "8/7p/8/1k2B3/4P1K1/1rR2n1P/5P2/8 b - - 3 46",
+    "solution": [
+      "Nxe5+",
+      "Kf5",
+      "Rxc3"
+    ],
+    "theme": "tactics",
+    "rating": 1173,
+    "mateIn": 2,
+    "description": "Hanging piece — take what is not defended."
+  },
+  {
+    "id": "puzzle-185",
+    "fen": "r3kbnr/1pp2ppp/p1p5/8/3PPB2/5N1b/PPP2P1P/RN2K2R b KQkq - 2 9",
+    "solution": [
+      "Bg2",
+      "Rg1",
+      "Bxf3"
+    ],
+    "theme": "fork",
+    "rating": 1562,
+    "mateIn": 2,
+    "description": "Fork — one piece attacks two targets at once."
+  },
+  {
+    "id": "puzzle-186",
+    "fen": "6R1/8/P3pk2/8/4Pp2/5r2/KP4p1/8 b - - 0 50",
+    "solution": [
+      "Rg3",
+      "Rxg3",
+      "fxg3"
+    ],
+    "theme": "endgame",
+    "rating": 1345,
+    "mateIn": 2,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-187",
+    "fen": "8/8/3k4/p5p1/2K5/1P5P/8/8 w - - 2 48",
+    "solution": [
+      "Kb5",
+      "Ke5",
+      "Kxa5",
+      "g4",
+      "hxg4"
+    ],
+    "theme": "endgame",
+    "rating": 1063,
+    "mateIn": 3,
+    "description": "Endgame technique — convert the position precisely."
+  },
+  {
+    "id": "puzzle-188",
+    "fen": "r2qk1nr/1bppb1pp/p4p2/1p2N1B1/8/1P1P4/1PP2PPP/RN1QR1K1 w kq - 0 12",
+    "solution": [
+      "Qh5+",
+      "g6",
+      "Nxg6",
+      "hxg6",
+      "Qxh8"
+    ],
+    "theme": "opening",
+    "rating": 1288,
+    "mateIn": 3,
+    "description": "Ruy Lopez — punish the opening mistake."
+  },
+  {
+    "id": "puzzle-189",
+    "fen": "1k6/p1p5/Qp4p1/4P3/3P1r2/8/PPP1N1q1/2K5 w - - 0 32",
+    "solution": [
+      "Nxf4",
+      "Qg1+",
+      "Kd2",
+      "Qxd4+",
+      "Nd3"
+    ],
+    "theme": "defensive",
+    "rating": 1449,
+    "mateIn": 3,
+    "description": "Defense — find the only move that holds."
+  },
+  {
+    "id": "puzzle-190",
+    "fen": "8/1p6/p1p1k3/5p2/P1PPpBPp/bP2K2P/8/8 b - - 0 38",
+    "solution": [
+      "Bc1+",
+      "Ke2",
+      "Bxf4"
+    ],
+    "theme": "deflection",
+    "rating": 862,
+    "mateIn": 2,
+    "description": "Deflection — push a piece onto a bad square or away from its duty."
+  },
+  {
+    "id": "puzzle-191",
+    "fen": "r1b1k1nr/ppppq1pp/2n2p2/4p3/2B1PP2/2P2N2/PPP3PP/R1BQ1RK1 b kq - 1 7",
+    "solution": [
+      "Qc5+",
+      "Kh1",
+      "Qxc4"
+    ],
+    "theme": "gambit",
+    "rating": 815,
+    "mateIn": 2,
+    "description": "Vienna Game — find the tactic behind the gambit."
   }
 ]
