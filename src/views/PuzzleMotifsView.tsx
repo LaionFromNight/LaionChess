@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { parseFen } from '../chess/fen';
 import { BOARD_THEMES, useSettings } from '../settings/useSettings';
 import { pieceSrc } from '../board/pieceSrc';
@@ -6,6 +5,7 @@ import { getPieceLabel } from '../chess/logic';
 import { deriveThemes } from '../puzzles/puzzleFilters';
 import { MOTIFS } from '../data/tacticMotifs';
 import type { Puzzle } from '../puzzles/types';
+import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import msgs from '../locales/puzzleMotifs/en.json';
 
 // Tactical-motif library (LC-69): a browsable, data-driven reference that
@@ -52,26 +52,7 @@ interface Props {
 }
 
 export default function PuzzleMotifsView({ onExit }: Props) {
-  const [pool, setPool] = useState<Puzzle[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (!res.ok) throw new Error('No puzzles available. Check public/courses/puzzles.json');
-        const raw = await res.json();
-        const list: Puzzle[] = (raw as any[]).map((p) => ({
-          ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        }));
-        if (alive) setPool(list);
-      } catch (e) {
-        if (alive) setLoadError(e instanceof Error ? e.message : 'Failed to load puzzles');
-      }
-    })();
-    return () => { alive = false; };
-  }, []);
+  const { pool, loadError } = usePuzzlePool();
 
   // Driven by the data's own theme list; keep only themes that appear in the pool.
   const themes = pool.length ? deriveThemes(pool) : [];

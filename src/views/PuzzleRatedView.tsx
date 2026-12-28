@@ -16,6 +16,7 @@ import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { lengthLabel } from '../puzzles/solutionLength';
 import type { Puzzle } from '../puzzles/types';
+import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import { selectAdaptivePuzzle, applyResult, DEFAULT_RATING, type PuzzleRatingState } from '../puzzles/puzzleRating';
 import { loadPuzzleRating, savePuzzleRating } from '../puzzles/puzzleRatingState';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
@@ -54,8 +55,7 @@ export default function PuzzleRatedView({ onExit }: Props) {
   // covers the banner too and the board never jumps when a hint appears.
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
 
-  const [pool, setPool] = useState<Puzzle[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { pool, loadError } = usePuzzlePool();
   const [ratingState, setRatingState] = useState<PuzzleRatingState>(() => loadPuzzleRating());
 
   // Current puzzle + board (the solve flow).
@@ -92,30 +92,12 @@ export default function PuzzleRatedView({ onExit }: Props) {
     setHintUsed(false);
   };
 
-  // Load the pool, then draw a first puzzle adapted to the stored rating.
+  // Draw a first puzzle adapted to the stored rating once the pool is there.
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (!res.ok) throw new Error('No puzzles available. Check public/courses/puzzles.json');
-        const raw = await res.json();
-        const list: Puzzle[] = (raw as any[]).map((p) => ({
-          ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        }));
-        if (!list.length) throw new Error('No puzzles available.');
-        if (!alive) return;
-        setPool(list);
-        const stored = loadPuzzleRating();
-        setRatingState(stored);
-        const first = selectAdaptivePuzzle(list, stored.rating);
-        if (first) applyPuzzle(first);
-      } catch (e) {
-        if (alive) setLoadError(e instanceof Error ? e.message : 'Failed to load puzzles');
-      }
-    })();
-    return () => { alive = false; };
-  }, []);
+    const first = selectAdaptivePuzzle(pool, ratingState.rating);
+    if (first) applyPuzzle(first);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pool]);
 
   const state = parseFen(currentFen) ?? gameState;
   const legalMoves = selectedPos

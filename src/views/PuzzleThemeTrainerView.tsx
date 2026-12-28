@@ -9,6 +9,7 @@ import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { lengthLabel } from '../puzzles/solutionLength';
 import type { Puzzle } from '../puzzles/types';
+import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import {
   filterPuzzles, deriveThemes, deriveMateIns, deriveRatingBounds, drawPuzzle, NO_FILTER,
   type PuzzleFilter,
@@ -30,8 +31,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
   const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
 
-  const [pool, setPool] = useState<Puzzle[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { pool, loadError } = usePuzzlePool();
   const [filter, setFilter] = useState<PuzzleFilter>(NO_FILTER);
 
   // Current puzzle + board (the solve flow).
@@ -64,28 +64,11 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
     setFlipped(false);
   };
 
-  // Load the pool once, then draw a first puzzle (no filter) so the view is never empty.
+  // Draw a first puzzle (no filter) once the pool is there, so the view is never empty.
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (!res.ok) throw new Error('No puzzles available. Check public/courses/puzzles.json');
-        const raw = await res.json();
-        const list: Puzzle[] = (raw as any[]).map((p) => ({
-          ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        }));
-        if (!list.length) throw new Error('No puzzles available.');
-        if (!alive) return;
-        setPool(list);
-        const first = drawPuzzle(list, NO_FILTER);
-        if (first) applyPuzzle(first);
-      } catch (e) {
-        if (alive) setLoadError(e instanceof Error ? e.message : 'Failed to load puzzles');
-      }
-    })();
-    return () => { alive = false; };
-  }, []);
+    const first = drawPuzzle(pool, NO_FILTER);
+    if (first) applyPuzzle(first);
+  }, [pool]);
 
   // Filter options and the match count are derived from the data.
   const themes = deriveThemes(pool);

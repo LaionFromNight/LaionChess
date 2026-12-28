@@ -9,6 +9,7 @@ import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { loadStormBest, saveStormBest, type StormBest } from '../puzzles/stormState';
 import type { Puzzle } from '../puzzles/types';
+import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import stormMessages from '../locales/puzzleStorm/en.json';
 import { computePuzzleHint, nextHintStage, type HintStage } from '../puzzles/puzzleHints';
 
@@ -35,8 +36,7 @@ export default function PuzzleStormView({ onExit }: Props) {
   // covers the banner too and the board never jumps when a hint appears.
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 310 });
 
-  const [pool, setPool] = useState<Puzzle[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { pool, loadError } = usePuzzlePool();
 
   // Current puzzle + board (mirrors the daily-puzzle solve flow).
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
@@ -60,26 +60,6 @@ export default function PuzzleStormView({ onExit }: Props) {
   const [runBestStreak, setRunBestStreak] = useState(0);
   const [best, setBest] = useState<StormBest>(() => loadStormBest());
   const [isNewRecord, setIsNewRecord] = useState(false);
-
-  // Load the puzzle pool once.
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (!res.ok) throw new Error('No puzzles available. Check public/courses/puzzles.json');
-        const raw = await res.json();
-        const list: Puzzle[] = (raw as any[]).map(p => ({
-          ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        }));
-        if (!list.length) throw new Error('No puzzles available.');
-        if (alive) setPool(list);
-      } catch (e) {
-        if (alive) setLoadError(e instanceof Error ? e.message : 'Failed to load puzzles');
-      }
-    })();
-    return () => { alive = false; };
-  }, []);
 
   const state = parseFen(currentFen) ?? gameState;
   const legalMoves = selectedPos
