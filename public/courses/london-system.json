@@ -269,21 +269,32 @@
           "to": "f5"
         },
         {
-          "san": "Qc1",
+          "san": "Qxf5",
           "from": "c2",
-          "to": "c1",
-          "note": "Sidestep the bishop. From c1 the queen guards b2 and we plan e4 or b3 to break the c4 chain."
+          "to": "f5",
+          "note": "Take the bishop! Black hopes for ...Qxb2 with an attack on the a1 rook, but White has an answer."
         },
         {
-          "san": "e6",
-          "from": "e7",
-          "to": "e6"
+          "san": "Qxb2",
+          "from": "b6",
+          "to": "b2"
         },
         {
-          "san": "Ngf3",
+          "san": "Qb1",
+          "from": "f5",
+          "to": "b1",
+          "note": "The key move: the queen comes home in time to protect the a1 rook."
+        },
+        {
+          "san": "Qxc3",
+          "from": "b2",
+          "to": "c3"
+        },
+        {
+          "san": "Ne2",
           "from": "g1",
-          "to": "f3",
-          "note": "Develop normally. Black's queenside space is a target for b3."
+          "to": "e2",
+          "note": "Develop with an attack on the queen. White has a bishop for two pawns."
         }
       ]
     },
@@ -539,10 +550,32 @@
           "to": "a6"
         },
         {
+          "san": "a3",
+          "from": "a2",
+          "to": "a3",
+          "note": "Take b4 away from the queen. With ...Qb4+ ruled out it has hardly any squares left, and Rb1 comes next."
+        },
+        {
+          "san": "Nd5",
+          "from": "f6",
+          "to": "d5",
+          "note": "Black has to give the queen more room."
+        },
+        {
           "san": "Rb1",
           "from": "a1",
-          "to": "b1",
-          "note": "Chase the queen off to a2 where it's out of play; White has a big lead in development."
+          "to": "b1"
+        },
+        {
+          "san": "Qa2",
+          "from": "b2",
+          "to": "a2"
+        },
+        {
+          "san": "Bg3",
+          "from": "f4",
+          "to": "g3",
+          "note": "Save the bishop from the d5 knight. The black queen is out of play on a2, and White is clearly better."
         }
       ]
     },
@@ -800,13 +833,13 @@
         {"san": "Nf6"},
         {"san": "Qb3", "note": "Put pressure on b7 after Black develops the bishop outside its pawn chain."},
         {"san": "Qb6"},
-        {"san": "Qxb6", "note": "Trade queens and leave Black with doubled b-pawns."},
-        {"san": "axb6"},
-        {"san": "cxd5"},
-        {"san": "exd5"},
-        {"san": "Nf3"},
-        {"san": "Nbd7"},
-        {"san": "Bd3", "note": "Offer a bishop exchange before castling."}
+        {"san": "c5", "from": "c4", "to": "c5", "note": "Gain space and hit the queen again: now Black has to trade on b3."},
+        {"san": "Qxb3", "from": "b6", "to": "b3"},
+        {"san": "axb3", "from": "a2", "to": "b3", "note": "The a-file is open for the rook, and the b-pawns can march."},
+        {"san": "Nbd7", "from": "b8", "to": "d7"},
+        {"san": "b4", "from": "b3", "to": "b4", "note": "Support c5 and prepare b5."},
+        {"san": "Be7", "from": "f8", "to": "e7"},
+        {"san": "b5", "from": "b4", "to": "b5", "note": "The point of the whole line: White breaks open the queenside, where the rook on a1 already stands well."}
       ]
     },
     {

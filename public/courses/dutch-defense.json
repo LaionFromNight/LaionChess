@@ -268,15 +268,15 @@
         {"san": "Nc3", "from": "b1", "to": "c3", "note": "2.Nc3 — the Raphael Variation (A80): develop and eye e4/d5 (the Veresov Dutch System base)."},
         {"san": "d5", "from": "d7", "to": "d5", "note": "2...d5 — use d5 against the early knight development."},
         {"san": "e4", "from": "e2", "to": "e4", "note": "3.e4 — the Kingfisher Gambit (A80): offer the e-pawn for center and development."},
-        {"san": "fxe4", "from": "f5", "to": "e4", "note": "3...fxe4 — take on e4 with the f-pawn, preserving the d-pawn to support a recapture."},
+        {"san": "dxe4", "from": "d5", "to": "e4", "note": "3...dxe4 — take with the d-pawn. 3...fxe4? opens the e8–h5 diagonal: 4.Qh5+ g6 5.Qxd5."},
         {"san": "f3", "from": "f2", "to": "f3", "note": "4.f3 — attack e4 directly — White reopens the center."},
-        {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — engine-verified (+0.04): develop and keep e4 covered."},
+        {"san": "Nf6", "from": "g8", "to": "f6", "note": "4...Nf6 — develop and keep e4 covered."},
         {"san": "fxe4", "from": "f3", "to": "e4", "note": "5.fxe4 — take on e4."},
-        {"san": "dxe4", "from": "d5", "to": "e4", "note": "5...dxe4 — recapture with the d-pawn — the e4 pawn becomes a wedge."},
-        {"san": "Bg5", "from": "c1", "to": "g5", "note": "6.Bg5 — pin the knight — pressure on e4 and d5."},
-        {"san": "Nc6", "from": "b8", "to": "c6", "note": "6...Nc6 — engine-verified (±0.00 vs ...e6 +1.51): develop with pressure — the engine prefers this over ...e6."},
-        {"san": "Nce2", "from": "c3", "to": "e2", "note": "7.Nce2 — engine's continuation (−0.03): reroute the knight — eyeing g3/f4; the queen also reaches e2, so the file disambiguates."},
-        {"san": "Bg4", "from": "c8", "to": "g4", "note": "7...Bg4 — engine's ponder: pin the knight — pressure on d4 and e2. Final hint: Bg4 hits the e2 knight — White's plan is Ng3 rerouting to f5/h5 against the e4 wedge. Watch ...Nb4 hitting c2 and ...e3 opening the center; the plan fails if the e2 knight stays passive and Black completes ...e3."}
+        {"san": "fxe4", "from": "f5", "to": "e4", "note": "5...fxe4 — recapture with the f-pawn: the e4 pawn becomes a wedge."},
+        {"san": "Bg5", "from": "c1", "to": "g5", "note": "6.Bg5 — attack the knight that protects e4."},
+        {"san": "Nc6", "from": "b8", "to": "c6", "note": "6...Nc6 — develop with pressure on d4; the engine prefers this to ...e6."},
+        {"san": "Nce2", "from": "c3", "to": "e2", "note": "7.Nce2 — the knight heads for g3 or f4; the g1 knight can also reach e2, so the file is named."},
+        {"san": "Bg4", "from": "c8", "to": "g4", "note": "7...Bg4 — pin down the e2 knight. Final hint: Black is clearly better (about −1.9) — a pawn up, with White's pieces in each other's way. The plan is ...e5 to open the center while the white king is still there; the plan fails if White gets h3, c3 and Ng3 in without a fight."}
       ]
     },
     {

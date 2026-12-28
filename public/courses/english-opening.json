@@ -622,11 +622,13 @@
         {"san": "Bb4"},
         {"san": "Bd3", "note": "Develop and add a defender to e4 after the knight is pinned."},
         {"san": "Nf6"},
-        {"san": "Ne2", "note": "Keep c3 supported and clear the way to castle."},
-        {"san": "O-O"},
-        {"san": "O-O"},
-        {"san": "d5"},
-        {"san": "cxd5", "note": "Resolve the pressure on c4 and leave a half-open c-file for the rook."}
+        {"san": "Qc2", "from": "d1", "to": "c2", "note": "Protect both e4 and c3. The natural 6.Ne2 loses a pawn to ...Nxe4."},
+        {"san": "c5", "from": "c7", "to": "c5", "note": "Black attacks the center."},
+        {"san": "d5", "from": "d4", "to": "d5", "note": "Close it with a gain of space: the b7 bishop now looks at a wall of pawns."},
+        {"san": "b5", "from": "b6", "to": "b5", "note": "Black attacks the base of the pawn chain."},
+        {"san": "b3", "from": "b2", "to": "b3", "note": "Hold c4 with a pawn, so the center stays closed."},
+        {"san": "bxc4", "from": "b5", "to": "c4"},
+        {"san": "bxc4", "from": "b3", "to": "c4", "note": "White has more space and a solid center; Ne2 and O-O come next."}
       ]
     }
   ]

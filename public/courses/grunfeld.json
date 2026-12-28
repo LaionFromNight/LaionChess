@@ -1139,7 +1139,7 @@
     },
     {
       "id": "fianchetto-nb6-c5",
-      "name": "Fianchetto Grünfeld — The ...c5 Break",
+      "name": "Fianchetto Grünfeld — 6...Nb6 and pressure on d4",
       "tag": "Sideline",
       "plies": [
         {"san": "d4"},
@@ -1157,11 +1157,11 @@
         {"san": "O-O"},
         {"san": "O-O"},
         {"san": "Nc3"},
-        {"san": "c5", "note": "Challenge the d4 pawn before White can build behind it."},
-        {"san": "dxc5"},
-        {"san": "Qxd1", "note": "Trade queens along the newly opened d-file."},
-        {"san": "Rxd1"},
-        {"san": "Na6", "note": "Develop the remaining knight and threaten the pawn on c5."}
+        {"san": "Nc6", "from": "b8", "to": "c6", "note": "Develop with pressure on d4. The immediate 8...c5? fails to 9.dxc5, when the pawn attacks the b6 knight."},
+        {"san": "d5", "from": "d4", "to": "d5", "note": "White gains space and kicks the knight."},
+        {"san": "Na5", "from": "c6", "to": "a5", "note": "The knight looks at c4 and has made White commit the d-pawn."},
+        {"san": "e4", "from": "e2", "to": "e4"},
+        {"san": "c6", "from": "c7", "to": "c6", "note": "Break up the center before White can support it. White is slightly better, but Black's pieces are active."}
       ]
     }
   ]

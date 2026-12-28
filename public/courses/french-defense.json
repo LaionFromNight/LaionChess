@@ -390,21 +390,10 @@
           "to": "e1"
         },
         {
-          "san": "Bg4",
-          "from": "c8",
-          "to": "g4",
-          "note": "Pin the knight and develop actively."
-        },
-        {
-          "san": "Nbd2",
-          "from": "b1",
-          "to": "d2"
-        },
-        {
-          "san": "Nd7",
+          "san": "Nbc6",
           "from": "b8",
-          "to": "d7",
-          "note": "Develop the knight and prepare ...Re8."
+          "to": "c6",
+          "note": "Develop and press on d4 before White plays c3."
         },
         {
           "san": "c3",
@@ -412,10 +401,21 @@
           "to": "c3"
         },
         {
-          "san": "c6",
-          "from": "c7",
-          "to": "c6",
-          "note": "Solid: secure d5 and the bishop on d6."
+          "san": "Bf5",
+          "from": "c8",
+          "to": "f5",
+          "note": "Trade White's active bishop. 8...Bg4? drops a pawn: 9.Bxh7+ Kxh7 10.Ng5+ and 11.Qxg4."
+        },
+        {
+          "san": "Bxf5",
+          "from": "d3",
+          "to": "f5"
+        },
+        {
+          "san": "Nxf5",
+          "from": "e7",
+          "to": "f5",
+          "note": "The knight stands well here: it attacks d4. The position is level."
         }
       ]
     },
@@ -896,11 +896,13 @@
         {"san": "Qg4"},
         {"san": "O-O", "note": "Castle to move the king out of the center and put the rook behind f7."},
         {"san": "Bd3"},
-        {"san": "Ng6"},
-        {"san": "h4"},
-        {"san": "f5", "note": "Attack the queen with tempo. Be ready for the en passant capture."},
-        {"san": "exf6"},
-        {"san": "Qxf6"}
+        {"san": "Nbc6", "from": "b8", "to": "c6", "note": "Develop and press on d4. 8...Ng6 allows White a strong attack with h4."},
+        {"san": "Qh5", "from": "g4", "to": "h5", "note": "White threatens mate on h7."},
+        {"san": "Ng6", "from": "e7", "to": "g6", "note": "Block the diagonal of the d3 bishop."},
+        {"san": "Nf3", "from": "g1", "to": "f3"},
+        {"san": "Qc7", "from": "d8", "to": "c7", "note": "Attack e5 a third time; ...c4 and ...f6 are the next ideas."},
+        {"san": "O-O", "from": "e1", "to": "g1"},
+        {"san": "c4", "from": "c5", "to": "c4", "note": "Chase the bishop from its attacking diagonal. White has an edge in space, and Black breaks with ...f6."}
       ]
     },
     {

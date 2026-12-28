@@ -674,13 +674,25 @@
         {
           "san": "O-O",
           "from": "e1",
-          "to": "g1"
+          "to": "g1",
+          "note": "Natural, but it forgets the e4 pawn. 10.Nd2 keeps it protected."
         },
         {
-          "san": "Nbd7",
-          "note": "Bring the b8 knight toward e5 or c5, the two main break squares.",
-          "from": "b8",
-          "to": "d7"
+          "san": "Nxe4",
+          "from": "f6",
+          "to": "e4",
+          "note": "The knight and the rook attack e4, and only the c3 knight defends it: take it."
+        },
+        {
+          "san": "Nxe4",
+          "from": "c3",
+          "to": "e4"
+        },
+        {
+          "san": "Rxe4",
+          "from": "e8",
+          "to": "e4",
+          "note": "Black is a pawn up. Bring out the queenside pieces next, and watch for White's f5."
         }
       ]
     },
@@ -804,10 +816,53 @@
           "to": "c3"
         },
         {
-          "san": "Nbd7",
-          "note": "Attack e4 before the knight has time to return to c3.",
-          "from": "b8",
+          "san": "Nxe4",
+          "from": "f6",
+          "to": "e4",
+          "note": "Now the point of ...b5: with the rook on e8, the knight can take on e4."
+        },
+        {
+          "san": "Nxe4",
+          "from": "c3",
+          "to": "e4"
+        },
+        {
+          "san": "f5",
+          "from": "f7",
+          "to": "f5",
+          "note": "The white knight is pinned to its king, so the pawn wins the piece back."
+        },
+        {
+          "san": "Bg5",
+          "from": "c1",
+          "to": "g5",
+          "note": "White gives the knight back but gains time against the queen."
+        },
+        {
+          "san": "Qd7",
+          "from": "d8",
           "to": "d7"
+        },
+        {
+          "san": "Nd2",
+          "from": "f3",
+          "to": "d2"
+        },
+        {
+          "san": "fxe4",
+          "from": "f5",
+          "to": "e4"
+        },
+        {
+          "san": "Nxe4",
+          "from": "d2",
+          "to": "e4"
+        },
+        {
+          "san": "Qf5",
+          "from": "d7",
+          "to": "f5",
+          "note": "Pile up on the pinned knight. White is a pawn up, but the pin on the e-file gives Black full compensation."
         }
       ]
     },
@@ -1433,10 +1488,44 @@
           "to": "e5"
         },
         {
-          "san": "Nd5",
-          "note": "Centralize the knight; it eyes e3 and c3, not c7.",
+          "san": "Nfd7",
           "from": "f6",
-          "to": "d5"
+          "to": "d7",
+          "note": "The knight steps back and joins the attack on e5. 8...Nd5? simply loses it: c3 and d1 both cover that square."
+        },
+        {
+          "san": "Nb5",
+          "from": "c3",
+          "to": "b5",
+          "note": "White goes after d6 before Black can castle."
+        },
+        {
+          "san": "dxe5",
+          "from": "d6",
+          "to": "e5",
+          "note": "Take the pawn and allow the check: White spends three moves with one knight."
+        },
+        {
+          "san": "Nd6+",
+          "from": "b5",
+          "to": "d6"
+        },
+        {
+          "san": "Ke7",
+          "from": "e8",
+          "to": "e7",
+          "note": "Attack the knight, so White has to trade it for the c8 bishop."
+        },
+        {
+          "san": "Nxc8+",
+          "from": "d6",
+          "to": "c8"
+        },
+        {
+          "san": "Qxc8",
+          "from": "d8",
+          "to": "c8",
+          "note": "Black has given up castling, but White has not developed a single piece."
         },
         {
           "san": "Nf3",
@@ -1444,21 +1533,10 @@
           "to": "f3"
         },
         {
-          "san": "f5",
-          "note": "Counter-strike in the center: f5 challenges e5 before it consolidates.",
-          "from": "f7",
-          "to": "f5"
-        },
-        {
-          "san": "exf6",
-          "from": "e5",
-          "to": "f6"
-        },
-        {
-          "san": "Nxf6",
-          "note": "Recapture and keep the f-file open for the rook.",
-          "from": "d5",
-          "to": "f6"
+          "san": "Re8",
+          "from": "h8",
+          "to": "e8",
+          "note": "The rook waits behind the king: ...Kf8 will open the e-file and bring the king to safety. The position is level."
         }
       ]
     },
@@ -1550,16 +1628,44 @@
           "to": "g5"
         },
         {
-          "san": "Be6",
-          "note": "Block the diagonal and attack d5 from behind.",
-          "from": "c8",
-          "to": "e6"
+          "san": "h6",
+          "from": "h7",
+          "to": "h6",
+          "note": "Ask the bishop at once: after Bh4 Black can break the pin with ...g5 at any moment. 8...Be6? loses the bishop to dxe6."
         },
         {
-          "san": "Bd3",
-          "note": "Trade bishops and answer ...Be6 directly; e5 follow-up is met by ...Nh5.",
+          "san": "Bh4",
+          "from": "g5",
+          "to": "h4"
+        },
+        {
+          "san": "a6",
+          "from": "a7",
+          "to": "a6",
+          "note": "Prepare ...b5, the queenside play Black wants in every Benoni."
+        },
+        {
+          "san": "Nd2",
+          "from": "f3",
+          "to": "d2",
+          "note": "The Averbakh–Grivas Attack: the knight heads for c4 to attack d6."
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5",
+          "note": "Take c4 away from the knight and gain space."
+        },
+        {
+          "san": "Be2",
           "from": "f1",
-          "to": "d3"
+          "to": "e2"
+        },
+        {
+          "san": "O-O",
+          "from": "e8",
+          "to": "g8",
+          "note": "Castle; ...Re8 and ...Nbd7 follow. The position is close to level."
         }
       ]
     },
