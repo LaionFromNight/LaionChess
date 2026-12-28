@@ -3,7 +3,7 @@
   "back": "← Back to puzzle",
   "intro": "Pick a theme, a mate-in-N or a rating range, then draw a matching puzzle to practise.",
   "themeLabel": "Theme",
-  "mateInLabel": "Mate in",
+  "mateInLabel": "Moves to find",
   "ratingLabel": "Rating",
   "anyTheme": "All themes",
   "anyMateIn": "Any",
@@ -26,6 +26,8 @@
   "black": "Black",
   "progressLabel": "Progress",
   "mateInBadge": "{n}-move mate",
+  "movesBadge": "{n} moves",
+  "oneMoveBadge": "1 move",
   "ratingBadge": "{n} rating",
   "clickHint": "Click piece, then destination square"
 }

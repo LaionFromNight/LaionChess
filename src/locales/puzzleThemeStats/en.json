@@ -27,6 +27,8 @@
   "flip": "⇅ Flip Board",
   "progressLabel": "Progress",
   "mateInBadge": "{n}-move mate",
+  "movesBadge": "{n} moves",
+  "oneMoveBadge": "1 move",
   "ratingBadge": "{n} rating",
   "clickHint": "Click piece, then destination square"
 }

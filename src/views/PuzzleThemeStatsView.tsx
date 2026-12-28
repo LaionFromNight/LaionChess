@@ -7,7 +7,8 @@ import { useSettings } from '../settings/useSettings';
 import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
-import type { Puzzle } from './DailyPuzzleView';
+import { lengthLabel } from '../puzzles/solutionLength';
+import type { Puzzle } from '../puzzles/types';
 import type { ThemeStatsMap } from '../puzzles/themeStats';
 import { recordResult, performanceByTheme, weakestThemes } from '../puzzles/themeStats';
 import { loadThemeStats, saveThemeStats } from '../puzzles/themeStatsState';
@@ -390,7 +391,7 @@ export default function PuzzleThemeStatsView({ onExit }: Props) {
                     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
                       <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
                       <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
-                      <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{msgs.mateInBadge.replace('{n}', String(puzzle.mateIn))}</span>
+                      <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{lengthLabel(puzzle, msgs)}</span>
                     </div>
                     <p style={{ margin: 0, fontSize: 13, color: 'var(--text-dim)' }}>
                       {locked && !solved ? msgs.autoMove.replace('{color}', colorName) : msgs.toMove.replace('{color}', colorName)}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { dailyQuestions, dayNumber, grade, loadStreak, recordResult, type QuizStreak } from '../quiz/quizEngine';
+import { dayNumber } from '../calendar/dayNumber';
+import { dailyQuestions, grade, loadStreak, recordResult, type QuizStreak } from '../quiz/quizEngine';
 import msgs from '../locales/dailyQuiz/en.json';
 
 export default function DailyQuizView() {

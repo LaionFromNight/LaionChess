@@ -7,7 +7,8 @@ import { useSettings } from '../settings/useSettings';
 import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
-import type { Puzzle } from './DailyPuzzleView';
+import { lengthLabel } from '../puzzles/solutionLength';
+import type { Puzzle } from '../puzzles/types';
 import {
   filterPuzzles, deriveThemes, deriveMateIns, deriveRatingBounds, drawPuzzle, NO_FILTER,
   type PuzzleFilter,
@@ -342,7 +343,7 @@ export default function PuzzleThemeTrainerView({ onExit }: Props) {
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
                   <span style={{ background: 'var(--accent)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.rating}</span>
                   <span style={{ background: 'var(--warn)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{puzzle.theme}</span>
-                  <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{trainerMessages.mateInBadge.replace('{n}', String(puzzle.mateIn))}</span>
+                  <span style={{ background: 'var(--magenta)', padding: '2px 8px', borderRadius: 12, fontSize: 12, color: '#fff' }}>{lengthLabel(puzzle, trainerMessages)}</span>
                 </div>
                 <p style={{ margin: 0, fontSize: 13, color: 'var(--text-dim)' }}>
                   {locked && !solved ? trainerMessages.autoMove.replace('{color}', colorName) : trainerMessages.toMove.replace('{color}', colorName)}
