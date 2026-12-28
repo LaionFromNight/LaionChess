@@ -53,7 +53,7 @@ export const MOTIFS: Record<string, MotifInfo> = {
     name: 'Opening trap',
     what: 'A prepared idea that baits the opponent into a move losing material or allowing mate — the bait looks like a free piece but is a trap.',
     recognize: 'Early queen and bishop sorties aimed at f7/f2, and "free" captures that actually walk into a quick mate or a loss.',
-    example: 'The Scholar\'s-Mate trap: Bc4 and Qh5 battery on f7 — if Black defends carelessly, Bxf7 and Qxf7 can mate before Black reacts.',
+    example: 'The Scholar\'s-Mate trap: Bc4 and Qh5 both hit f7 — if Black overlooks it, for example with ...Nf6, Qxf7 is mate.',
   },
   mate: {
     name: 'Mating patterns',
@@ -65,7 +65,7 @@ export const MOTIFS: Record<string, MotifInfo> = {
     name: 'Tactics',
     what: 'Forcing sequences — checks, captures and threats — that win material or mate. The umbrella over forks, pins, skewers, discovered attacks and sacrifices.',
     recognize: 'Scan for Checks, Captures and Threats; note overloaded, loose or undefended pieces and an exposed king.',
-    example: 'A discovered attack: moving one piece opens a line so another strikes — the rook leaves the e-file while the bishop behind it gives check or wins the queen.',
+    example: 'A discovered attack: moving one piece opens a line so another strikes — the bishop leaves the e-file, and the rook behind it gives check or wins the queen.',
   },
   opening: {
     name: 'Opening principles',
@@ -95,13 +95,13 @@ export const MOTIFS: Record<string, MotifInfo> = {
     name: 'Defensive resources',
     what: 'Saving a position that looks lost — a counter-sacrifice, interference, desperado, stalemate trick or precise defence that holds material or draws.',
     recognize: 'When under attack or a piece down, look for the move that changes the story: a zwischenzug, a deflection sacrifice, a blockade, or a forcing repetition.',
-    example: 'Meeting Scholar\'s Mate with ...Qe7 (or ...Bc5) blocks the battery on f7 and defuses the trap — an active resource instead of a passive pass.',
+    example: 'Meeting Scholar\'s Mate with ...g6 (or ...Qe7) stops the queen or defends f7 and defuses the trap — an active resource instead of a passive pass.',
   },
   'smothered-mate': {
     name: 'Smothered mate',
     what: 'A knight mates a king boxed in by its own pieces — usually after a sacrifice drags the king to the corner.',
     recognize: 'The enemy king sits on h8 or a8 with its own pieces covering every escape square, and an enemy knight sits one hop from the mating square.',
-    example: '…Qxg1+! Kxg1 Nf2# — the classic smothered mate: the king is smothered by its own rook and knight, and the knight delivers mate.',
+    example: '…Qg1+! Rxg1 Nf2# — the classic smothered mate: the rook has to take the queen, which shuts in its own king, and the knight delivers mate.',
   },
   'discovered-attack': {
     name: 'Discovered attack',
@@ -113,7 +113,7 @@ export const MOTIFS: Record<string, MotifInfo> = {
     name: 'Skewer',
     what: 'The attack runs through a valuable piece to win another behind it — the reverse pin: the front piece must move, exposing the bigger prize.',
     recognize: 'Two valuable pieces on the same line with the front one king or equal in value; when it steps aside, the piece behind falls.',
-    example: 'A check drives the king off the file, and the attacker standing behind captures the queen — the classic royal skewer.',
+    example: 'A rook checks the king on an open file; the king has to step aside, and the rook captures the queen that stood behind it.',
   },
   deflection: {
     name: 'Deflection',
