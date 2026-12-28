@@ -39,13 +39,15 @@ import { useBoardSession } from './board/useBoardSession';
 import BoardView from './views/BoardView';
 import BoardModals from './views/BoardModals';
 import type { EndgameDef } from './data/endgames';
-
-type ActiveView = 'home' | 'analysis' | 'openings' | 'course-tree' | 'trainer' | 'reviews' | 'create' | 'master' | 'vision' | 'endgames' | 'sparring' | 'daily-puzzle' | 'achievements' | 'analytics' | 'blunders' | 'leaderboard' | 'tournament' | 'engine-game' | 'learning-path' | 'pgn-review' | 'quiz' | 'lessons' | 'videos' | 'masters' | 'explorer';
+import { useScrollReset } from './navigation/useScrollReset';
+import { useViewRoute } from './navigation/useViewRoute';
+import { isView, type ActiveView } from './navigation/views';
 
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('home');
+  const [activeView, setActiveView] = useViewRoute();
+  const pageContent = useScrollReset<HTMLDivElement>(activeView);
 
   // ── board session (LC-128: the Analysis/Create state machine lives in
   // board/useBoardSession; BoardView renders it, BoardModals the modals) ───────
@@ -89,21 +91,13 @@ export default function App() {
     fen: e.fen, you: e.you, title: e.name, goal: e.goal, lesson: e.lesson, level: 4, surviveMoves: 25,
   }, 'endgames', 'Endgames', e.id);
 
-  // Restore view from hash on initial load (one-time), and finish the Lichess
-  // OAuth round-trip (?code=…) when we come back from lichess.org. e9831ab
-  // dropped this call during the hash-routing refactor, so the login never
-  // completed — "nothing happens after logging in" (LC-124).
+  // Finish the Lichess OAuth round-trip (?code=…) when we come back from
+  // lichess.org, and return to the view the login started from (LC-124).
   useEffect(() => {
-    const viewNames = ['home', 'analysis', 'openings', 'course-tree', 'trainer', 'create', 'master', 'vision', 'endgames', 'sparring', 'daily-puzzle', 'achievements', 'analytics', 'blunders', 'leaderboard', 'tournament', 'engine-game', 'learning-path', 'pgn-review', 'quiz', 'lessons', 'videos', 'masters', 'explorer'];
-    const hash = window.location.hash.slice(1); // e.g. "#/daily-puzzle"
-    const view = hash.replace(/^\//, '') as ActiveView;
-    if (viewNames.includes(view)) {
-      setActiveView(view);
-    }
     completeLichessLogin().then(back => {
-      if (back && viewNames.includes(back)) setActiveView(back as ActiveView);
+      if (back && isView(back)) setActiveView(back, { replace: true });
     });
-  }, []);
+  }, [setActiveView]);
 
   // Remember the current view so the Lichess OAuth round-trip lands back on it
   // (startLichessLogin reads VIEW_KEY for its `returnTo`).
@@ -111,12 +105,14 @@ export default function App() {
     try { sessionStorage.setItem(VIEW_KEY, activeView); } catch { /* ignore */ }
   }, [activeView]);
 
+  const [drillShuffle, setDrillShuffle] = useState<{ courseId: string; lineIds: string[]; idx: number } | null>(null);
   const [trainerMode, setTrainerMode] = useState<'learn' | 'drill'>('learn');
   const [trainerStartLine, setTrainerStartLine] = useState<string | undefined>(undefined);
   const openTrainerCourse = (courseId: string, mode: 'learn' | 'drill' = 'learn', lineId?: string) => {
     setActiveCourseId(courseId);
     setTrainerMode(mode);
     setTrainerStartLine(lineId);
+    setDrillShuffle(null); // a shuffle left through the menu must not take over this course
     saveLastCourse(courseId);
     setActiveView('trainer');
   };
@@ -126,7 +122,6 @@ export default function App() {
     saveLastCourse(courseId);
     setActiveView('course-tree');
   };
-  const [drillShuffle, setDrillShuffle] = useState<{ courseId: string; lineIds: string[]; idx: number } | null>(null);
   const startShuffleDrill = (courseId: string) => {
     const course = courses[courseId];
     if (!course?.lines?.length) return;
@@ -181,6 +176,13 @@ export default function App() {
     clearReviewTimer();
     reviewTimerRef.current = window.setTimeout(() => setReviewIdx(i => i + 1), 1400);
   };
+
+  // Sparring and reviews live in memory only. After a refresh, or when the back
+  // button returns to a finished session, there is nothing to show: go Home.
+  const sessionGone = (activeView === 'sparring' && !sparring) || (activeView === 'reviews' && !reviewSession);
+  useEffect(() => {
+    if (sessionGone) setActiveView('home', { replace: true });
+  }, [sessionGone, setActiveView]);
 
   const reviewItem = reviewSession?.[reviewIdx];
   const reviewCourse = reviewItem ? courses[reviewItem.courseId] : undefined;
@@ -270,7 +272,7 @@ export default function App() {
         </nav>
 
         {/* Main scrollable content */}
-        <div className="page-content">
+        <div className="page-content" ref={pageContent}>
 
         {activeView === 'home' && (
           <HomeView
