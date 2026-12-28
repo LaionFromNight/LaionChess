@@ -4,7 +4,7 @@
   "name": "Lion Defense",
   "author": "LaionChess",
   "playAs": "b",
-  "description": "1.e4 d6 2.d4 Nf6 3.Nc3 Nbd7 — Black's Lion Defense: the soft ...d6 centre and the ...Nbd7 support for ...e5. Nine DEEP lines (12–20 plies each): the deep Anti-Philidor main line, Lion's Jaw battles, Lion's Cave/Lion Claw Gambit, the Bayonet storm, the Bd3 setup and the early-Bc4 classical.",
+  "description": "1.e4 d6 2.d4 Nf6 3.Nc3 Nbd7 — Black's Lion Defense: the soft ...d6 centre and the ...Nbd7 support for ...e5. Nine DEEP lines (12–24 plies each): the deep Anti-Philidor main line, Lion's Jaw battles, Lion's Cave/Lion Claw Gambit, the Bayonet storm, the Bd3 setup and the early-Bc4 classical.",
   "lines": [
     {
       "id": "lion-main",
@@ -93,20 +93,54 @@
           "to": "d5"
         },
         {
-          "san": "cxd5",
-          "from": "c6",
-          "to": "d5"
-        },
-        {
-          "san": "Bb3",
-          "from": "c4",
-          "to": "b3"
-        },
-        {
-          "san": "Be7",
+          "san": "Bc5",
           "from": "f8",
+          "to": "c5",
+          "note": "The point of ...d5: attack the queen instead of recapturing. 8...cxd5 allows 9.Nxd5."
+        },
+        {
+          "san": "Qd3",
+          "from": "d4",
+          "to": "d3"
+        },
+        {
+          "san": "Qe7+",
+          "from": "d8",
           "to": "e7",
-          "note": "...Be7 — Black completes development; both sides reach rich strategic play."
+          "note": "Check on the open e-file."
+        },
+        {
+          "san": "Qe2",
+          "from": "d3",
+          "to": "e2"
+        },
+        {
+          "san": "Nb6",
+          "from": "d7",
+          "to": "b6",
+          "note": "Attack the c4 bishop and add pressure on d5."
+        },
+        {
+          "san": "Qxe7+",
+          "from": "e2",
+          "to": "e7"
+        },
+        {
+          "san": "Kxe7",
+          "from": "e8",
+          "to": "e7",
+          "note": "With the queens off, the king is well placed in the center."
+        },
+        {
+          "san": "Bd3",
+          "from": "c4",
+          "to": "d3"
+        },
+        {
+          "san": "Nbxd5",
+          "from": "b6",
+          "to": "d5",
+          "note": "Black has the pawn back and an equal, active position."
         }
       ]
     },
@@ -163,12 +197,13 @@
           "san": "Bc4",
           "from": "f1",
           "to": "c4",
-          "note": "...Be7 — Black completes development; White's e4 pawn blocks the e5 pawn, so Black stays solid."
+          "note": "Bc4 — White aims at f7."
         },
         {
           "san": "Be7",
           "from": "f8",
-          "to": "e7"
+          "to": "e7",
+          "note": "...Be7 — develop and prepare to castle; the position stays solid."
         },
         {
           "san": "Nc3",
@@ -185,7 +220,7 @@
     },
     {
       "id": "lion-jaw-e5-deep",
-      "name": "Lion's Jaw — deep ...e5 battle",
+      "name": "Lion's Jaw — 4.dxe5 and the queen trade",
       "tag": "Sideline",
       "plies": [
         {
@@ -226,10 +261,32 @@
           "note": "dxe5 — White accepts the challenge."
         },
         {
-          "san": "Nbd7",
-          "from": "b8",
-          "to": "d7",
-          "note": "...Nd7 — the Lion knight recaptures and eyes e5."
+          "san": "dxe5",
+          "from": "d6",
+          "to": "e5",
+          "note": "Recapture with the pawn. 4...Nbd7? leaves d6 hanging, and White is simply a pawn up."
+        },
+        {
+          "san": "Qxd8+",
+          "from": "d1",
+          "to": "d8"
+        },
+        {
+          "san": "Kxd8",
+          "from": "e8",
+          "to": "d8",
+          "note": "The queens are off, so the king is safe in the center."
+        },
+        {
+          "san": "Bc4",
+          "from": "f1",
+          "to": "c4"
+        },
+        {
+          "san": "Ke8",
+          "from": "d8",
+          "to": "e8",
+          "note": "Protect f7 and leave the d-file."
         },
         {
           "san": "Be3",
@@ -237,22 +294,21 @@
           "to": "e3"
         },
         {
-          "san": "Nxe5",
-          "from": "d7",
-          "to": "e5",
-          "note": "...Nxe5 — Black grabs the centre knight square."
+          "san": "Nbd7",
+          "from": "b8",
+          "to": "d7",
+          "note": "The Lion knight supports e5."
         },
         {
-          "san": "f4",
-          "from": "f3",
-          "to": "f4",
-          "note": "f4! White attacks the e5 knight — the deep Lion battle."
+          "san": "Nc3",
+          "from": "b1",
+          "to": "c3"
         },
         {
-          "san": "Ng6",
-          "from": "e5",
-          "to": "g6",
-          "note": "...Ng6 — the knight reroutes; Black keeps piece activity."
+          "san": "c6",
+          "from": "c7",
+          "to": "c6",
+          "note": "Take d5 and b5 away from the knight. The endgame is close to level; ...Bc5 or ...Bb4 comes next."
         }
       ]
     },
@@ -433,39 +489,38 @@
           "to": "d5"
         },
         {
-          "san": "cxd5",
-          "from": "c6",
-          "to": "d5",
-          "note": "cxd5 — Black recaptures toward the centre."
-        },
-        {
-          "san": "Bb3",
-          "from": "c4",
-          "to": "b3"
-        },
-        {
           "san": "Bc5",
           "from": "f8",
           "to": "c5",
-          "note": "...Bc5 — Black develops the bishop actively."
+          "note": "The gambit move: develop with an attack on the queen and leave the d5 pawn."
         },
         {
-          "san": "Nb5",
-          "from": "c3",
-          "to": "b5",
-          "note": "Nb5! — the knight jumps into the hole; White eyes c7/d6."
+          "san": "Qd2",
+          "from": "d4",
+          "to": "d2"
         },
         {
           "san": "O-O",
           "from": "e8",
           "to": "g8",
-          "note": "...O-O — Black castles; a double-edged 20-ply battle."
+          "note": "Castle before White can; the king on e1 is still in the center."
+        },
+        {
+          "san": "dxc6",
+          "from": "d5",
+          "to": "c6"
+        },
+        {
+          "san": "bxc6",
+          "from": "b7",
+          "to": "c6",
+          "note": "White is a pawn up, but the e-file is open for ...Re8+ and White cannot castle kingside. Black is better."
         }
       ]
     },
     {
       "id": "lion-claw-deep",
-      "name": "Lion Claw — deep positional line",
+      "name": "Lion Claw — White pushes 8.e5",
       "tag": "Sideline",
       "plies": [
         {
@@ -541,38 +596,60 @@
           "note": "...d5! — the Lion Claw break."
         },
         {
-          "san": "exd5",
+          "san": "e5",
           "from": "e4",
-          "to": "d5"
+          "to": "e5",
+          "note": "White pushes past instead of taking on d5."
         },
         {
-          "san": "cxd5",
-          "from": "c6",
-          "to": "d5"
-        },
-        {
-          "san": "Bb3",
-          "from": "c4",
-          "to": "b3",
-          "note": "Bb3 — White retreats the bishop along the diagonal."
-        },
-        {
-          "san": "Be7",
+          "san": "Bc5",
           "from": "f8",
-          "to": "e7",
-          "note": "...Be7 — Black completes development."
+          "to": "c5",
+          "note": "Attack the queen first; the f6 knight can wait."
         },
         {
-          "san": "O-O",
-          "from": "e1",
-          "to": "g1",
-          "note": "O-O — White castles; rich strategic play."
+          "san": "Qd2",
+          "from": "d4",
+          "to": "d2"
+        },
+        {
+          "san": "dxc4",
+          "from": "d5",
+          "to": "c4",
+          "note": "Take the bishop. Both sides are now capturing pieces."
+        },
+        {
+          "san": "exf6",
+          "from": "e5",
+          "to": "f6"
         },
         {
           "san": "O-O",
           "from": "e8",
           "to": "g8",
-          "note": "...O-O — Black castles; both sides reach a playable battle."
+          "note": "Do not hurry to recapture: the king leaves the e-file and the rook gets ready."
+        },
+        {
+          "san": "fxg7",
+          "from": "f6",
+          "to": "g7"
+        },
+        {
+          "san": "Re8+",
+          "from": "f8",
+          "to": "e8",
+          "note": "The check costs White the right to castle."
+        },
+        {
+          "san": "Kf1",
+          "from": "e1",
+          "to": "f1"
+        },
+        {
+          "san": "b5",
+          "from": "b7",
+          "to": "b5",
+          "note": "Protect c4 and prepare ...Bb7. Black is clearly better: White's king and h1 rook are stuck."
         }
       ]
     },
@@ -651,10 +728,22 @@
           "note": "Bc4 — White develops the bishop actively."
         },
         {
-          "san": "Nb6",
+          "san": "Ne5",
           "from": "d7",
-          "to": "b6",
-          "note": "...Nb6! — the knight reroutes, eyeing c4 and d5; a sharp battle."
+          "to": "e5",
+          "note": "...Ne5! — attack the c4 bishop and the g4 pawn at the same time."
+        },
+        {
+          "san": "Be2",
+          "from": "c4",
+          "to": "e2",
+          "note": "Be2 — White saves the bishop and protects g4."
+        },
+        {
+          "san": "Nfxg4",
+          "from": "f6",
+          "to": "g4",
+          "note": "...Nfxg4 — take it anyway: the knights and the c8 bishop outnumber the defenders. Black is a pawn up."
         }
       ]
     },

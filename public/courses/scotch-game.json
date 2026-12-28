@@ -292,9 +292,9 @@
         {"san": "d6", "from": "d7", "to": "d6", "note": "6...d6 — solid defense; Black closes the center."},
         {"san": "O-O", "from": "e1", "to": "g1", "note": "7.O-O — castle; the gambit pawn is gone but development leads."},
         {"san": "Nf6", "from": "g8", "to": "f6", "note": "7...Nf6 — develop and attack d4."},
-        {"san": "Bg5", "from": "c1", "to": "g5", "note": "8.Bg5 — pin the knight; standard development."},
+        {"san": "Nd5", "from": "c3", "to": "d5", "note": "8.Nd5 — the engine's best: attack the b4 bishop and the f6 knight at once."},
         {"san": "O-O", "from": "e8", "to": "g8", "note": "8...O-O — castle."},
-        {"san": "Ncd5", "from": "c3", "to": "d5", "note": "9.Ncd5 — the engine's best (+0.67): centralize the knight and attack the b4 bishop (disambiguated — the c3 knight, not the f3 one). Final hint: Black answers ...Be6 hitting the knight; after Bxe6/fxe6 the h7 pawn recapture opens the h-file — press with Rad1/Qd2... the plan fails if the d5 knight is traded without compensation."}
+        {"san": "Bg5", "from": "c1", "to": "g5", "note": "9.Bg5 — pin the f6 knight, which the d5 knight already attacks. Final hint: White is better (+0.6) although a pawn down — Black's kingside is about to be damaged by Nxf6+ or Bxf6. The plan is Qb3 against b7 and the b4 bishop; the plan fails if Black trades the d5 knight with ...Be6 and White does not react in time."}
       ]
     },
     {

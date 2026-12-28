@@ -244,21 +244,43 @@
           "to": "g4"
         },
         {
-          "san": "b5",
-          "from": "b7",
-          "to": "b5",
-          "note": "White delays castling, so strike on the queenside immediately; ...b4 is the threat."
+          "san": "d5",
+          "from": "d6",
+          "to": "d5",
+          "note": "White has spent moves on the flank, so strike in the center: the standard answer to an early g4."
         },
         {
-          "san": "O-O-O",
-          "from": "e1",
-          "to": "c1"
+          "san": "exd5",
+          "from": "e4",
+          "to": "d5"
         },
         {
-          "san": "Nbd7",
-          "from": "b8",
-          "to": "d7",
-          "note": "Now bring the knight to d7, heading for b6 or supporting ...b4."
+          "san": "Nxd5",
+          "from": "f6",
+          "to": "d5",
+          "note": "Every black piece now joins the fight."
+        },
+        {
+          "san": "Nxd5",
+          "from": "c3",
+          "to": "d5"
+        },
+        {
+          "san": "Bh4+",
+          "from": "e7",
+          "to": "h4",
+          "note": "An in-between check before taking back."
+        },
+        {
+          "san": "Bf2",
+          "from": "e3",
+          "to": "f2"
+        },
+        {
+          "san": "Bxd5",
+          "from": "e6",
+          "to": "d5",
+          "note": "Black has the pawn back, an open center and an active game."
         }
       ]
     },

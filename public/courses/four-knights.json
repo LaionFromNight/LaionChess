@@ -75,9 +75,9 @@
         {"san": "dxc6", "from": "d7", "to": "c6", "note": "5...dxc6 — recapture toward the center; the doubled c-pawns are the target."},
         {"san": "O-O", "from": "e1", "to": "g1", "note": "6.O-O — castle; White's alternatives after 4...Bc5 are Bxc6 (39%) and d3 (20%)."},
         {"san": "O-O", "from": "e8", "to": "g8", "note": "6...O-O — Black castles; the engine likes ...Ne5 here (+0.36)."},
-        {"san": "d4", "from": "d2", "to": "d4", "note": "7.d4 — open the center against Black's loose pawn structure."},
-        {"san": "exd4", "from": "e5", "to": "d4", "note": "7...exd4 — release the central tension."},
-        {"san": "Qxd4", "from": "d1", "to": "d4", "note": "8.Qxd4 — recapture with the queen, centralizing early. Final hint: White is much better (+5.19) — Black's doubled c-pawns and empty center give White a long plan: Bd3/Re1 pressing f7 and the e4–d4 center rolling; watch ...Bxd4 trading the bishop and ...Ne5 hitting f3; the plan fails if the queen gets kicked by ...Ne5/...Bb4+ and loses tempo."}
+        {"san": "d3", "from": "d2", "to": "d3", "note": "7.d3 — protect e4 and open the c1 bishop. Not 7.d4 exd4 8.Qxd4??, because the c5 bishop takes the queen."},
+        {"san": "Re8", "from": "f8", "to": "e8", "note": "7...Re8 — Black protects e5."},
+        {"san": "h3", "from": "h2", "to": "h3", "note": "8.h3 — stop ...Bg4 before it pins the f3 knight. Final hint: the game is level (about 0.0) — White has the better pawn structure, Black has the bishop pair. The plan is Be3 to trade a bishop, then Ne2–g3 toward f5; the plan fails if the position opens up quickly for Black's bishops."}
       ]
     },
     {
@@ -117,10 +117,10 @@
         {"san": "Bxc6", "from": "b5", "to": "c6", "note": "5.Bxc6 — trade and double Black's c-pawns."},
         {"san": "dxc6", "from": "d7", "to": "c6", "note": "5...dxc6 — recapture toward the center; the bishop pair becomes Black's counterweight."},
         {"san": "d3", "from": "d2", "to": "d3", "note": "6.d3 — solid setup; restrain ...e4 and prepare development."},
-        {"san": "Be7", "from": "f8", "to": "e7", "note": "6...Be7 — develop and prepare castling."},
+        {"san": "Bd6", "from": "f8", "to": "d6", "note": "6...Bd6 — develop and protect e5, which White was threatening to take."},
         {"san": "O-O", "from": "e1", "to": "g1", "note": "7.O-O — castle."},
         {"san": "O-O", "from": "e8", "to": "g8", "note": "7...O-O — Black castles."},
-        {"san": "Re1", "from": "f1", "to": "e1", "note": "8.Re1 — put the rook behind e4 before opening the center. Final hint: level (0.00) — the plan is d3–e4 support and Re1 pressing e4; watch ...Nd7-f6 hitting e4 and ...d5 breaks; the plan fails if Black's bishop pair (after dxc6) opens the position faster than White's center rolls."}
+        {"san": "Re1", "from": "f1", "to": "e1", "note": "8.Re1 — put the rook behind e4 before opening the center. Final hint: the game is level (0.0) — White has the healthier pawns, Black has the bishop pair. The plan is Bg5 or h3 and Nd2–c4 against e5; the plan fails if the position opens up quickly for Black's bishops."}
       ]
     },
     {
@@ -167,9 +167,11 @@
         {"san": "Bc5", "from": "f8", "to": "c5", "note": "5...Bc5 — the catalog move (Marshall Gambit: 5.Ba4 Bc5 6.Nxe5 O-O)."},
         {"san": "Nxe5", "from": "f3", "to": "e5", "note": "6.Nxe5 — take e5: the c6 knight left the defense, so the pawn is loose."},
         {"san": "O-O", "from": "e8", "to": "g8", "note": "6...O-O — castle; Lasker–Englund (Scheveningen 1913) shows ...Qe7 here, eyeing the e5 knight."},
-        {"san": "O-O", "from": "e1", "to": "g1", "note": "7.O-O — castle; White is a clean pawn up."},
-        {"san": "d6", "from": "d7", "to": "d6", "note": "7...d6 — kick the knight; White saves it with tempo."},
-        {"san": "Nd3", "from": "e5", "to": "d3", "note": "8.Nd3 — the knight retreats attacking the c5 bishop. Final hint: White is much better (+3.87) — the extra e5 pawn plus the kicked bishop give a long plan: Re1/Ne1 pressing the center; watch ...Bg4 hitting f3 and ...Nf6-g4; the plan fails if Black trades into ...Bg4/...Ng4 and the extra pawn drops."}
+        {"san": "Nd3", "from": "e5", "to": "d3", "note": "7.Nd3 — step back at once and attack the c5 bishop. After 7.O-O d6 the knight has to move anyway, and Black gains time for ...Bg4."},
+        {"san": "Bb6", "from": "c5", "to": "b6", "note": "7...Bb6 — keep the bishop on the a7–g1 diagonal, where it eyes f2."},
+        {"san": "e5", "from": "e4", "to": "e5", "note": "8.e5 — drive the f6 knight back before Black gets ...d5 in."},
+        {"san": "Ne8", "from": "f6", "to": "e8", "note": "8...Ne8 — the knight waits for ...d6."},
+        {"san": "O-O", "from": "e1", "to": "g1", "note": "9.O-O — castle. Final hint: the game is level (about −0.1) — White is a pawn up, but Black is active and will play ...d6 or ...c6. The plan is Ne2 to challenge the strong d4 knight; the plan fails if White clings to the extra pawn and stays undeveloped."}
       ]
     },
     {

@@ -910,15 +910,15 @@
         {"san": "a6"},
         {"san": "O-O"},
         {"san": "b5"},
-        {"san": "a4", "note": "Attack the b5 pawn before Black secures the queenside."},
-        {"san": "Bb7"},
-        {"san": "axb5"},
-        {"san": "axb5"},
-        {"san": "Rxa8", "note": "Trade rooks while the a-file is open and Black’s bishop can be drawn away."},
-        {"san": "Bxa8"},
-        {"san": "Nc3", "note": "Develop with pressure on b5."},
-        {"san": "b4"},
-        {"san": "Na4", "note": "Move the knight to a4 and keep an eye on c5."}
+        {"san": "Ne5", "from": "f3", "to": "e5", "note": "Open the g2 bishop's diagonal at once: a8 is in danger."},
+        {"san": "Nd5", "from": "f6", "to": "d5", "note": "Block the diagonal."},
+        {"san": "a4", "from": "a2", "to": "a4", "note": "Now attack the b5 pawn."},
+        {"san": "Bb7", "from": "c8", "to": "b7"},
+        {"san": "axb5", "from": "a4", "to": "b5"},
+        {"san": "axb5", "from": "a6", "to": "b5"},
+        {"san": "Rxa8", "from": "a1", "to": "a8", "note": "Trade rooks and draw the bishop into the corner."},
+        {"san": "Bxa8", "from": "b7", "to": "a8"},
+        {"san": "e4", "from": "e2", "to": "e4", "note": "Push the knight away and take the whole center. White has strong play for the pawn."}
       ]
     },
     {

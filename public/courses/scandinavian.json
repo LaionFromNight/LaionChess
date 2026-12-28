@@ -529,10 +529,10 @@
           "to": "g1"
         },
         {
-          "san": "e6",
+          "san": "e5",
           "from": "e7",
-          "to": "e6",
-          "note": "Solid center; the f8 bishop can now develop to d6 or b4."
+          "to": "e5",
+          "note": "Strike at d4 while the rook on d8 and the knight on c6 both press on it."
         },
         {
           "san": "h3",
@@ -540,10 +540,21 @@
           "to": "h3"
         },
         {
-          "san": "Bh5",
+          "san": "Bxf3",
           "from": "g4",
-          "to": "h5",
-          "note": "Keep the pin on f3 — trading on f3 only when it helps you."
+          "to": "f3",
+          "note": "Remove a defender of d4 first."
+        },
+        {
+          "san": "Bxf3",
+          "from": "e2",
+          "to": "f3"
+        },
+        {
+          "san": "exd4",
+          "from": "e5",
+          "to": "d4",
+          "note": "The pawn forks the knight on c3 and the bishop on e3. Black is winning."
         }
       ]
     },
@@ -832,10 +843,32 @@
           "to": "d3"
         },
         {
+          "san": "Nc6",
+          "from": "b8",
+          "to": "c6",
+          "note": "Develop and protect the queen. The natural 5...h6? loses it: 6.Nxf7! Kxf7 7.Bg6+ and White takes on d8."
+        },
+        {
+          "san": "O-O",
+          "from": "e1",
+          "to": "g1"
+        },
+        {
           "san": "h6",
           "from": "h7",
           "to": "h6",
-          "note": "Kick the knight — Black is a pawn up in a sound position."
+          "note": "Now the kick is safe, because the c6 knight guards d8."
+        },
+        {
+          "san": "Nf3",
+          "from": "g5",
+          "to": "f3"
+        },
+        {
+          "san": "e5",
+          "from": "e7",
+          "to": "e5",
+          "note": "Take the center. Black is a healthy pawn up."
         }
       ]
     },
@@ -860,8 +893,14 @@
         {"san": "e6"},
         {"san": "Re1"},
         {"san": "Be7"},
-        {"san": "Bf4"},
-        {"san": "Qd8", "note": "Retreat when the bishop attacks the queen from f4."}
+        {"san": "Nh4", "from": "f3", "to": "h4", "note": "White goes after the f5 bishop. 9.Bf4? would lose a piece to ...Qxf4."},
+        {"san": "Bg6", "from": "f5", "to": "g6", "note": "Let White take on g6: the h-pawn recaptures and opens the h-file."},
+        {"san": "g3", "from": "g2", "to": "g3"},
+        {"san": "O-O", "from": "e8", "to": "g8"},
+        {"san": "Nxg6", "from": "h4", "to": "g6"},
+        {"san": "hxg6", "from": "h7", "to": "g6", "note": "Recapture toward the center; Black's king is safe behind the pawns."},
+        {"san": "Bf4", "from": "c1", "to": "f4"},
+        {"san": "Qd7", "from": "d6", "to": "d7", "note": "Step out of the attack and keep the d-file; ...Rd8 and ...c5 follow. White has a small edge, normal for this opening."}
       ]
     },
     {
