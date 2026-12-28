@@ -1,11 +1,12 @@
-// Wires the parts: manifest → per-course structure → engine replay of every
-// line. Produces the whole ValidationReport; printing and the exit code are
+// Wires the parts: manifest → per-course structure → engine replay and notes of
+// every line. Produces the whole ValidationReport; printing and the exit code are
 // the entry script's job.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkManifest } from './manifest';
 import { checkCourse } from './course';
+import { checkNotes } from './notes';
 import { replayLine } from './replay';
 import type { CourseResult, Problem, ValidationReport } from './types';
 
@@ -42,6 +43,7 @@ export function validateCourses(coursesDir: string): ValidationReport {
         const replay = replayLine(file, line.id, line.plies);
         problems.push(...replay.problems);
         warnings.push(...replay.warnings);
+        problems.push(...checkNotes(file, line.id, line.plies));
         plies += replay.pliesReplayed;
       }
     }

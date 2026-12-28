@@ -70,6 +70,7 @@ export function checkCourse(file: string, raw: unknown): CourseCheck {
         san: ply.san,
         from: typeof ply.from === 'string' ? ply.from : undefined,
         to: typeof ply.to === 'string' ? ply.to : undefined,
+        note: typeof ply.note === 'string' ? ply.note : undefined,
       });
     });
 

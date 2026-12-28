@@ -21,6 +21,7 @@ export interface NormalizedPly {
   san: string;
   from?: string; // advisory hint from the data file
   to?: string;
+  note?: string;
 }
 
 /** One line after normalizing both course schemas to a common shape. */
