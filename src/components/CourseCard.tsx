@@ -12,9 +12,11 @@ export default function CourseCard({ card, onOpen }: { card: DisplayCard; onOpen
       <div className="body">
         <div className="ttl">
           <h3>{card.name}</h3>
-          <span className={`side-pill ${card.playAs === 'w' ? 'white' : 'black'}`}>{card.playAs === 'w' ? 'White' : 'Black'}</span>
-          {card.status === 'draft' && <span className="side-pill draft-pill">Draft</span>}
-          {card.fromLevy && <span className="side-pill laion-variant-pill">LaionVariant</span>}
+          <span className="pills">
+            <span className={`side-pill ${card.playAs === 'w' ? 'white' : 'black'}`}>{card.playAs === 'w' ? 'White' : 'Black'}</span>
+            {card.status === 'draft' && <span className="side-pill draft-pill">Draft</span>}
+            {card.fromLevy && <span className="side-pill laion-variant-pill">LaionVariant</span>}
+          </span>
         </div>
         <p className="desc">{card.desc}</p>
         {card.fromLevy && <p className="muted card-note">Material from Levy (chessly)</p>}
