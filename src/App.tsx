@@ -323,7 +323,7 @@ export default function App() {
         )}
         {activeView === 'achievements' && <AchievementsView />}
         {activeView === 'analytics' && <AnalyticsView />}
-        {activeView === 'blunders' && <BlunderTrackerView />}
+        {activeView === 'blunders' && <BlunderTrackerView onReview={() => setActiveView('pgn-review')} />}
         {activeView === 'leaderboard' && <LeaderboardView />}
         {activeView === 'tournament' && (
           <TournamentView

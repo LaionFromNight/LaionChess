@@ -10,15 +10,14 @@ import { useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
 import { applyIncrement, flaggedSide, initialClock, secondsLeft, tick, TIME_CONTROLS, type ClockState, type Side, type TimeControl } from '../chess/timeControl';
 import msgs from '../locales/engineGame/en.json';
-import { exportPgn, gameStateToPgnGame } from '../chess/pgn';
-import { savePlayedGame } from '../review/playedGamesState';
+import { archiveGame, type Outcome } from '../review/archiveGame';
 
 const otherSide = (c: PieceColor): PieceColor => (c === 'white' ? 'black' : 'white');
 const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n: 'knight' };
 const fromUci = (s: string): Position => ({ col: s.charCodeAt(0) - 97, row: 8 - Number(s[1]) });
 const same = (a: Position, b: Position) => a.row === b.row && a.col === b.col;
 
-interface Result { title: string; tone: 'win' | 'lose' | 'draw' }
+interface Result { title: string; tone: Outcome }
 
 interface Props { onExit: () => void; onNavigate: (view: string) => void }
 
@@ -46,20 +45,12 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
   const cur = states[states.length - 1];
   const playing = phase === 'playing' && !result;
 
-  const finish = (r: Result) => {
+  /** `last` is the final position; `states` does not have a move that was made just now. */
+  const finish = (r: Result, last: GameState = cur) => {
     gen.current++;
     sparringEngine.cancel();
-    // Archive the finished game as PGN for the review view (LC-75), best-effort.
-    let didArchive = false;
-    try {
-      const last = states[states.length - 1];
-      if (last && last.moveHistory.length > 0) {
-        const g = gameStateToPgnGame(last);
-        savePlayedGame({ pgn: exportPgn(g), date: new Date().toISOString(), result: g.result });
-        didArchive = true;
-      }
-    } catch { /* archive is best-effort */ }
-    setArchived(didArchive);
+    // Keep the finished game for the review view (LC-75).
+    setArchived(archiveGame({ last, player, outcome: r.tone, opponent: msgs.engine }));
     setResult(r);
     setPhase('over');
   };
@@ -67,15 +58,16 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
   const settle = (hist: GameState[]) => {
     const end = detectTerminal(hist);
     if (!end) return;
+    const last = hist[hist.length - 1];
     if (end.reason === 'mate') {
-      finish(end.loser === player ? { title: msgs.resultLoseMate, tone: 'lose' } : { title: msgs.resultWinMate, tone: 'win' });
+      finish(end.loser === player ? { title: msgs.resultLoseMate, tone: 'lose' } : { title: msgs.resultWinMate, tone: 'win' }, last);
       return;
     }
     const title = end.reason === 'stalemate' ? msgs.resultDrawStalemate
       : end.reason === 'insufficient' ? msgs.resultDrawInsufficient
       : end.reason === 'repetition' ? msgs.resultDrawRepetition
       : msgs.resultDrawFifty;
-    finish({ title, tone: 'draw' });
+    finish({ title, tone: 'draw' }, last);
   };
 
   const startGame = (control: TimeControl) => {
