@@ -1,35 +1,30 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ACHIEVEMENTS } from '../achievements/achievementsData';
 import { loadAchievementState } from '../achievements/achievementStore';
-
-interface PuzzleSummary {
-  id: string;
-  theme: string;
-  rating: number;
-}
+import { loadPuzzles } from '../puzzles/puzzlePool';
+import type { Puzzle } from '../puzzles/types';
 
 export const AnalyticsView: React.FC = () => {
   const state = useMemo(() => loadAchievementState(), []);
-  const [puzzles, setPuzzles] = useState<PuzzleSummary[]>([]);
+  const [puzzles, setPuzzles] = useState<Puzzle[]>([]);
 
   useEffect(() => {
     let active = true;
-    fetch(`${import.meta.env.BASE_URL}courses/puzzles.json`)
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data: PuzzleSummary[]) => {
-        if (active && Array.isArray(data)) setPuzzles(data);
-      })
-      .catch(() => {
-        // Ignore fetch errors in offline mode
-      });
+    loadPuzzles()
+      .then((pool) => { if (active) setPuzzles(pool); })
+      .catch(() => { /* offline: the counters stay without a total */ });
     return () => {
       active = false;
     };
   }, []);
 
-  const totalPuzzles = puzzles.length || 45;
-  const solvedCount = state.puzzlesSolved;
-  const puzzlePct = Math.min(100, Math.round((solvedCount / totalPuzzles) * 100));
+  const totalPuzzles = puzzles.length;
+  // Solved puzzles that have since left the pool must not count against its size.
+  const solvedInPool = useMemo(() => {
+    const solved = new Set(state.solvedPuzzleIds);
+    return puzzles.filter((p) => solved.has(p.id)).length;
+  }, [puzzles, state]);
+  const puzzlePct = totalPuzzles > 0 ? Math.round((solvedInPool / totalPuzzles) * 100) : null;
   const unlockedBadges = Object.keys(state.unlockedAt).length;
   const totalBadges = ACHIEVEMENTS.length;
 
@@ -49,8 +44,8 @@ export const AnalyticsView: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14, marginBottom: 24 }}>
         <div style={{ padding: 16, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.03)' }}>
           <div style={{ fontSize: 12, opacity: 0.7 }}>Puzzles Solved</div>
-          <div style={{ fontSize: 28, fontWeight: 700, marginTop: 4 }}>{solvedCount} / {totalPuzzles}</div>
-          <div style={{ fontSize: 12, color: '#4caf50', marginTop: 4 }}>{puzzlePct}% complete</div>
+          <div style={{ fontSize: 28, fontWeight: 700, marginTop: 4 }}>{puzzlePct === null ? state.puzzlesSolved : `${solvedInPool} / ${totalPuzzles}`}</div>
+          <div style={{ fontSize: 12, color: '#4caf50', marginTop: 4 }}>{puzzlePct === null ? '\u00A0' : `${puzzlePct}% complete`}</div>
         </div>
         <div style={{ padding: 16, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.03)' }}>
           <div style={{ fontSize: 12, opacity: 0.7 }}>Themes Mastered</div>
