@@ -1,32 +1,30 @@
+# LaionChess
 
+A chess trainer that runs in the browser: opening courses, puzzles, endgames,
+game review and play against Stockfish. No account and no backend are needed;
+progress stays in the browser.
 
-# React + Vite
+**Live:** https://laionfromnight.github.io/LaionChess/
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Development
 
-Currently, two official plugins are available:
+```bash
+npm ci
+npm run dev        # development server
+npm test           # every scripts/*-test.ts and scripts/validate-*.ts, in parallel
+npm test -- puzzles  # only the checks with "puzzles" in the name
+npm run typecheck
+npm run lint
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
+A push to `main` deploys to GitHub Pages. A new check needs no registration: put
+`<name>-test.ts` or `validate-<name>.ts` in `scripts/` and `npm test` runs it.
 
 ## Opening courses
 
-`public/courses/manifest.json` lists the trainable courses (18 openings, 171 lines).
-
-- **White:** Scotch, Italian, Ruy Lopez, Vienna Game, Queen's Gambit, Catalan,
-  London System, English Opening.
-- **Black:** Sicilian Najdorf, Accelerated Dragon, Caro-Kann, French, Scandinavian,
-  Petroff (vs 1.e4); King's Indian, Nimzo-Indian (+ Queen's Indian), Grünfeld,
-  Slav (vs 1.d4).
+`public/courses/manifest.json` lists the courses, 36 openings for White and Black.
+The course tree shows them under their opening family.
 
 Each course is a `laionchess.course.v1` JSON file; every line starts from move 1
 and every move of the trained side carries a coach note. Lines branch only on the
@@ -44,6 +42,15 @@ accuracy, clean lines and a persisted best streak are shown. When a line ends a
 result card appears on the board (Next / Again; `Enter` = next, `R` = again), so
 on mobile there's no need to scroll. Common Moves is hidden while a line is
 being recalled so it can't give answers away.
+
+### Puzzles
+
+`public/courses/puzzles.json` holds the pool for the daily puzzle, Storm, the themed
+trainer and rated puzzles. The user makes the first and the last move of every
+solution. Lichess stores the opponent's move first, so play that move before adding
+a Lichess puzzle. Use only puzzles with one clearly best move, because the app marks
+every other move as wrong. `validate-puzzles.ts` checks legality and sides, not
+whether the move is the best one.
 
 ### Training tools
 
@@ -95,9 +102,6 @@ Up to 16 overlays can be on at once — in practice all of them.
   (Shift = red, Alt/Ctrl = blue, Shift+Alt = yellow). Left-click clears them.
 - `←` / `→` step through moves, `↑` / `↓` jump to start / end, `F` flips the board.
   Shortcuts are ignored while typing in a field.
-
-## Github Page
-[Under](https://laionfromnight.github.io/LaionChess/)
 
 ## Common Moves (opening book) data
 
