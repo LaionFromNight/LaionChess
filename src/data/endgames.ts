@@ -23,7 +23,7 @@ export const ENDGAMES: EndgameDef[] = [
   { id: 'rr-k', group: 'Basic mates', name: 'Two-rook ladder', fen: '8/8/8/4k3/8/8/8/R3K2R w - - 0 1', you: 'white', goal: 'win',
     lesson: 'The "lawnmower": the rooks take turns checking and cutting off one rank at a time. Keep them away from the king.' },
   { id: 'kp-key', group: 'King & pawn', name: 'Key squares', fen: '4k3/8/4K3/4P3/8/8/8/8 w - - 0 1', you: 'white', goal: 'promote',
-    lesson: 'King on the sixth rank in front of the pawn always wins. The squares two ranks ahead of the pawn are the key squares — reach them and the pawn queens.' },
+    lesson: 'King on the sixth rank in front of the pawn always wins, except with a rook pawn. The squares two ranks ahead of the pawn are the key squares — reach them and the pawn queens.' },
   { id: 'kp-race', group: 'King & pawn', name: 'Reach the key squares', fen: '8/8/4k3/8/3K4/4P3/8/8 w - - 0 1', you: 'white', goal: 'promote',
     lesson: 'King first, pawn later: march your king to a key square (d5, e5, f5) before pushing the pawn.' },
   { id: 'kp-opposition-win', group: 'King & pawn', name: 'Take the opposition', fen: '8/8/8/4k3/8/4K3/4P3/8 b - - 0 1', you: 'white', goal: 'promote',

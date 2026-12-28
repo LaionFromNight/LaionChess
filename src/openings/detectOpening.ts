@@ -1,7 +1,7 @@
 // Opening recognition for the game review (LC-79): pure SAN-prefix matching
 // over the opening data. The longest matching line wins, so a game starting
-// 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 reports the Najdorf, not the generic
-// Sicilian.
+// 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 reports the Najdorf, not the
+// generic Sicilian.
 
 import { OPENINGS, type OpeningLine } from '../data/openings';
 
