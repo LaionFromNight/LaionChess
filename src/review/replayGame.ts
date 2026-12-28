@@ -1,15 +1,15 @@
 // Game replay (LC-75): turn a parsed PGN game into the position sequence and
-// the per-ply data the review needs. Pure — the eval function is injected (the
-// view supplies the engine), so replay + classification are testable without a
-// browser, an engine, or storage. Main line only; variation branches are not
-// replayed (the review walks the game as played).
+// the per-ply data the review needs. Pure — evals are passed in, so replay +
+// classification are testable without a browser, an engine, or storage. Main
+// line only; variation branches are not replayed (the review walks the game as
+// played).
 
 import type { GameState, Position } from '../chess/types';
 import { createInitialState, executeMove } from '../chess/logic';
 import { parseFen, toFen } from '../chess/fen';
 import { resolveSan } from '../chess/san';
 import type { PgnGame } from '../chess/pgn';
-import { classifyGame, summarize, type RawReviewedPly, type ReviewedPly, type ReviewSummary } from './reviewAnalysis';
+import { classifyGame, summarize, type ReviewedPly, type ReviewSummary } from './reviewAnalysis';
 
 export interface ReplayPly {
   ply: number;
@@ -57,24 +57,22 @@ export function replayGame(game: PgnGame): ReplayResult {
   return { states, plies, result: game.result, startFen: game.tags.FEN ?? null, error: null };
 }
 
-/**
- * Eval source: one White-relative-centipawn eval per fen (null = unavailable).
- * Takes the whole batch so an engine worker can run the searches sequentially.
- */
-export type EvalBatchFn = (fens: string[]) => Promise<Array<number | null>>;
+/** A replayed game with whatever evals are known so far. */
+export interface GameReview {
+  /** Positions of the game: the start, then one per move. */
+  states: GameState[];
+  reviewed: ReviewedPly[];
+  summary: ReviewSummary;
+}
 
-/** Full review pipeline: replay → injected evals → classification → summary. */
-export async function analyseGame(
-  game: PgnGame, evalBatch: EvalBatchFn,
-): Promise<{ reviewed: ReviewedPly[]; summary: ReviewSummary; states: GameState[]; result: string } | null> {
-  const r = replayGame(game);
-  if (r.error) return null;
-  const evals = await evalBatch(r.states.map((s) => toFen(s)));
-  const raw: RawReviewedPly[] = r.plies.map((p, i) => ({
-    ply: p.ply, san: p.san, color: p.color,
-    from: p.from, to: p.to,
-    evalBefore: evals[i] ?? null, evalAfter: evals[i + 1] ?? null,
-  }));
-  const reviewed = classifyGame(raw);
-  return { reviewed, summary: summarize(reviewed), states: r.states, result: r.result };
+/**
+ * Classify and summarize a replayed game. `evals` holds one White-relative
+ * centipawn eval per position; a position that is not analysed yet (null or
+ * missing) leaves its moves unmarked, so this can run after every new eval.
+ */
+export function reviewReplay(replay: ReplayResult, evals: ReadonlyArray<number | null>): GameReview {
+  const reviewed = classifyGame(replay.plies.map((p, i) => ({
+    ...p, evalBefore: evals[i] ?? null, evalAfter: evals[i + 1] ?? null,
+  })));
+  return { states: replay.states, reviewed, summary: summarize(reviewed) };
 }

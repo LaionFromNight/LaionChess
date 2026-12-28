@@ -1,16 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { GameState, Move, PieceType } from '../chess/types';
-import { parsePgn } from '../chess/pgn';
 import { findKing } from '../chess/logic';
-import { analyseGame } from '../review/replayGame';
-import { evaluateBatch, type EvalProgress } from '../review/engineEvals';
-import { evaluateFen } from '../review/engineClient';
+import { useGameReview } from '../review/useGameReview';
 import { detectOpening } from '../openings/detectOpening';
 import { toFen } from '../chess/fen';
 import { moveToSan } from '../chess/san';
 import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
 import { loadPlayedGames } from '../review/playedGamesState';
-import type { ReviewedPly, ReviewSummary } from '../review/reviewAnalysis';
+import type { ReviewedPly } from '../review/reviewAnalysis';
 import Board from '../components/Board';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
@@ -27,29 +24,53 @@ const PROMO: Record<string, PieceType> = { q: 'queen', r: 'rook', b: 'bishop', n
 
 const fmtEval = (cp: number | null) => (cp === null ? '—' : `${cp > 0 ? '+' : ''}${(cp / 100).toFixed(1)}`);
 
+const NO_STATES: GameState[] = [];
+
+/** Sequential — the sparring engine has a single worker and concurrent bestMove calls cancel each other. */
+async function fetchSuggestions(
+  reviewed: ReviewedPly[], states: GameState[], isCancelled: () => boolean,
+  onUpdate: (suggestions: Record<number, string>) => void,
+) {
+  const found: Record<number, string> = {};
+  for (const p of reviewed.filter(r => r.severity === 'blunder')) {
+    const st = states[p.ply]; // position before the blunder
+    if (!st) continue;
+    const uci = await sparringEngine.bestMove(toFen(st), SPARRING_LEVELS[3]);
+    if (isCancelled()) return; // another game was loaded, or the view closed
+    if (!uci) continue;
+    const from = { col: uci.charCodeAt(0) - 97, row: 8 - Number(uci[1]) };
+    const piece = st.board[from.row][from.col];
+    if (!piece) continue;
+    const move: Move = {
+      from,
+      to: { col: uci.charCodeAt(2) - 97, row: 8 - Number(uci[3]) },
+      promotion: uci[4] ? PROMO[uci[4]] : undefined,
+      piece,
+    };
+    const san = moveToSan(st, move);
+    if (san) found[p.ply] = san;
+    onUpdate({ ...found }); // incremental — each suggestion shows as it lands
+  }
+}
+
 export default function PgnReviewView({ onNavigate }: Props) {
   const { settings, setSetting } = useSettings();
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
   const [pgnText, setPgnText] = useState('');
-  const [reviewed, setReviewed] = useState<ReviewedPly[] | null>(null);
-  const [summary, setSummary] = useState<ReviewSummary | null>(null);
-  const [states, setStates] = useState<GameState[]>([]);
+  const { review, error, progress, done, load: loadReview } = useGameReview();
+  const reviewed = review?.reviewed ?? null;
+  const summary = review?.summary ?? null;
+  const states = review?.states ?? NO_STATES;
+  /** Viewed position; null = the last one. */
   const [viewIdx, setViewIdx] = useState<number | null>(null);
-  const [error, setError] = useState<'noGame' | 'invalidMove' | null>(null);
-  const [analysing, setAnalysing] = useState(false);
-  const [progress, setProgress] = useState<EvalProgress | null>(null);
   const [suggestions, setSuggestions] = useState<Record<number, string>>({});
   const [saved] = useState(() => loadPlayedGames());
-  const runIdRef = useRef(0);
   const [flipped, setFlipped] = useState(false);
-
-  // Unmounting invalidates a running analysis so it cannot set state afterwards.
-  useEffect(() => () => { runIdRef.current += 1; }, []);
 
   const cur = states.length > 0 ? states[Math.min(viewIdx ?? states.length - 1, states.length - 1)] : null;
   const opening = reviewed ? detectOpening(reviewed.map((p) => p.san)) : null;
   // Last-move highlight (LC-85): the move that led to the viewed position.
-  const prevPly = viewIdx !== null && viewIdx > 0 && reviewed ? reviewed[viewIdx - 1] : null;
+  const prevPly = reviewed?.[(viewIdx ?? states.length - 1) - 1] ?? null;
   const lastMove = prevPly?.from && prevPly?.to ? { from: prevPly.from, to: prevPly.to } : null;
 
   // Keyboard navigation (LC-94): ←/→ step through positions, Home/End jump to
@@ -68,57 +89,19 @@ export default function PgnReviewView({ onNavigate }: Props) {
   }, !!reviewed);
 
   // Engine suggestions for blunders (LC-84): the best move for the position
-  // before each blunder, as SAN. Sequential — the sparring engine has a single
-  // worker and concurrent bestMove calls cancel each other.
-  const fetchSuggestions = async (reviewedPly: ReviewedPly[], gameStates: GameState[], runId: number) => {
-    const blunders = reviewedPly.filter((p) => p.severity === 'blunder');
-    if (blunders.length === 0) return;
-    const acc: Record<number, string> = {};
-    for (const p of blunders) {
-      const st = gameStates[p.ply]; // position before the blunder
-      if (!st) continue;
-      const uci = await sparringEngine.bestMove(toFen(st), SPARRING_LEVELS[3]);
-      if (runIdRef.current !== runId) return; // superseded or unmounted
-      if (!uci) continue;
-      const from = { col: uci.charCodeAt(0) - 97, row: 8 - Number(uci[1]) };
-      const piece = st.board[from.row][from.col];
-      if (!piece) continue;
-      const move: Move = {
-        from,
-        to: { col: uci.charCodeAt(2) - 97, row: 8 - Number(uci[3]) },
-        promotion: uci[4] ? PROMO[uci[4]] : undefined,
-        piece,
-      };
-      const san = moveToSan(st, move);
-      if (san) acc[p.ply] = san;
-      setSuggestions({ ...acc }); // incremental — each suggestion shows as it lands
-    }
-  };
+  // before each blunder, as SAN. They run once the whole game is analysed.
+  useEffect(() => {
+    if (!done || !review) return;
+    let cancelled = false;
+    void fetchSuggestions(review.reviewed, review.states, () => cancelled, setSuggestions);
+    return () => { cancelled = true; };
+    // `review` no longer changes once `done` is true.
+  }, [done, review]);
 
-  const load = async (text: string) => {
-    const game = parsePgn(text).games[0];
-    if (!game || game.moves.length === 0) {
-      runIdRef.current += 1; // a running analysis is superseded
-      setAnalysing(false);
-      setSuggestions({});
-      setReviewed(null); setSummary(null); setStates([]); setError('noGame'); return;
-    }
-    const runId = ++runIdRef.current; // any earlier analysis is now cancelled
-    setError(null);
-    setAnalysing(true);
-    setProgress(null);
+  const load = (text: string) => {
     setSuggestions({});
-    const a = await analyseGame(game, (fens) =>
-      evaluateBatch(fens, evaluateFen, {
-        onProgress: (p) => { if (runIdRef.current === runId) setProgress(p); },
-        isCancelled: () => runIdRef.current !== runId,
-      }).then((r) => r.evals));
-    if (runIdRef.current !== runId) return; // superseded or unmounted
-    setAnalysing(false);
-    setProgress(null);
-    if (!a) { setReviewed(null); setSummary(null); setStates([]); setError('invalidMove'); return; }
-    setReviewed(a.reviewed); setSummary(a.summary); setStates(a.states); setViewIdx(a.states.length - 1);
-    void fetchSuggestions(a.reviewed, a.states, runId);
+    setViewIdx(null);
+    loadReview(text);
   };
 
   return (
@@ -134,20 +117,20 @@ export default function PgnReviewView({ onNavigate }: Props) {
           placeholder={msgs.paste}
           style={{ flex: 1, minWidth: 260, padding: 8, borderRadius: 8, border: '1px solid var(--line-2)', background: 'var(--bg-2)', color: 'inherit', font: 'inherit' }}
         />
-        <button type="button" className="btn btn-primary" disabled={analysing} onClick={() => void load(pgnText)}>{msgs.load}</button>
+        <button type="button" className="btn btn-primary" onClick={() => load(pgnText)}>{msgs.load}</button>
       </div>
 
-      {analysing && (
+      {progress && (
         <div style={{ margin: '0 0 12px' }}>
           <p style={{ margin: '0 0 6px', opacity: 0.8 }}>
             {msgs.analysing}
-            {progress && ` ${msgs.progress.replace('{done}', String(progress.done)).replace('{total}', String(progress.total))}`}
+            {` ${msgs.progress.replace('{done}', String(progress.done)).replace('{total}', String(progress.total))}`}
           </p>
           <div style={{ height: 6, borderRadius: 3, background: 'var(--surface-3)', overflow: 'hidden' }}>
             <div
               style={{
                 height: '100%',
-                width: progress && progress.total > 0 ? `${Math.round((progress.done / progress.total) * 100)}%` : '0%',
+                width: `${Math.round((progress.done / progress.total) * 100)}%`,
                 background: 'var(--accent)',
                 transition: 'width 0.2s',
               }}
@@ -160,7 +143,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
           <span style={{ opacity: 0.7 }}>{msgs.saved}:</span>
           {saved.map((g, i) => (
-            <button key={i} type="button" className="btn btn-sm" onClick={() => void load(g.pgn)}>
+            <button key={i} type="button" className="btn btn-sm" onClick={() => load(g.pgn)}>
               {g.date.slice(0, 10)} · {g.result}
             </button>
           ))}
@@ -169,7 +152,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
         <p style={{ opacity: 0.6, fontSize: 13, marginBottom: 12 }}>{msgs.noSaved}</p>
       )}
 
-      {error && <p style={{ color: SEV_COLOR.blunder }}>{error === 'noGame' ? msgs.errorNoGame : msgs.errorMove}</p>}
+      {error && <p style={{ color: SEV_COLOR.blunder }}>{error === 'no-game' ? msgs.errorNoGame : msgs.errorMove}</p>}
 
       {cur && reviewed && summary && (
         <div className="board-page">
@@ -207,7 +190,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
           <div className="panel">
             <h3 style={{ margin: '0 0 8px' }}>{msgs.summary}</h3>
             <p style={{ marginTop: 0 }}>
-              {msgs.clean}: <strong>{summary.cleanPct}%</strong>
+              {msgs.clean}: <strong>{summary.analysedPlies > 0 ? `${summary.cleanPct}%` : '—'}</strong>
               {summary.accuracyPct !== null && <>{' · '}{msgs.accuracy}: <strong>{summary.accuracyPct}%</strong></>}
               {summary.accuracyWhitePct !== null && <>{' · '}{msgs.accuracyWhite} <strong>{summary.accuracyWhitePct}%</strong></>}
               {summary.accuracyBlackPct !== null && <>{' · '}{msgs.accuracyBlack} <strong>{summary.accuracyBlackPct}%</strong></>}
@@ -249,7 +232,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
                   style={{
                     textAlign: 'left',
                     borderColor: p.severity ? SEV_COLOR[p.severity] : undefined,
-                    background: viewIdx === i + 1 ? 'var(--accent-soft)' : undefined,
+                    background: (viewIdx ?? states.length - 1) === i + 1 ? 'var(--accent-soft)' : undefined,
                   }}
                 >
                   {Math.floor(i / 2) + 1}{p.color === 'w' ? '.' : '…'} {p.san}
