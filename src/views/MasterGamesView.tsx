@@ -1,16 +1,11 @@
 // LC-100 master-game library — players → games → interactive review.
-// The review replays a real game (parsePgn + analyseGame/evaluateBatch: the
-// same machinery as PgnReview) with chess.com-style severity marks and
+// The review replays a real game (useGameReview: the same machinery as
+// PgnReview) with chess.com-style severity marks and
 // accuracy, plus LaionChess-original coach notes at curated key moments
 // (public/games/master-games.json). Pure data-driven view; strings in locale.
 import { useEffect, useState } from 'react';
-import type { GameState } from '../chess/types';
-import { parsePgn } from '../chess/pgn';
 import { findKing } from '../chess/logic';
-import { analyseGame } from '../review/replayGame';
-import { evaluateBatch } from '../review/engineEvals';
-import { evaluateFen } from '../review/engineClient';
-import type { ReviewSummary, ReviewedPly } from '../review/reviewAnalysis';
+import { useGameReview } from '../review/useGameReview';
 import Board from '../components/Board';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
 import { useSettings } from '../settings/useSettings';
@@ -22,13 +17,6 @@ interface MasterGame {
   result: string; source: string; intro: string; pgn: string; notes: MasterNote[];
 }
 interface MasterPlayer { id: string; name: string; country: string; blurb: string; games: MasterGame[] }
-
-interface ReviewData {
-  reviewed: ReviewedPly[];
-  summary: ReviewSummary;
-  states: GameState[];
-  result: string;
-}
 
 type Stage =
   | { kind: 'library' }
@@ -45,10 +33,9 @@ export default function MasterGamesView() {
   const [players, setPlayers] = useState<MasterPlayer[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [stage, setStage] = useState<Stage>({ kind: 'library' });
-  const [review, setReview] = useState<ReviewData | null>(null);
-  const [analysing, setAnalysing] = useState(false);
-  const [reviewFailed, setReviewFailed] = useState(false);
-  const [viewIdx, setViewIdx] = useState(0);
+  const { review, error, progress, load, reset } = useGameReview();
+  /** Viewed position; null = the last one. */
+  const [viewIdx, setViewIdx] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
@@ -66,32 +53,23 @@ export default function MasterGamesView() {
     return () => { cancelled = true; };
   }, []);
 
-  // Analyse the opened game with the app's engine machinery (same as PgnReview).
+  // Review the opened game with the app's engine machinery (same as PgnReview).
   useEffect(() => {
-    if (stage.kind !== 'review') { setReview(null); return; }
-    let cancelled = false;
-    setAnalysing(true); setReviewFailed(false); setReview(null); setViewIdx(0); setFlipped(false);
-    (async () => {
-      const db = parsePgn(stage.game.pgn);
-      const g = db.games[0];
-      if (!g) { if (!cancelled) { setAnalysing(false); setReviewFailed(true); } return; }
-      const a = await analyseGame(g, (fens) =>
-        evaluateBatch(fens, evaluateFen, { isCancelled: () => cancelled }).then((r) => r.evals));
-      if (cancelled) return;
-      if (!a) { setAnalysing(false); setReviewFailed(true); return; }
-      setReview(a);
-      setViewIdx(Math.max(0, a.states.length - 1));
-      setAnalysing(false);
-    })();
-    return () => { cancelled = true; };
-  }, [stage]);
+    if (stage.kind !== 'review') { reset(); return; }
+    setViewIdx(null); setFlipped(false);
+    load(stage.game.pgn);
+  }, [stage, load, reset]);
+
+  const states = review?.states ?? [];
+  const lastIdx = Math.max(0, states.length - 1);
+  const idx = Math.min(viewIdx ?? lastIdx, lastIdx);
 
   const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 260 });
   useBoardKeys({
-    prev: () => setViewIdx(v => Math.max(0, v - 1)),
-    next: () => setViewIdx(v => Math.min((review?.states.length ?? 1) - 1, v + 1)),
+    prev: () => setViewIdx(Math.max(0, idx - 1)),
+    next: () => setViewIdx(Math.min(lastIdx, idx + 1)),
     first: () => setViewIdx(0),
-    last: () => setViewIdx((review?.states.length ?? 1) - 1),
+    last: () => setViewIdx(lastIdx),
     flip: () => setFlipped(f => !f),
   }, stage.kind === 'review');
 
@@ -170,13 +148,11 @@ export default function MasterGamesView() {
 
   // ── review ─────────────────────────────────────────────────────────────────
   const { player, game } = stage;
-  const states = review?.states ?? [];
-  const cur = states[viewIdx];
-  const lastMove = viewIdx > 0 && review?.reviewed[viewIdx - 1]?.from && review?.reviewed[viewIdx - 1]?.to
-    ? { from: review!.reviewed[viewIdx - 1].from!, to: review!.reviewed[viewIdx - 1].to! }
-    : null;
+  const cur = states[idx];
+  const played = review?.reviewed[idx - 1];
+  const lastMove = played?.from && played.to ? { from: played.from, to: played.to } : null;
   const marked = (review?.reviewed ?? []).filter(r => r.severity);
-  const activeNote = game.notes.find(n => n.ply === viewIdx) ?? null;
+  const activeNote = game.notes.find(n => n.ply === idx) ?? null;
 
   return (
     <main className="board-page">
@@ -199,18 +175,17 @@ export default function MasterGamesView() {
               flipped={flipped}
             />
           )}
-          {analysing && <div className="empty-state">{msgs.analysing}</div>}
-          {reviewFailed && <div className="empty-state">{msgs.analysisFailed}</div>}
+          {error && <div className="empty-state">{msgs.analysisFailed}</div>}
         </div>
         {states.length > 0 && (
           <div className="board-toolbar">
             <span className="tb-nav">
               <button type="button" className="btn btn-sm" onClick={() => setViewIdx(0)} title={msgs.navFirst} aria-label={msgs.navFirst}>⏮</button>
-              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(v => Math.max(0, v - 1))} title={msgs.navPrev} aria-label={msgs.navPrev}>◀</button>
-              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(v => Math.min(states.length - 1, v + 1))} title={msgs.navNext} aria-label={msgs.navNext}>▶</button>
-              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(states.length - 1)} title={msgs.navLast} aria-label={msgs.navLast}>⏭</button>
+              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(Math.max(0, idx - 1))} title={msgs.navPrev} aria-label={msgs.navPrev}>◀</button>
+              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(Math.min(lastIdx, idx + 1))} title={msgs.navNext} aria-label={msgs.navNext}>▶</button>
+              <button type="button" className="btn btn-sm" onClick={() => setViewIdx(lastIdx)} title={msgs.navLast} aria-label={msgs.navLast}>⏭</button>
             </span>
-            <span className="muted">{viewIdx + 1}/{states.length}</span>
+            <span className="muted">{idx + 1}/{states.length}</span>
             <span className="tb-spacer" />
             <button type="button" className="btn btn-sm" onClick={() => setFlipped(f => !f)}>{msgs.flip}</button>
             <button type="button" className="btn btn-sm" onClick={() => setStage({ kind: 'games', player })}>{msgs.backToGames}</button>
@@ -226,8 +201,8 @@ export default function MasterGamesView() {
           <>
             <h4>{msgs.curatedNotes}</h4>
             {game.notes.map(n => (
-              <button key={n.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(n.ply, states.length - 1))}>
-                <span className="ttl" style={n.ply === viewIdx ? { color: 'var(--accent)' } : undefined}>{msgs.moveWord} {n.ply}</span>
+              <button key={n.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(n.ply, lastIdx))}>
+                <span className="ttl" style={n.ply === idx ? { color: 'var(--accent)' } : undefined}>{msgs.moveWord} {n.ply}</span>
                 <span className="muted">{n.note}</span>
               </button>
             ))}
@@ -238,6 +213,9 @@ export default function MasterGamesView() {
         {review && (
           <>
             <h4>{msgs.analysis}</h4>
+            {progress && (
+              <p className="muted">{msgs.analysing} {msgs.progress.replace('{done}', String(progress.done)).replace('{total}', String(progress.total))}</p>
+            )}
             <p className="muted">
               {msgs.accuracyWhite}: {fmtPct(review.summary.accuracyWhitePct)} · {msgs.accuracyBlack}: {fmtPct(review.summary.accuracyBlackPct)}
             </p>
@@ -247,7 +225,7 @@ export default function MasterGamesView() {
             {marked.length > 0 && (
               <div>
                 {marked.map(r => (
-                  <button key={r.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(r.ply + 1, states.length - 1))}>
+                  <button key={r.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(r.ply + 1, lastIdx))}>
                     <span className="ttl" style={{ color: SEV_COLOR[r.severity ?? 'good'] }}>{SEV_ICON[r.severity ?? 'good']} {msgs.moveWord} {r.ply + 1} · {r.san}</span>
                     <span className="muted">{SEV_NAME[r.severity ?? 'good']}</span>
                   </button>

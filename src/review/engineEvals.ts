@@ -16,8 +16,8 @@ export interface EvalProgress {
 export type EvalOne = (fen: string) => Promise<number | null>;
 
 export interface BatchOptions {
-  /** Called after each position; `done` counts up to `total`. */
-  onProgress?: (p: EvalProgress) => void;
+  /** Called after each position; `done` counts up to `total`, `evals` holds the results so far. */
+  onProgress?: (p: EvalProgress, evals: ReadonlyArray<number | null>) => void;
   /** Checked before each position — return true to abort (kept evals stay). */
   isCancelled?: () => boolean;
 }
@@ -41,7 +41,7 @@ export async function evaluateBatch(
     } catch {
       evals[i] = null; // engine hiccup on one position — keep going
     }
-    opts.onProgress?.({ done: i + 1, total: fens.length });
+    opts.onProgress?.({ done: i + 1, total: fens.length }, evals);
   }
   if (!cancelled && opts.isCancelled?.()) cancelled = true;
   return { evals, cancelled };

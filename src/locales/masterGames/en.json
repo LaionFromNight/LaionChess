@@ -9,6 +9,7 @@
   "backToLibrary": "← Library",
   "backToGames": "← Games",
   "analysing": "Analysing with Stockfish…",
+  "progress": "{done}/{total}",
   "analysisFailed": "Could not analyse this game.",
   "curatedNotes": "Coach notes",
   "analysis": "Analysis",
