@@ -46,8 +46,8 @@ check('chapter stats count learned', stats.learned === 1 && stats.total === 2);
 const ids = course.lines.map(l => l.id);
 const shuffled = shuffleLineIds(ids);
 check('shuffle is a permutation', shuffled.length === ids.length && [...shuffled].sort().join(',') === ids.slice().sort().join(','));
-const fixed = shuffleLineIds(ids);
-check('shuffle differs from input order (random)', fixed.join(',') !== ids.join(','));
+// One shuffle may land on the input order by chance (1 in 720), twenty in a row may not.
+check('shuffle changes the order', Array.from({ length: 20 }, () => shuffleLineIds(ids)).some(s => s.join(',') !== ids.join(',')));
 
 console.log(failures === 0 ? 'ALL PASS' : `${failures} FAILURES`);
 process.exit(failures === 0 ? 0 : 1);
