@@ -420,6 +420,13 @@ code { font-family: var(--mono); color: var(--accent); font-size: 12px; }
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .course-card .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; padding-top: 4px; }
 .course-card .foot .progress-track { flex: 1; }
+/* A card with a second button inside: the title button covers the whole card, the other one sits above it. */
+.course-card.with-action { position: relative; }
+.course-card .card-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.course-card .card-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.course-card .card-open:focus-visible { outline: none; }
+.course-card .card-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.course-card.with-action .bridge-btn { position: relative; z-index: 1; }
 
 .empty-state { padding: 40px; text-align: center; color: var(--text-faint); }
 

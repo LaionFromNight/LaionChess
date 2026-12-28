@@ -5,6 +5,7 @@
 // (public/games/master-games.json). Pure data-driven view; strings in locale.
 import { useEffect, useState } from 'react';
 import { findKing } from '../chess/logic';
+import { moveNumberLabel } from '../chess/moveNumber';
 import { useGameReview } from '../review/useGameReview';
 import Board from '../components/Board';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
@@ -26,6 +27,8 @@ type Stage =
 const SEV_ICON: Record<string, string> = { blunder: '⚠', mistake: '!', inaccuracy: '?', good: '!', brilliant: '!!' };
 const SEV_COLOR: Record<string, string> = { blunder: 'var(--bad)', mistake: 'var(--warn)', inaccuracy: 'var(--warn)', good: 'var(--ok)', brilliant: 'var(--accent)' };
 const SEV_NAME: Record<string, string> = { blunder: msgs.sevBlunder, mistake: msgs.sevMistake, inaccuracy: msgs.sevInaccuracy, good: msgs.sevGood, brilliant: msgs.sevBrilliant };
+/** PGN dates mark unknown parts with `??`: `1972.??.??` → `1972`. */
+const fmtDate = (date: string) => date.replace(/\.\?\?/g, '');
 const fmtPct = (v: number | null) => (v == null ? '—' : `${Math.round(v)}%`);
 
 export default function MasterGamesView() {
@@ -194,7 +197,7 @@ export default function MasterGamesView() {
       </div>
       <aside className="panel master-panel">
         <h3>{game.title}</h3>
-        <p className="muted">{game.white} – {game.black} · {game.event} · {game.date} · {game.result}</p>
+        <p className="muted">{game.white} – {game.black} · {game.event} · {fmtDate(game.date)} · {game.result}</p>
         <p className="desc">{game.intro}</p>
 
         {game.notes.length > 0 && (
@@ -202,7 +205,7 @@ export default function MasterGamesView() {
             <h4>{msgs.curatedNotes}</h4>
             {game.notes.map(n => (
               <button key={n.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(n.ply, lastIdx))}>
-                <span className="ttl" style={n.ply === idx ? { color: 'var(--accent)' } : undefined}>{msgs.moveWord} {n.ply}</span>
+                <span className="ttl" style={n.ply === idx ? { color: 'var(--accent)' } : undefined}>{msgs.moveWord} {states[n.ply - 1] ? moveNumberLabel(states[n.ply - 1]) : ''}</span>
                 <span className="muted">{n.note}</span>
               </button>
             ))}
@@ -226,7 +229,7 @@ export default function MasterGamesView() {
               <div>
                 {marked.map(r => (
                   <button key={r.ply} type="button" className="line-row" onClick={() => setViewIdx(Math.min(r.ply + 1, lastIdx))}>
-                    <span className="ttl" style={{ color: SEV_COLOR[r.severity ?? 'good'] }}>{SEV_ICON[r.severity ?? 'good']} {msgs.moveWord} {r.ply + 1} · {r.san}</span>
+                    <span className="ttl" style={{ color: SEV_COLOR[r.severity ?? 'good'] }}>{SEV_ICON[r.severity ?? 'good']} {moveNumberLabel(states[r.ply])} {r.san}</span>
                     <span className="muted">{SEV_NAME[r.severity ?? 'good']}</span>
                   </button>
                 ))}
