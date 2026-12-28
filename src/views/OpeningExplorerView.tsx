@@ -128,11 +128,13 @@ export default function OpeningExplorerView({ onTrain }: { onTrain?: (courseId: 
           {groups.map(gr => {
             const course = findCourse(gr.name, courses ?? []);
             return (
-              <button key={gr.key} type="button" className="course-card" onClick={() => setStage({ kind: 'games', group: gr })}>
+              <div key={gr.key} className="course-card with-action">
                 <div className="mini" style={{ background: 'var(--accent-soft)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30 }}>♟</div>
                 <div className="body">
                   <div className="ttl">
-                    <h3>{gr.name}</h3>
+                    <h3>
+                      <button type="button" className="card-open" onClick={() => setStage({ kind: 'games', group: gr })}>{gr.name}</button>
+                    </h3>
                     {gr.eco && <span className="side-pill">{gr.eco}</span>}
                   </div>
                   <div className="foot">
@@ -141,14 +143,14 @@ export default function OpeningExplorerView({ onTrain }: { onTrain?: (courseId: 
                       <button
                         className="btn btn-sm bridge-btn"
                         type="button"
-                        onClick={(e) => { e.stopPropagation(); onTrain(course.id); }}
+                        onClick={() => onTrain(course.id)}
                       >
                         {msgs.train} →
                       </button>
                     )}
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

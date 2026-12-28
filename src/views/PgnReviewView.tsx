@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameState, Move, PieceType } from '../chess/types';
 import { findKing } from '../chess/logic';
+import { moveNumberLabel } from '../chess/moveNumber';
 import { useGameReview } from '../review/useGameReview';
 import { detectOpening } from '../openings/detectOpening';
 import { toFen } from '../chess/fen';
@@ -213,7 +214,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
                 {summary.keyMoments.map((k) => (
                   <span key={k} style={{ whiteSpace: 'nowrap', marginRight: 10 }}>
                     <button type="button" className="btn btn-sm" style={{ color: SEV_COLOR.blunder }} onClick={() => setViewIdx(k + 1)}>
-                      #{k + 1}
+                      {moveNumberLabel(states[k])} {reviewed[k].san}
                     </button>
                     {suggestions[k] && <span style={{ opacity: 0.85 }}> {msgs.bestWas.replace('{san}', suggestions[k])}</span>}
                   </span>
@@ -235,7 +236,7 @@ export default function PgnReviewView({ onNavigate }: Props) {
                     background: (viewIdx ?? states.length - 1) === i + 1 ? 'var(--accent-soft)' : undefined,
                   }}
                 >
-                  {Math.floor(i / 2) + 1}{p.color === 'w' ? '.' : '…'} {p.san}
+                  {moveNumberLabel(states[i])} {p.san}
                   <span style={{ opacity: 0.75, marginLeft: 6 }}>{fmtEval(p.evalAfter)}</span>
                   {p.severity && (
                     <span title={SEV_NAME[p.severity]} style={{ color: SEV_COLOR[p.severity], marginLeft: 4 }}>{SEV_ICON[p.severity]}</span>
