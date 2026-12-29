@@ -7,8 +7,7 @@ const VALUES: Record<PieceType, number> = {
 
 /**
  * v1 evaluation = material balance (white positive), in pawns.
- * Isolated behind this seam so a later Stockfish / Lichess-cloud integration
- * can swap only this function (see tech-chess-docs/stockfish-analysis-*).
+ * Used until the engine or the Lichess cloud answers.
  */
 export function getEvaluation(state: GameState): number {
   let score = 0;
