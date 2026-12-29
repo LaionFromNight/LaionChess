@@ -45,7 +45,7 @@
       "name": "Benoni Defense",
       "desc": "Modern Benoni after 1.d4 Nf6 2.c4 c5 3.d5 e6, with queenside counterplay and an alternate 1...c5 repertoire.",
       "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
-      "status": "ready",
+      "status": "draft",
       "fromLevy": false
     },
     {
@@ -54,7 +54,7 @@
       "name": "Trompowsky Attack",
       "desc": "1.d4 Nf6 2.Bg5: challenge the f6 knight. Train the ...Ne4 main line, Classical and Big Center exchanges, the Poisoned Pawn, the Edge/Raptor/Hergert gambits and solid 2...d5 setups.",
       "fen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
-      "status": "ready",
+      "status": "draft",
       "fromLevy": true
     },
     {
