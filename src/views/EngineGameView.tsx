@@ -7,6 +7,7 @@ import { SPARRING_LEVELS, sparringEngine } from '../board/sparringEngine';
 import { playForMove } from '../sound/soundEngine';
 import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
+import { usePromotionChoice } from '../board/usePromotionChoice';
 import { useSettings } from '../settings/useSettings';
 import { applyIncrement, flaggedSide, initialClock, secondsLeft, tick, TIME_CONTROLS, type ClockState, type Side, type TimeControl } from '../chess/timeControl';
 import msgs from '../locales/engineGame/en.json';
@@ -127,12 +128,13 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
   const legalFrom = (from: Position): Position[] =>
     getLegalMoves(cur.board, from, cur.enPassantTarget, cur.whiteCanCastleKingside, cur.whiteCanCastleQueenside, cur.blackCanCastleKingside, cur.blackCanCastleQueenside);
 
-  const play = (from: Position, to: Position): boolean => {
+  const flipped = (playerSide === 'black') !== flipOverride;
+  const promotion = usePromotionChoice({ state: cur, active: playing && cur.currentTurn === player, boardSize, flipped, onChoose: (from, to, piece) => { play(from, to, piece); } });
+
+  const play = (from: Position, to: Position, promo?: PieceType): boolean => {
     if (!playing || cur.currentTurn !== player) return false;
     if (!legalFrom(from).some(t => same(t, to))) return false;
-    const piece = cur.board[from.row][from.col];
-    if (!piece) return false;
-    const promo = piece.type === 'pawn' && to.row === 0 ? 'queen' : undefined;
+    if (!promo && promotion.ask(from, to)) { setSelected(null); return true; }
     const next = executeMove(cur, from, to, promo);
     const hist = [...states, next];
     setStates(hist);
@@ -242,7 +244,8 @@ export default function EngineGameView({ onExit, onNavigate }: Props) {
             canDrag={p => playing && cur.currentTurn === player && cur.board[p.row][p.col]?.color === player}
             boardSize={boardSize}
             onResize={n => setSetting('boardMax', n)}
-            flipped={(playerSide === 'black') !== flipOverride}
+            flipped={flipped}
+            interactiveOverlay={promotion.picker}
           />
           {result && (
             <div className="board-result fade-in-up" role="dialog">

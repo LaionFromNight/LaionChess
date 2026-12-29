@@ -42,7 +42,8 @@ export function resolveSan(
   if (promMatch) {
     const promMap: Record<string, PieceType> = { N: 'knight', B: 'bishop', R: 'rook', Q: 'queen' };
     promotionPiece = promMap[promMatch[1].toUpperCase()];
-    s = s.replace(/=[NBRQ]$/i, '');
+    // Games saved by older versions have "Qxb8=Q" instead of "axb8=Q".
+    s = s.replace(/=[NBRQ]$/i, '').replace(/^[NBRQ]/, '');
   }
 
   // Strip capture 'x'

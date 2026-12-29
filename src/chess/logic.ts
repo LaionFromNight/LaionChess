@@ -590,10 +590,10 @@ export function executeMove(
   // Pawn promotion
   const promotionRow = piece.color === 'white' ? 0 : 7;
   if (piece.type === 'pawn' && to.row === promotionRow) {
+    // A new object: `move.piece` stays the pawn that moved.
     const promType = promotionPiece ?? 'queen';
-    piece.type = promType;
     move.promotion = promType;
-    board[to.row][to.col] = piece;
+    board[to.row][to.col] = { ...piece, type: promType };
   }
 
   // Update en passant target

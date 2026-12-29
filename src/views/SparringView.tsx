@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, PieceColor, PieceType, Position } from '../chess/types';
 import { executeMove, findKing, getLegalMoves } from '../chess/logic';
 import { parseFen, toFen } from '../chess/fen';
@@ -14,6 +14,8 @@ import PlanCardView from '../components/PlanCardView';
 import { useSettings } from '../settings/useSettings';
 import { buildSpottingOverlay } from '../board/spottingOverlay';
 import { useBoardKeys, useFitBoardSize } from '../board/useBoardLayout';
+import { usePromotionChoice } from '../board/usePromotionChoice';
+import { promotionHolds } from '../chess/promotion';
 import { ARROW } from '../board/arrowPalette';
 import { SPARRING_LEVELS, sparringEngine, tablebase, type TbCategory } from '../board/sparringEngine';
 import { playForMove } from '../sound/soundEngine';
@@ -81,6 +83,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
   const tbRef = useRef<TbCategory>('unknown');
 
   const flipped = (setup.you === 'black') !== flipOverride;
+  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 150 });
   const cur = hist[hist.length - 1]?.state ?? start!;
   const startMove = start?.fullmoveNumber ?? 1;
   const survive = setup.surviveMoves ?? 25;
@@ -105,16 +108,13 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
     if (!hist.length) return null;
     const end = detectTerminal(hist.map(h => h.state));
     const s = cur;
-    // Promotion goal: the trainee has a queen that isn't just hanging to the king.
-    if (setup.goal === 'promote') {
-      const last = hist[hist.length - 1];
-      const promoted = last.san?.includes('=') && s.currentTurn !== setup.you;
-      if (promoted) return { kind: 'success', title: 'Pawn promoted!', sub: 'Technique complete — the rest is a basic mate.' };
+    // Promotion goal: the trainee has a new queen or rook that isn't just hanging.
+    if (setup.goal === 'promote' && !end) {
+      if (promotionHolds(s, setup.you)) return { kind: 'success', title: 'Pawn promoted!', sub: 'Technique complete — the rest is a basic mate.' };
     }
     if (setup.goal === 'draw' && !end) {
       const moves = s.fullmoveNumber - startMove;
-      const oppPromoted = hist.some((h, i) => i > 0 && h.san?.includes('=') && hist[i - 1].state.currentTurn !== setup.you);
-      if (oppPromoted) return { kind: 'fail', title: 'The pawn queened', sub: 'Look at the lesson and try again.' };
+      if (promotionHolds(s, setup.you === 'white' ? 'black' : 'white')) return { kind: 'fail', title: 'The pawn queened', sub: 'Look at the lesson and try again.' };
       if (moves >= survive) return { kind: 'success', title: 'Held!', sub: `You survived ${survive} moves with correct defence.` };
     }
     if (!end) return null;
@@ -188,12 +188,14 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
   }, [hist, setup.you, setup.goal]);
 
   // ── user moves ───────────────────────────────────────────────────────────────
-  const play = useCallback((from: Position, to: Position) => {
+  const promotion = usePromotionChoice({ state: cur, active: userTurn, boardSize, flipped, onChoose: (from, to, piece) => { play(from, to, piece); } });
+
+  const play = (from: Position, to: Position, promo?: PieceType) => {
     if (!userTurn) return false;
     if (!legalTargets(cur, from).some(t => same(t, to))) return false;
     const piece = cur.board[from.row][from.col];
     if (!piece) return false;
-    const promo = piece.type === 'pawn' && (to.row === 0 || to.row === 7) ? 'queen' : undefined;
+    if (!promo && promotion.ask(from, to)) { setSelected(null); return true; }
     setAnim({ piece, from, to });
     const next = executeMove(cur, from, to, promo);
     playForMove(cur, next, from, to);
@@ -201,7 +203,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
     setSelected(null);
     setHint(null);
     return true;
-  }, [cur, userTurn]);
+  };
 
   const onSquareClick = (pos: Position) => {
     if (!userTurn) return;
@@ -254,7 +256,6 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
 
   useBoardKeys({ flip: () => setFlipOverride(f => !f) });
 
-  const { ref: fitRef, size: boardSize } = useFitBoardSize(settings.boardMax, { reserveHeight: 150 });
   const overlay = useMemo(() => buildSpottingOverlay(spottingModes, cur, flipped), [spottingModes, cur, flipped]);
   const last = hist[hist.length - 1];
   const checkSq = cur.isCheck ? findKing(cur.board, cur.currentTurn) : null;
@@ -312,6 +313,7 @@ export default function SparringView({ setup, spottingModes, setSpottingModes, o
             arrows={hint ? [hint] : []}
             boardSize={boardSize}
             flipped={flipped}
+            interactiveOverlay={promotion.picker}
             hidePieceAt={anim?.to ?? null}
             animOverlay={anim ? <AnimatedPiece anim={anim} boardSize={boardSize} flipped={flipped} onDone={() => setAnim(null)} /> : undefined}
           />
