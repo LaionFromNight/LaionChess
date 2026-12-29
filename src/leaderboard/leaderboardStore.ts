@@ -4,6 +4,11 @@ import type { LeaderboardEntry, LeaderboardSort } from './types';
 
 const NAME_STORAGE_KEY = 'laionchess_player_name_v1';
 
+/** The name as it is stored and shown; an empty one becomes "You". */
+function shownName(name: string): string {
+  return name.trim() || 'You';
+}
+
 export function loadPlayerName(): string {
   try {
     return localStorage.getItem(NAME_STORAGE_KEY) || 'You';
@@ -14,7 +19,7 @@ export function loadPlayerName(): string {
 
 export function savePlayerName(name: string): void {
   try {
-    localStorage.setItem(NAME_STORAGE_KEY, name.trim() || 'You');
+    localStorage.setItem(NAME_STORAGE_KEY, shownName(name));
   } catch {
     // Ignore storage errors
   }
@@ -27,7 +32,7 @@ export function buildLeaderboard(playerName: string, sortBy: LeaderboardSort = '
 
   const currentUser: LeaderboardEntry = {
     id: 'current-user',
-    name: playerName,
+    name: shownName(playerName),
     rating: userRating,
     puzzlesSolved: state.puzzlesSolved,
     badges,
