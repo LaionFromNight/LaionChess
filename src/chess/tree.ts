@@ -2,7 +2,6 @@ import type { GameState, Move, PieceType, Position } from './types';
 import { executeMove } from './logic';
 import { resolveSan } from './san';
 import type { PgnGame, PgnMoveNode } from './pgn';
-import { exportPgn } from './pgn';
 
 export interface MoveNode {
   id: string;

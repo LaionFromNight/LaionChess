@@ -1,4 +1,5 @@
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
+import { BOARD_THEMES } from '../settings/boardThemesData';
+import { useSettings } from '../settings/useSettings';
 import { parseFen } from '../chess/fen';
 import { createInitialState, getPieceLabel } from '../chess/logic';
 import { pieceSrc, pieceCode } from '../board/pieceSrc';

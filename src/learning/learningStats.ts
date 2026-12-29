@@ -7,17 +7,8 @@ import { loadThemeStats } from '../puzzles/themeStatsState';
 import { ENDGAMES } from '../data/endgames';
 import { MOTIFS } from '../data/tacticMotifs';
 import type { Course } from '../courses/useCourses';
+import { loadEndgamesDone } from './endgameProgress';
 import type { LearningStats } from './learningPath';
-
-const ENDGAMES_DONE_KEY = 'laionchess-endgames-done';
-
-function loadEndgamesDone(): Record<string, unknown> {
-  try {
-    return JSON.parse(localStorage.getItem(ENDGAMES_DONE_KEY) ?? '{}') as Record<string, unknown>;
-  } catch {
-    return {};
-  }
-}
 
 export function loadLearningStats(courses: Record<string, Course>): LearningStats {
   let linesLearned = 0;

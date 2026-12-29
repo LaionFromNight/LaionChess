@@ -10,7 +10,7 @@ export const LeaderboardView: React.FC = () => {
   const [sortBy, setSortBy] = useState<LeaderboardSort>('rating');
   const [playerName, setPlayerName] = useState(() => loadPlayerName());
 
-  const entries = useMemo(() => buildLeaderboard(sortBy), [sortBy, playerName]);
+  const entries = useMemo(() => buildLeaderboard(playerName, sortBy), [playerName, sortBy]);
 
   const handleNameChange = (value: string) => {
     setPlayerName(value);

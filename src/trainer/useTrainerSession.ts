@@ -4,7 +4,7 @@
  * hints and the keyboard-driven line flow. TrainerView keeps the rendering
  * and the board aids; this hook owns the session state machine.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, Position } from '../chess/types';
 import { createInitialState, executeMove, getLegalMoves } from '../chess/logic';
 import { resolvePly, type ResolvedMove } from '../board/topArrows';
@@ -81,7 +81,7 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
   // ref so finishLine's dependency list stays stable, and fire it at most
   // once per mount so re-running the line cannot advance the queue twice.
   const onLineFinishedRef = useRef(onLineFinished);
-  onLineFinishedRef.current = onLineFinished;
+  useLayoutEffect(() => { onLineFinishedRef.current = onLineFinished; });
   const lineNotifiedRef = useRef(false);
   const { settings } = useSettings();
   const userColor = course.playAs === 'w' ? 'white' : 'black';
@@ -92,7 +92,7 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
   const [progress, setProgress] = useState<Progress>(() => loadProgress(course.id));
   const [srs, setSrs] = useState<SrsState>(() => loadSrs(course.id));
   const srsRef = useRef(srs);
-  srsRef.current = srs;
+  useLayoutEffect(() => { srsRef.current = srs; }, [srs]);
 
   // board / flow state
   const [hist, setHist] = useState<HistEntry[]>(() => [{ state: createInitialState(), move: null, san: null }]);
@@ -143,8 +143,10 @@ export function useTrainerSession(course: Course, opts: TrainerSessionOptions) {
   const streakRef = useRef(0);
   const bestStreakRef = useRef(bestStreak);
   const scopeRef = useRef<DrillScope>(scope);
-  arrowsRef.current = settings.arrows;
-  scopeRef.current = scope;
+  useLayoutEffect(() => {
+    arrowsRef.current = settings.arrows;
+    scopeRef.current = scope;
+  }, [settings.arrows, scope]);
 
   const line = course.lines[lineIdx] ?? course.lines[0];
   const lineAt = useCallback((idx: number) => course.lines[idx] ?? course.lines[0], [course.lines]);

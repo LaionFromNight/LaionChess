@@ -8,7 +8,6 @@ interface MoveListProps {
   tree: GameTree;
   currentNodeId: string | null;
   onNavigate: (id: string | null) => void;
-  boardSize?: number;
 }
 
 // ─── Variation view model ─────────────────────────────────────────────────────
@@ -55,7 +54,7 @@ function buildRowsFromSiblings(
   const rows: MainRow[] = [];
   let siblings = initialSiblings;
   let moveNum = startMoveNum;
-  let color = startColor;
+  const color = startColor;
 
   // Game / variation starts on black's move (FEN position)
   if (color === 'b' && siblings.length > 0) {
@@ -69,7 +68,6 @@ function buildRowsFromSiblings(
     });
     siblings = tree.nodes[blackMainId]?.children ?? [];
     moveNum++;
-    color = 'w';
   }
 
   while (siblings.length > 0) {
@@ -150,7 +148,7 @@ function buildAllH0Views(tree: GameTree): VariationView[] {
   const h0Views: VariationView[] = [];
   let siblings = tree.rootChildren;
   let moveNum = tree.initialState.fullmoveNumber;
-  let color: 'w' | 'b' = tree.initialState.currentTurn === 'white' ? 'w' : 'b';
+  const color: 'w' | 'b' = tree.initialState.currentTurn === 'white' ? 'w' : 'b';
   const varCountPerMove: Record<number, number> = {};
 
   const nextIdx = (num: number): number => {
@@ -167,7 +165,6 @@ function buildAllH0Views(tree: GameTree): VariationView[] {
     }
     siblings = tree.nodes[blackMainId]?.children ?? [];
     moveNum++;
-    color = 'w';
   }
 
   while (siblings.length > 0) {
@@ -280,7 +277,7 @@ function VarContent({
 
 // ─── MoveList ────────────────────────────────────────────────────────────────
 
-export default function MoveList({ tree, currentNodeId, onNavigate, boardSize }: MoveListProps) {
+export default function MoveList({ tree, currentNodeId, onNavigate }: MoveListProps) {
   const activeRef = useRef<HTMLSpanElement | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>({ type: 'default' });
 

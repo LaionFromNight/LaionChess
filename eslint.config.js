@@ -2,20 +2,28 @@ import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   globalIgnores(['dist', 'designe', 'public/engine/stockfish.js']),
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['src/**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
+      tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
-    languageOptions: {
-      globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
+    languageOptions: { globals: globals.browser },
+    rules: {
+      // Views reset their own state when the position, course or puzzle changes.
+      'react-hooks/set-state-in-effect': 'off',
     },
+  },
+  {
+    files: ['scripts/**/*.{ts,mjs}', '*.{js,ts}'],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
+    languageOptions: { globals: globals.node },
   },
 ])

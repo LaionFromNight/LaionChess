@@ -74,7 +74,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
  */
 export function useBoardKeys(handlers: BoardKeyHandlers, enabled = true) {
   const ref = useRef(handlers);
-  ref.current = handlers;
+  useLayoutEffect(() => { ref.current = handlers; });
 
   useEffect(() => {
     if (!enabled) return;

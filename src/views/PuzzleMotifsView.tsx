@@ -1,10 +1,10 @@
 import { parseFen } from '../chess/fen';
-import { BOARD_THEMES, useSettings } from '../settings/useSettings';
+import { BOARD_THEMES } from '../settings/boardThemesData';
+import { useSettings } from '../settings/useSettings';
 import { pieceSrc } from '../board/pieceSrc';
 import { getPieceLabel } from '../chess/logic';
 import { deriveThemes } from '../puzzles/puzzleFilters';
 import { MOTIFS } from '../data/tacticMotifs';
-import type { Puzzle } from '../puzzles/types';
 import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import msgs from '../locales/puzzleMotifs/en.json';
 

@@ -81,7 +81,7 @@ export default function TrainerView({
     mode, lineIdx, scope, progress, srs, hist, viewIdx, setViewIdx, selected,
     done, lineFailed, mistakes, hintUsed, feedback, wrongSquare, animPiece, setAnimPiece,
     hintArrow, pieceHint, moveMark, streak, bestStreak, session, resultHidden, setResultHidden,
-    autoNext, setAutoNext, introStep, ply, gameState, line, shown, boardState, canInteract, validMoves,
+    setAutoNext, introStep, ply, gameState, line, shown, boardState, canInteract, validMoves,
     counts, modeTotal, hasAlternates, poolLines, drillDone, drillDue, total, perfect, hideLineName,
     pct, activeIdx, autoAdvancing, nextIdx, userMovesDone, userMovesTotal, movePairs, seedText,
     startLine, switchMode, changeScope, undo, onHint, onSquareClick, onDragMove, playBookMove,

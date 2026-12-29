@@ -1,5 +1,5 @@
 import type { GameState, Board, PieceColor, PieceType, Position } from './types';
-import { getLegalMoves, hasAnyLegalMoves, isKingInCheck } from './logic';
+import { hasAnyLegalMoves, isKingInCheck } from './logic';
 
 // Piece type to FEN char mapping (CRITICAL: knight = 'n', NOT 'k')
 const PIECE_TO_FEN: Record<PieceType, string> = {
@@ -123,7 +123,7 @@ export function parseFen(fen: string, options?: { strict?: boolean }): GameState
   };
 }
 
-export function toFen(state: GameState, _options?: { enPassantPolicy?: EnPassantPolicy }): string {
+export function toFen(state: GameState): string {
   // Piece placement
   const ranks: string[] = [];
   for (let row = 0; row < 8; row++) {
@@ -232,8 +232,8 @@ export function validateFen(fen: string, options?: { strict?: boolean }): FenVal
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export function normalizeFen(fen: string, options?: { strict?: boolean; enPassantPolicy?: EnPassantPolicy }): string {
+export function normalizeFen(fen: string, options?: { strict?: boolean }): string {
   const state = parseFen(fen, options);
   if (!state) return fen;
-  return toFen(state, options);
+  return toFen(state);
 }

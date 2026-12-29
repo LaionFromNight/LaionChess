@@ -378,7 +378,7 @@ export function buildMoveTableRows(moves: PgnMoveNode[]): PgnMoveTableRow[] {
   return rows;
 }
 
-export function validatePgn(input: string, _options?: ParsePgnOptions): PgnValidationResult {
+export function validatePgn(input: string): PgnValidationResult {
   const errors: Array<{code: string; message: string}> = [];
   const warnings: Array<{code: string; message: string}> = [];
 

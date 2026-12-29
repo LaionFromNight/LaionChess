@@ -1,19 +1,11 @@
 import { useState } from 'react';
 import { ENDGAMES, type EndgameDef } from '../data/endgames';
+import { loadEndgamesDone } from '../learning/endgameProgress';
 import { parseFen } from '../chess/fen';
-import { BOARD_THEMES, useSettings } from '../settings/useSettings';
+import { BOARD_THEMES } from '../settings/boardThemesData';
+import { useSettings } from '../settings/useSettings';
 import { pieceSrc } from '../board/pieceSrc';
 import { getPieceLabel } from '../chess/logic';
-
-const DONE_KEY = 'laionchess-endgames-done';
-export function loadEndgamesDone(): Record<string, boolean> {
-  try { return JSON.parse(localStorage.getItem(DONE_KEY) ?? '{}'); } catch { return {}; }
-}
-export function markEndgameDone(id: string) {
-  const d = loadEndgamesDone();
-  d[id] = true;
-  try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch { /* ignore */ }
-}
 
 const GOAL_LABEL = { win: 'Checkmate', promote: 'Promote', draw: 'Hold the draw' } as const;
 
