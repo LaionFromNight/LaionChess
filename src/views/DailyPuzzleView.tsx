@@ -12,6 +12,7 @@ import { loadDailyRecord, saveDailySolved, type DailyPuzzleRecord } from '../puz
 import { dailyPuzzle, loadPuzzles } from '../puzzles/puzzlePool';
 import type { Puzzle } from '../puzzles/types';
 import dailyMessages from '../locales/dailyPuzzle/en.json';
+import poolMessages from '../locales/puzzlePool/en.json';
 import PuzzleStormView from './PuzzleStormView';
 import PuzzleThemeTrainerView from './PuzzleThemeTrainerView';
 import PuzzleRatedView from './PuzzleRatedView';
@@ -93,12 +94,12 @@ export default function DailyPuzzleView() {
             applyPuzzle(p);
           }
         } else {
-          setError('No puzzles available. Check public/courses/puzzles.json');
+          setError(poolMessages.loadFailed);
         }
         setLoading(false);
       })
-      .catch(err => {
-        setError(err.message || 'Failed to load puzzles');
+      .catch(() => {
+        setError(poolMessages.loadFailed);
         setLoading(false);
       });
   }, []);

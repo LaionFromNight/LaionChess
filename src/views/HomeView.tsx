@@ -73,11 +73,11 @@ export default function HomeView({
       <section className="continue-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('daily-puzzle')}>
         <div className="mini" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32 }}>🧩</div>
         <div className="body">
-          <span className="eyebrow">Daily Puzzle</span>
-          <h3>{dailyRecord ? dailyMessages.homeSolvedToday : "Solve today's tactical puzzle"}</h3>
-          <span className="muted">{dailyRecord ? dailyMessages.todayBadge : 'Find the best move — new puzzle every 24 hours. Rating updates automatically from Lichess.'}</span>
+          <span className="eyebrow">{dailyMessages.homeEyebrow}</span>
+          <h3>{dailyRecord ? dailyMessages.homeSolvedToday : dailyMessages.homeTitle}</h3>
+          <span className="muted">{dailyRecord ? dailyMessages.todayBadge : dailyMessages.homeLead}</span>
         </div>
-        <button className="btn btn-primary" type="button">{dailyRecord ? 'Review →' : 'Solve →'}</button>
+        <button className="btn btn-primary" type="button">{dailyRecord ? dailyMessages.homeReview : dailyMessages.homeSolve}</button>
       </section>
 
       <section className="home-section">

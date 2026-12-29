@@ -8,6 +8,7 @@ async function fetchPool(): Promise<Puzzle[]> {
   const res = await fetch('courses/puzzles.json');
   if (!res.ok) throw new Error(`puzzles.json: HTTP ${res.status}`);
   const raw = await res.json() as Array<Omit<Puzzle, 'color'>>;
+  if (raw.length === 0) throw new Error('puzzles.json has no puzzles');
   return raw.map(p => ({ ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black' }));
 }
 

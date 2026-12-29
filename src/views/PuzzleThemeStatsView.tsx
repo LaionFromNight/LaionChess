@@ -9,6 +9,7 @@ import Board from '../components/Board';
 import { useFitBoardSize } from '../board/useBoardLayout';
 import { lengthLabel } from '../puzzles/solutionLength';
 import type { Puzzle } from '../puzzles/types';
+import { usePuzzlePool } from '../puzzles/usePuzzlePool';
 import type { ThemeStatsMap } from '../puzzles/themeStats';
 import { recordResult, performanceByTheme, weakestThemes } from '../puzzles/themeStats';
 import { loadThemeStats, saveThemeStats } from '../puzzles/themeStatsState';
@@ -38,8 +39,7 @@ export default function PuzzleThemeStatsView({ onExit }: Props) {
   const [reviewing, setReviewing] = useState(false);
 
   // ── puzzle pool + review solve flow ──────────────────────────────────────────
-  const [pool, setPool] = useState<Puzzle[]>([]);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { pool, loadError } = usePuzzlePool();
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [drawMode, setDrawMode] = useState<'weak' | 'all'>('all');
   const [drawWeakThemes, setDrawWeakThemes] = useState<string[]>([]);
@@ -90,27 +90,6 @@ export default function PuzzleThemeStatsView({ onExit }: Props) {
       applyPuzzle(draw.puzzle as Puzzle);
     }
   };
-
-  // Load the pool once.
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch('courses/puzzles.json');
-        if (!res.ok) throw new Error('No puzzles available. Check public/courses/puzzles.json');
-        const raw = await res.json();
-        const list: Puzzle[] = (raw as any[]).map((p) => ({
-          ...p, color: p.fen.split(' ')[1] === 'w' ? 'white' : 'black',
-        }));
-        if (!list.length) throw new Error('No puzzles available.');
-        if (!alive) return;
-        setPool(list);
-      } catch (e) {
-        if (alive) setLoadError(e instanceof Error ? e.message : 'Failed to load puzzles');
-      }
-    })();
-    return () => { alive = false; };
-  }, []);
 
   // Enter review: draw a first puzzle once the pool is ready.
   useEffect(() => {
