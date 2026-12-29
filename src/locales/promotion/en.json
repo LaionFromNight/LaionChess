@@ -1,0 +1,7 @@
+{
+  "title": "Choose the piece your pawn becomes",
+  "queen": "Queen",
+  "rook": "Rook",
+  "bishop": "Bishop",
+  "knight": "Knight"
+}
