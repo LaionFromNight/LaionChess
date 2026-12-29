@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Square, Position } from '../chess/types';
 import SquareComponent from './Square';
-import { useSettings, BOARD_THEMES } from '../settings/useSettings';
+import { BOARD_THEMES } from '../settings/boardThemesData';
+import { useSettings } from '../settings/useSettings';
 import { pieceSrc, pieceCode } from '../board/pieceSrc';
 import { getPieceLabel } from '../chess/logic';
 import { ARROW, parseColor, lighten } from '../board/arrowPalette';

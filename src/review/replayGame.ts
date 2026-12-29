@@ -6,7 +6,7 @@
 
 import type { GameState, Position } from '../chess/types';
 import { createInitialState, executeMove } from '../chess/logic';
-import { parseFen, toFen } from '../chess/fen';
+import { parseFen } from '../chess/fen';
 import { resolveSan } from '../chess/san';
 import type { PgnGame } from '../chess/pgn';
 import { classifyGame, summarize, type ReviewedPly, type ReviewSummary } from './reviewAnalysis';

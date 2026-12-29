@@ -178,11 +178,11 @@ const engine = new StockfishEngine();
  * Live engine analysis for a position. Returns the current set of PV lines
  * (line 1 = best). Empty until the engine reports, or when disabled.
  */
-export function useEngine(fen: string, opts: EngineOptions): EngineSnapshot {
+export function useEngine(fen: string, { enabled, multiPv, searchMs, hashMb }: EngineOptions): EngineSnapshot {
   const [snapshot, setSnapshot] = useState<EngineSnapshot>({ lines: [], depth: 0 });
 
   useEffect(() => {
-    if (!opts.enabled) {
+    if (!enabled) {
       engine.stop();
       setSnapshot({ lines: [], depth: 0 });
       return;
@@ -192,12 +192,12 @@ export function useEngine(fen: string, opts: EngineOptions): EngineSnapshot {
     engine.setListener((snap, evalFen) => {
       if (!cancelled && evalFen === fen) setSnapshot(snap);
     });
-    engine.analyse(fen, opts);
+    engine.analyse(fen, { enabled, multiPv, searchMs, hashMb });
     return () => {
       cancelled = true;
       engine.setListener(null);
     };
-  }, [fen, opts.enabled, opts.multiPv, opts.searchMs, opts.hashMb]);
+  }, [fen, enabled, multiPv, searchMs, hashMb]);
 
   return snapshot;
 }

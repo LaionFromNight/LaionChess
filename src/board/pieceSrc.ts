@@ -1,5 +1,5 @@
 import type { PieceColor, PieceType } from '../chess/types';
-import { PIECE_SETS, type PieceSet } from '../settings/useSettings';
+import { PIECE_SETS, type PieceSet } from '../settings/options';
 
 // Piece code as used by the open-source SVG sets: e.g. 'wK', 'bN'.
 const TYPE_CODE: Record<PieceType, string> = {

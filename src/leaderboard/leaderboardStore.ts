@@ -20,14 +20,14 @@ export function savePlayerName(name: string): void {
   }
 }
 
-export function buildLeaderboard(sortBy: LeaderboardSort = 'rating'): LeaderboardEntry[] {
+export function buildLeaderboard(playerName: string, sortBy: LeaderboardSort = 'rating'): LeaderboardEntry[] {
   const state = loadAchievementState();
   const badges = Object.keys(state.unlockedAt).length;
   const userRating = 800 + state.puzzlesSolved * 25 + badges * 35 + state.coursesViewed * 15;
 
   const currentUser: LeaderboardEntry = {
     id: 'current-user',
-    name: loadPlayerName(),
+    name: playerName,
     rating: userRating,
     puzzlesSolved: state.puzzlesSolved,
     badges,

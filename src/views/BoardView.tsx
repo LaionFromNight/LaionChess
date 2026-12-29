@@ -46,7 +46,7 @@ export default function BoardView({ session, onAnalyse }: BoardViewProps) {
     isPlaying, setIsPlaying, playSpeed, setPlaySpeed,
     preview, setPreview, pendingPromotion, setPendingPromotion,
     spottingModes, setSpottingModes, spottingOverlay,
-    showExport, setShowExport, copyFenMsg, copyPgnMsg,
+    setShowExport, copyFenMsg, copyPgnMsg,
     fitRef, boardSize, displayedState, boardState, boardLastMove, boardCheckSquare,
     validMoves, mainLineTip, isAnalysisMode, hasAnyMoves, canStepForward, terminalPaths,
     bookRows, bookLoading, bookSource, engineSnap, enginePanelOn, bestLine, barPawns, barMate,

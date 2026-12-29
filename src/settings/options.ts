@@ -1,11 +1,5 @@
-import {
-  createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
-} from 'react';
-import { MAX_OVERLAYS, normalizeOverlays, type SpottingMode } from '../chess/analysis';
-import { BOARD_THEMES, type BoardTheme, type BoardThemeDef } from './boardThemesData';
-import { setSoundEnabled, setSoundVolume } from '../sound/soundEngine';
-
-export { BOARD_THEMES, type BoardTheme, type BoardThemeDef };
+import type { SpottingMode } from '../chess/analysis';
+import type { BoardTheme } from './boardThemesData';
 
 // ── types ───────────────────────────────────────────────────────────────────
 export type Accent = 'cyan' | 'green' | 'magenta' | 'amber';
@@ -91,85 +85,3 @@ export const ACCENT_SWATCHES: Array<{ value: Accent; color: string; label: strin
   { value: 'magenta', color: '#b99af5', label: 'Magenta' },
   { value: 'amber',   color: '#e8b64c', label: 'Amber' },
 ];
-
-// ── persistence ───────────────────────────────────────────────────────────────
-const STORAGE_KEY = 'laionchess-ui-settings';
-
-const DEFAULTS: UiSettings = {
-  accent: 'cyan',
-  boardTheme: 'classic',
-  pieceSet: 'classic',
-  arrows: true,
-  coords: true,
-  soundEnabled: true,
-  soundVolume: 70,
-  spotModes: [],
-  bookSpeeds: [...EXPLORER_SPEEDS],
-  bookRatings: [...EXPLORER_RATINGS],
-  engineEnabled: false,
-  engineArrows: true,
-  bookArrows: false,
-  engineLines: 3,
-  engineSearchLevel: 3,
-  engineHashMb: 64,
-  boardMax: 720,
-};
-
-function load(): UiSettings {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULTS };
-    const parsed = { ...DEFAULTS, ...JSON.parse(raw) } as UiSettings;
-    parsed.spotModes = normalizeOverlays(parsed.spotModes).slice(-MAX_OVERLAYS);
-    // A stored set removed in a later release (e.g. the old CSS-filter fakes)
-    // snaps back to the default instead of rendering an unknown key.
-    if (!PIECE_SETS[parsed.pieceSet]) parsed.pieceSet = DEFAULTS.pieceSet;
-    return parsed;
-  } catch {
-    return { ...DEFAULTS };
-  }
-}
-
-// ── context ───────────────────────────────────────────────────────────────────
-interface SettingsContextValue {
-  settings: UiSettings;
-  setSetting: <K extends keyof UiSettings>(key: K, value: UiSettings[K]) => void;
-}
-
-const SettingsContext = createContext<SettingsContextValue | null>(null);
-
-export function SettingsProvider({ children }: { children: React.ReactNode }) {
-  const [settings, setSettings] = useState<UiSettings>(load);
-  const initial = useRef(true);
-
-  // Apply accent to <html data-accent> so CSS overrides recolor the whole UI.
-  useEffect(() => {
-    document.documentElement.dataset.accent = settings.accent;
-    document.documentElement.dataset.pieceSet = settings.pieceSet;
-  }, [settings.accent]);
-
-  // Sync the sound engine with the settings (toggle + volume), LC-116.
-  useEffect(() => {
-    setSoundEnabled(settings.soundEnabled);
-    setSoundVolume(settings.soundVolume);
-  }, [settings.soundEnabled, settings.soundVolume]);
-
-  // Persist on change.
-  useEffect(() => {
-    if (initial.current) { initial.current = false; return; }
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); } catch { /* ignore */ }
-  }, [settings]);
-
-  const setSetting = useCallback(<K extends keyof UiSettings>(key: K, value: UiSettings[K]) => {
-    setSettings(prev => ({ ...prev, [key]: value }));
-  }, []);
-
-  const value = useMemo(() => ({ settings, setSetting }), [settings, setSetting]);
-  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
-}
-
-export function useSettings(): SettingsContextValue {
-  const ctx = useContext(SettingsContext);
-  if (!ctx) throw new Error('useSettings must be used within a SettingsProvider');
-  return ctx;
-}

@@ -1,7 +1,5 @@
-import {
-  useSettings, EXPLORER_SPEEDS, EXPLORER_SPEED_LABELS, EXPLORER_RATINGS,
-  type ExplorerSpeed,
-} from '../settings/useSettings';
+import { EXPLORER_SPEEDS, EXPLORER_SPEED_LABELS, EXPLORER_RATINGS, type ExplorerSpeed } from '../settings/options';
+import { useSettings } from '../settings/useSettings';
 
 /** Lichess opening-explorer filters for the Common Moves table (speeds + ratings). */
 export default function BookFilters() {

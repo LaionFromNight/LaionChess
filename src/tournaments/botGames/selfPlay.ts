@@ -22,8 +22,8 @@ export async function playBotGame(
   let state: GameState = createInitialState();
   const states: GameState[] = [state];
   const moves: string[] = [];
-  let reason: TerminalReason | 'move-cap' | 'engine-error' = 'move-cap';
-  let terminal: TerminalOutcome | null = null;
+  let reason: TerminalReason | 'move-cap' | 'engine-error';
+  let terminal: TerminalOutcome | null;
 
   for (;;) {
     terminal = detectTerminal(states);

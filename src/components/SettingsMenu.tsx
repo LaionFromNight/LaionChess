@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  useSettings, BOARD_THEMES, PIECE_SETS, ACCENT_SWATCHES,
-  type BoardTheme, type PieceSet,
-} from '../settings/useSettings';
+import { BOARD_THEMES, type BoardTheme } from '../settings/boardThemesData';
+import { PIECE_SETS, ACCENT_SWATCHES, type PieceSet } from '../settings/options';
+import { useSettings } from '../settings/useSettings';
 
 interface SettingsMenuProps {
   /** Which sections to render. Defaults to all. */
